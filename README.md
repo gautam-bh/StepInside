@@ -4,7 +4,7 @@ CS180 final project: turn a single interior photograph into a scene you can step
 
 The starting point is **Tour Into the Picture** (TIP; Horry, Anjyo & Arai, SIGGRAPH 1997). The room is a textured box (back wall, floor, ceiling, left and right walls), and foreground objects are flat cutouts standing at their estimated depth. When the camera moves, it reveals regions the photo never saw. The project's research question is how to fill those: the first diffusion demo now fills rectified wall, floor and ceiling textures. A controlled comparison against inpainting the original photo directly remains to be implemented.
 
-**Status:** TIP baseline working on the hallway scene: a chain of 7 boxes runs from the camera through the doorway to the corridor's end wall. Holes are shown, and a simple push-pull fill is available. Automatic annotation detects the vanishing point, the back wall, the deeper boxes down the corridor, room-aligned furniture (cabinets, desks) as 3D boxes, round objects (vases, extinguishers) as 3D surfaces of revolution, boxes fixed to the walls or ceiling (signs, alarm boxes, hanging signs) as thin 3D boxes, and pipes under the ceiling as 3D cylinders. All of it is classical computer vision with no hand input, and it also runs on a Renaissance painting (Carpaccio's *St Augustine*). An interactive editor lets you adjust the result. Local diffusion and patch-copying comparisons, a known-region evaluation pilot, and a manually refined accessory-mask demo are available; see the completion sections below.
+**Status:** TIP baseline working on the hallway scene: a chain of 7 boxes runs from the camera through the doorway to the corridor's end wall. Holes are shown, and a simple push-pull fill is available. Automatic annotation detects the vanishing point, the back wall, the deeper boxes down the corridor, room-aligned furniture (cabinets, desks) as 3D boxes, round objects (vases, extinguishers) as 3D surfaces of revolution, boxes fixed to the walls or ceiling (signs, alarm boxes, hanging signs) as thin 3D boxes, and pipes under the ceiling as 3D cylinders. All of it is classical computer vision with no hand input, and it also runs on a Renaissance painting (Carpaccio's *St Augustine*). An interactive editor lets you adjust the result. Seven famous paintings have now been through the same pipeline: the vanishing point is often right, the back wall almost never is, and with the room set in the editor the object detectors still work on paint ([Famous paintings](#famous-paintings)). Local diffusion and patch-copying comparisons, a known-region evaluation pilot, and a manually refined accessory-mask demo are available; see the completion sections below.
 
 | Hand annotation (7 boxes) | Automatic annotation (4 boxes) | Novel views (top: holes in magenta, bottom: push-pull fill) |
 |---|---|---|
@@ -37,6 +37,10 @@ On the hallway photo, the one room-aligned object is the gray trash bin 27 m dow
 | Automatic annotation | Novel views (top: holes in magenta, bottom: push-pull fill) |
 |---|---|
 | <img src="outputs/st_augustine/auto_annotation.jpg" width="300"> | <img src="outputs/st_augustine/contact_sheet.jpg" width="520"> |
+
+Six more paintings followed — Van Gogh's *Bedroom* and *Night Café*, van Eyck's *Arnolfini Portrait*, Leonardo's *Last Supper*, Velázquez's *Las Meninas* and Raphael's *School of Athens* — and they are where the automatic back-wall search stops working, because a table, a bed or a crowd hides the one edge it scores. With the room set by hand the rest of the pipeline carries on regardless, standing up the Arnolfini couple and the canvas in *Las Meninas*. The whole comparison is in [Famous paintings](#famous-paintings):
+
+<img src="outputs/paintings/contact_sheet.jpg" width="820">
 
 **Standing cutouts.** People and irregular furniture (neither room-aligned boxes nor round solids) become classic TIP billboards, found automatically. The room geometry decides *what* stands and *where*. Segment Anything only traces the outline, as the fallback for shapes classical tracing can't separate: a robed figure in a painting shares its colours with the walls and floor around it, so the empty-room background, per-surface colour models and GrabCut all fail on it. Details in step 7 below.
 
@@ -72,7 +76,7 @@ python tests/test_tip.py                 # geometry + rendering
 python tests/test_annotation_tools.py    # auto-annotation (VP, back wall, deeper boxes, objects, solids) + editor, ~2 min
 ```
 
-**Viewer controls:** drag to move sideways and up/down · scroll or `W`/`S` to walk forward and back (go through the doorway and down the corridor) · `A`/`D` strafe · `Q`/`E` up/down · hold `Shift` to run · `Shift`+drag to look around · `F` toggles the simple fill · `G` toggles the foreground · `H` shows box edges · `Space` wiggles · `R` resets. Holes (no photo data) show in magenta.
+**Viewer controls:** drag to move sideways and up/down · scroll or `W`/`S` to walk forward and back (go through the doorway and down the corridor) · `A`/`D` strafe · `Q`/`E` up/down · hold `Shift` to run · `Shift`+drag to look around · `F` toggles the simple fill · `C` and `V` switch to the patch-copy and diffusion fills on scenes that have them (clicking the fill that is already on shows the raw holes instead) · `G` toggles the foreground · `H` shows box edges · `Space` wiggles · `R` resets. Holes (no photo data) show in magenta.
 
 ## Adding a new scene
 
@@ -184,7 +188,15 @@ flowchart TD
         GEO --> TEX --> HOLE --> FILL
     end
 
+    subgraph COMP["Hole completion · in the rectified texture space"]
+        direction TB
+        PATCH["Exemplar patch copy<br/>tip/patch_completion.py<br/>donors from the same surface"]
+        DIFF["Stable Diffusion inpainting<br/>tip/completion.py<br/>one prompt per surface"]
+    end
+
     SCN[("scenes/&lt;scene&gt;/scene.json + textures")]
+    SCN2[("scenes/&lt;scene&gt;_completion/<br/>&lt;plane&gt;_patch.png · &lt;plane&gt;_diffusion.png")]
+    EVAL["Known-region holdouts<br/>tip/evaluation.py · MAE/PSNR"]
     VIEW["three.js viewer<br/>walk into the picture"]
     RAY["NumPy ray-caster<br/>novel views, GIFs, tests"]
     SITE["Gallery site<br/>scripts/serve.py"]
@@ -209,7 +221,16 @@ flowchart TD
     ANN --> GEO
     IMG --> TEX
     FILL --> SCN
+    SCN --> PATCH
+    SCN --> DIFF
+    PATCH --> SCN2
+    DIFF --> SCN2
+    SCN -.->|"hide a known patch,<br/>score the fill"| EVAL
+    PATCH -.-> EVAL
+    DIFF -.-> EVAL
     SCN --> VIEW
+    SCN2 --> VIEW
+    SCN2 --> RAY
     SCN --> RAY
     VIEW --> SITE
     RAY --> SITE
@@ -241,6 +262,7 @@ flowchart TD
    - On the hallway this adds nothing (the extinguishers are already solids, the walls are rejected); on Carpaccio's *St Augustine* it stands up the saint, his chair, the lectern and the dog.
 8. **Rendering.** [`viewer/index.html`](viewer/index.html) uses three.js, with `setViewOffset` to reproduce the off-center principal point. [`tip/render.py`](tip/render.py) is a NumPy ray-caster that produces the same views for figures and tests. From the original camera it reproduces the input photo (checked in `tests/test_tip.py`).
 9. **Simple fill baseline.** `push_pull_fill` fills holes from a weighted image pyramid. It gives smooth color with no texture or line continuation, the "simple filling" baseline from the proposal.
+10. **Completion.** The holes are filled in the rectified texture space, where a wall is a front-on rectangle and the missing regions are simple strips, rather than in the photo. Two methods sit on top of the push-pull baseline: exemplar **patch copying** from fully observed patches of the same surface ([`tip/patch_completion.py`](tip/patch_completion.py)), and **Stable Diffusion 1.5 inpainting** ([`tip/completion.py`](tip/completion.py)). Both keep every observed texel exactly and write a second scene directory next to the original, so the viewer can switch between raw holes, push-pull, patch copy and diffusion at the same camera. See [First diffusion demo](#first-diffusion-demo), [Automatic hallway: patch copying vs diffusion](#automatic-hallway-patch-copying-vs-diffusion) and [Known-region evaluation](#known-region-evaluation-and-presentation-demos) below.
 
 ### Hallway scene numbers
 
@@ -254,51 +276,133 @@ flowchart TD
 | 1.5 m forward | 3.3% |
 | 9 m forward (through the doorway) | 0.6% (but blurry: the far corridor is only a few hundred pixels in the photo) |
 
-## Layout
+## Famous paintings
 
+Seven more paintings joined Carpaccio's *St Augustine*, run through the same
+pipeline as the hallway photo. The short version: **the vanishing point is often
+close and the back wall almost never is.** The room geometry had to be set in
+the editor for all six that work (the *Mona Lisa* has no room at all); every
+object inside those rooms — the solids, the boxes on the walls, and the standing
+cutouts — is still found automatically, by the same detectors as on the photo.
+
+<img src="outputs/paintings/contact_sheet.jpg" width="900">
+
+*Top: the original camera. Bottom: one step to the side. The step is scaled per
+scene (`render_views.py --move`), because the rooms these paintings imply run
+from a 2 m chamber to a 26 m hall.* Browse them with `python scripts/serve.py`.
+
+### What the automatic annotator did
+
+Run as `python scripts/annotate.py data/images/<name>.jpg --auto-only`:
+
+| Painting | Automatic vanishing point | Automatic back wall | Why |
+|---|---|---|---|
+| Carpaccio, *St Augustine* | right | **right** | the floor meets the far wall in plain sight |
+| Leonardo, *The Last Supper* | **(638, 361)**, on Christ's temple, where the fresco's own orthogonals converge | half its true width | the table hides the junction between the far wall and the floor, which is the edge the search scores |
+| Van Gogh, *The Bedroom* | (341, 393), 34 px from the one used | the window shutters | Van Gogh's crisp dark outlines beat the room's own soft corners |
+| Van Gogh, *The Night Café* | (242, 240), 74 px off | the doorway curtain | same, plus three invented corridor boxes behind it |
+| Van Eyck, *Arnolfini Portrait* | (298, 1478), on the floor by the dog | a rectangle over the couple | no floor/wall junction is visible anywhere in the picture |
+| Velázquez, *Las Meninas* | (463, 1258), on the Infanta's skirt | a rectangle over the Infanta | the back wall's base is hidden behind the figures |
+| Raphael, *School of Athens* | (144, 160) | the Stanza's own doorway | the scan included the wall the fresco hangs on; see below |
+| Leonardo, *Mona Lisa* | (254, 1327), on her dress | a rectangle over her torso | there is no room; nothing in the pipeline can say so |
+
+The pattern is consistent: the back-wall search needs a visible floor-to-wall
+junction, and in these paintings a table, a bed, a bench or a crowd stands in
+front of it. The surface-split term that rescued the *St Augustine* back wall
+(see [How it works](#how-it-works), step 2) is not enough on its own when the
+junction is not merely soft but absent.
+
+The *School of Athens* is a different failure and worth separating: the
+Commons scan photographs the fresco *and* the Stanza wall around it, including a
+real dark doorway at the lower left, and the detector dutifully annotated the
+room the painting hangs in rather than the one Raphael painted. It is cropped to
+the fresco in `data/images/school_of_athens.jpg`.
+
+### What was set by hand, and what wasn't
+
+The room is four numbers plus a rectangle — the editor's whole output. These are
+the values in `data/annotations/<name>.json`:
+
+| Painting | Vanishing point | Back wall | Implied room (w × h × depth) | Found automatically inside it |
+|---|---|---|---|---|
+| *St Augustine* | — (automatic) | — (automatic) | 9.7 × 6.0 × 12.0 m | 3 solids, 1 pipe, 4 cutouts |
+| *The Last Supper* | 638, 361 | 405, 180, 870, 500 | 5.4 × 3.7 × 10.6 m | 1 solid, no cutouts |
+| *The Bedroom* | 352, 361 | 195, 0, 760, 495 | 6.7 × 5.9 × 11.0 m | 1 solid, 4 cutouts |
+| *The Night Café* | 294, 293 | 4, 2, 840, 350 | 23.5 × 9.8 × 25.9 m | 1 solid, 5 cutouts |
+| *Arnolfini Portrait* | 645, 520 | 270, 50, 1150, 1150 | 2.2 × 2.8 × 3.2 m | 1 wall box, 2 cutouts |
+| *Las Meninas* | 752, 868 | 185, 465, 960, 1040 | 7.2 × 5.3 × 9.9 m | 1 wall box, 4 cutouts |
+| *School of Athens* | 440, 445 | 280, 225, 640, 595 (+1 box behind) | 3.8 × 3.9 × 13.0 m | 2 solids, 1 wall box, 6 cutouts |
+
+Sizes are what the painting's own lines imply with the project's default 26 mm
+lens and the eye 1.6 m above the floor. Only the *shape* is fixed by the
+picture: the back wall's aspect ratio sets width against height, and `focal /
+back-wall width` sets depth against width. `camera_height` just sets the scale,
+so "23 m wide with the eye 1.6 m up" and "a 9 m café with the eye 0.6 m up" are
+the same geometry.
+
+A few things each painting taught:
+
+- **Leonardo, *The Last Supper*.** The only one whose automatic vanishing point
+  was good enough to keep unchanged: it lands on Christ's temple, where the
+  painted orthogonals converge. The line-segment vote on its own puts it 11 px
+  away, at (627, 365). With the back wall set at the coffered ceiling's
+  far cornice, the rays out of the vanishing point run exactly along Leonardo's
+  painted ceiling edges, which is a satisfying check on the construction. No
+  apostle becomes a cutout, for the same reason the back wall failed: a cutout
+  needs its lowest point on the floor, and nothing in the picture reaches the
+  floor. The tablecloth therefore becomes the floor texture.
+- **Van Gogh, *The Bedroom*.** The best-looking result after *St Augustine*.
+  Both chairs and the bed stand up, and the step to the side opens the floor
+  behind them. The implied room is 1.6× deeper than it is wide, against a real
+  bedroom that was roughly square — the depth exaggeration people have always
+  noticed in this painting, now as a number.
+- **Van Gogh, *The Night Café*.** The strongest parallax in the set, and the
+  worst geometry. The wall meets the floor only ~57 px below the horizon, so a
+  single pinhole reads the room as 26 m deep. The billiard table does *not*
+  stand up: no part of it reaches the floor in one piece.
+- **Van Eyck, *Arnolfini Portrait*.** The smallest room here, 2.2 × 2.8 × 3.2 m,
+  so its camera step is 0.15 m. The couple are found and stood up, and a small
+  step slides them across the convex mirror while the window wall opens. Van
+  Eyck's orthogonals famously do not meet in one point, so the vanishing point
+  was simply placed at the mirror.
+- **Velázquez, *Las Meninas*.** Put the vanishing point in the lit doorway and
+  the geometry falls out plausibly: 7.2 × 5.3 m, 9.9 m deep. The canvas on its
+  easel is found as a cutout and swings across the back wall as the camera
+  moves, which is the single most convincing bit of parallax in the gallery.
+- **Raphael, *School of Athens*.** A barrel-vaulted basilica pushed into two
+  boxes: the near bay, then the far arch. The vault flattens onto a ceiling
+  plane, and the colonnades flatten onto side walls. It is the clearest picture
+  in this repo of where the box model gives out.
+- **Leonardo, *Mona Lisa*.** The negative control, and it fails as it should:
+  there is no room, and the detector puts a vanishing point on her dress and a
+  "back wall" over her torso (`data/annotations/mona_lisa.json`, kept for that
+  reason). No scene is built from it. A back-wall score is a goodness-of-fit,
+  not evidence that a room is there; nothing in the pipeline can currently say
+  "this is not an interior".
+
+### Reproduce
+
+```bash
+# the fully automatic attempt (what the table above reports)
+python scripts/annotate.py data/images/last_supper.jpg --auto-only --no-cutouts
+
+# the scenes in the gallery: open the saved annotation in the editor to see or
+# change the room, then build and render
+python scripts/annotate.py data/annotations/last_supper.json      # editor, s to save
+python scripts/build_scene.py data/annotations/last_supper.json
+python scripts/render_views.py data/annotations/last_supper.json --move 1.5
+python scripts/paintings_figure.py                                # the contact sheet above
+python scripts/serve.py                                           # gallery
 ```
-tip/            library: annotations, geometry, textures (+ push-pull fill), renderer, export,
-                auto_annotate (VP, back wall, deeper boxes, objects), revolve (solids: surfaces of
-                revolution), relief (boxes on walls/ceiling, ceiling pipes), editor (interactive annotation)
-scripts/        annotate.py · show_annotation.py · build_scene.py · render_views.py · face_textures.py
-                synthetic_demo.py (furnished test room with known geometry) · solids_figure.py · wall_things_figure.py
-viewer/         three.js interactive viewer (loads scenes/<name>/scene.json)
-data/images/    input photos
-data/annotations/  per-scene annotation JSON
-scenes/<name>/  built scene: scene.json, <plane>.png (RGBA with holes), <plane>_filled.jpg
-outputs/<name>/ rendered figures
-tests/          test_tip.py (geometry/rendering) · test_annotation_tools.py (detection on synthetic rooms,
-                corridors, furnished rooms + hallway; editor)
-```
 
-## Known limitations
+`--move` scales every camera offset and the GIF sweep; the gallery was built
+with 1.5 for the *Last Supper*, *The Bedroom* and *Las Meninas*, 0.5 for the
+*Arnolfini Portrait*, and 3 for *The Night Café* and the *School of Athens*. A
+forward view that would land past the back wall is skipped rather than rendered
+as an all-magenta frame.
 
-- Assumes one-point perspective and box-shaped segments. Alcoves and side doors are flattened onto the walls.
-- No lens-distortion correction. On the hallway the room edges are straight to within about 1–2 px (iPhones correct distortion in-camera). Also, radial distortion leaves lines through the image center straight, and TIP's room edges all run through the VP near the center. So even a 15% barrel distortion moves the detected VP by only about 2 px (tested on synthetic rooms). Distortion would only slightly warp wall textures near the photo borders. It would matter for fisheye/GoPro-style lenses or VPs far off-center.
-- Foreground objects are flat cutouts. Big sideways moves reveal that they're cards. Only furniture square to the room becomes a 3D box and only upright round objects become solids; a turned chair or an angled desk stays a cutout.
-- Solids are upright (no tilt), and a wall-hung solid is assumed to touch the wall. The yellow extinguisher hangs off a bracket and leans; with the auto room geometry the mount test calls it floor-standing, so it sits a few cm off. Small objects (under about 16 px wide at 800 px) are not judged.
-- Wall boxes are axis-aligned boxes, so a V-shaped two-sided sign becomes its bounding box. Thickness is only measured where the photo shows it (a near face at least 2 px wide at 800 px); a paper poster or the glass bulletin board, whose near end is out of frame, stays flat on the wall. Objects touching each other in the photo (a sign hanging in front of a pipe) can merge into one proposal and be rejected.
-- Pipes must run along the room's depth axis and touch the ceiling; cross pipes (along X) and pipes on hangers stay painted on the ceiling. The light fixture and cable tray are rejected, except that the tray's smooth side rail is taken as a pipe. Pipe widths come out about 20–30% thin on the hallway, where edges are soft at 800 px.
-- Standing cutouts are flat cards at one depth, so the saint's desk, which reaches back to the wall, stays painted on the wall. Their outlines need Segment Anything (a learned model, the one exception to classical CV here); without it the step is skipped.
-- Object detection needs the front face's outline to be mostly visible (not hidden behind something else). Its depth comes from the receding edges, so a box whose side matches the background in color can come out too shallow.
-- The photo has no data close to the camera along the side walls, so even a small sideways step reveals large holes there (see the left/right views).
-- The focal length is an assumption (26 mm equivalent) unless the floor shows diagonal tiles (distance points).
-- Paintings: Carpaccio's *St Augustine* works end to end. On Vermeer's *Music Lesson* the VP and focal length are right, but the back wall still comes out wrong (about half its true width): the right side of that room is out of frame, and the search only tries rectangles inside the image. In Leonardo's *Last Supper* the table hides the back wall's bottom edge.
-
-## Next steps
-
-- [x] Solids on real photos: OpenCV GrabCut on room-background proposals, wired into `auto_annotate`
-- [x] Wall boxes (signs, alarm boxes, hanging signs) and ceiling pipes, automatic and classical
-- [x] Back wall on paintings (surface-split term), shown on Carpaccio's *St Augustine*
-- [x] Standing cutouts (people, chairs): geometry decides, SAM traces
-- [ ] Back walls that run out of frame (Vermeer's *Music Lesson*)
-- [ ] Cross pipes along X, door casings as frames, and splitting touching proposals
-- [ ] Solids: tilted axes, and the SAM tracer for shapes GrabCut can't separate
-- [ ] Diffusion inpainting on the rectified plane textures vs. on the original photo (the main experiment)
-- [x] Eight-mask known-region reconstruction pilot on one hallway (not held-out-view evaluation)
-- [ ] Photograph about 6 scenes, plus held-out nearby views for evaluation
-- [ ] Hole/seam/line-continuity comparison: unfilled vs. push-pull vs. diffusion
-
+The paintings are public-domain scans from Wikimedia Commons, downloaded at
+1280 px.
 
 ## First diffusion demo
 
@@ -526,3 +630,148 @@ solids, tube and foreground cutouts. The large missing left-wall/ceiling regions
 make it a qualitative extrapolation stress test; no painting ground-truth scores
 are claimed. Original-image versus rectified-space inpainting is still a separate
 unfinished experiment.
+
+### Completing two more paintings
+
+The same two completion methods were run on the hand-annotated *Arnolfini
+Portrait* and Van Gogh's *Bedroom*. Between them they have the largest holes in
+the repo, because a painting shows only what the painter chose to show:
+
+| Arnolfini surface | size | texels the painting never shows |
+|---|---|---:|
+| left wall (the window) | 1041 × 1536 | 24.5% |
+| back wall | 880 × 1100 | 39.3% |
+| floor | 1536 × 1286 | 49.4% |
+| ceiling | 970 × 407 | 84.5% |
+| right wall (the bed) | 613 × 1376 | **99.96%** (359 known texels) |
+
+```bash
+.venv/bin/python scripts/complete_scene.py scenes/arnolfini \
+  --out scenes/arnolfini_completion --config configs/arnolfini_completion.json \
+  --device cpu --resume
+.venv/bin/python scripts/complete_patches.py scenes/arnolfini_completion \
+  --config configs/arnolfini_completion.json
+.venv/bin/python scripts/render_completion.py data/annotations/arnolfini.json \
+  scenes/arnolfini_completion --out outputs/arnolfini_completion --move 0.5
+```
+
+<img src="outputs/arnolfini_completion/comparison.jpg" width="820">
+
+*Four cameras down, four fills across: raw holes (magenta), push-pull, patch
+copy, diffusion. All five room faces are completed; every observed texel is
+preserved exactly in all of them (`checks.json`).*
+
+The two methods separate cleanly on the two biggest holes, and they separate in
+opposite directions:
+
+- **The ceiling (84.5% missing) is completion.** Van Eyck's beams repeat and
+  real donors exist, so patch copying carries them straight across the gap.
+  Diffusion, given the same hole, produces a lighter, plainer ceiling with one
+  invented beam: a worse answer on a surface where copying is exactly right.
+- **The right wall (99.96% missing) is not completion at all, it is
+  extrapolation.** With 359 known texels there is nothing to copy from, so patch
+  copying tiles the same scrap of red cloth with a visible join, and diffusion
+  simply paints a new wall — red hangings and a piece of furniture that was
+  never in the picture. The result is the most convincing-looking surface in the
+  comparison and the least evidenced one, which is worth saying out loud: a fill
+  that looks plausible is not a fill that is right, and nothing here distinguishes
+  the two. There is no ground truth behind a painted wall.
+
+On Van Gogh's *Bedroom* the ranking flips. The left wall is plain plaster, and
+diffusion repaints it in something close to his brush direction, while patch
+copying drags a copy of one of his framed prints into the strip. On the right
+wall, where the hole runs off the edge of the picture, diffusion invents a
+colourful object that is simply wrong.
+
+<img src="outputs/van_gogh_bedroom_completion/comparison.jpg" width="820">
+
+So neither method wins outright: copying is right where the surface repeats
+(beams, planks), generating is right where it is plain (plaster), and both fail
+the same way at the frame edge, where there is no context on either side. That
+is a sharper statement of the project's question than the hallway gave, because
+a painted room has far less observed surface to work from.
+
+Two practical findings:
+
+- **The Bedroom's floor cannot be completed at all.** Stable Diffusion 1.5's
+  safety checker flags the generated texture on every seed and prompt tried, and
+  `tip.completion.inpaint` refuses to save a flagged output, so the floor keeps
+  the push-pull baseline and only the three walls are completed. Van Gogh's warm
+  pink-brown impasto planks are a false positive the model will not be argued out
+  of; the rejected prompt is kept in `configs/van_gogh_bedroom_completion.json`
+  with a note.
+- **Patch copying's cost scales with the hole, not the surface.** On the
+  Arnolfini it took 1–4 s per surface, except that right wall, where filling
+  almost everything needed 36,862 patches and 130 s — about six times the
+  diffusion run for the same wall.
+
+`--move` on `render_completion.py` scales its camera offsets the same way
+`render_views.py` does, so the 2 m room and the 11 m one are both shown with a
+step that reveals something.
+
+## Layout
+
+```
+tip/            library: annotations, geometry, textures (+ push-pull fill), renderer, export,
+                auto_annotate (VP, back wall, deeper boxes, objects), revolve (solids: surfaces of
+                revolution), relief (boxes on walls/ceiling, ceiling pipes), cutouts (standing
+                billboards via SAM), editor (interactive annotation),
+                completion (diffusion inpainting), patch_completion (exemplar patch copy),
+                evaluation (known-region holdouts, MAE/PSNR)
+scripts/        annotate.py · show_annotation.py · build_scene.py · render_views.py · face_textures.py
+                synthetic_demo.py (furnished test room with known geometry) · solids_figure.py · wall_things_figure.py
+                paintings_figure.py (contact sheet across the painting scenes)
+                complete_scene.py (diffusion) · complete_patches.py (patch copy) · render_completion.py
+                evaluate_completion.py · clean_hallway_masks.py · demo_diffusion.py · serve.py · build_site.py
+configs/        completion prompts, donor/inference regions and accessory masks, one JSON per demo
+viewer/         three.js interactive viewer (loads scenes/<name>/scene.json)
+site/           local gallery page; examples.json is generated by build_site.py
+data/images/    input photos and paintings
+data/annotations/  per-scene annotation JSON
+scenes/<name>/  built scene: scene.json, <plane>.png (RGBA with holes), <plane>_filled.jpg,
+                and for completed scenes <plane>_diffusion.png / <plane>_patch.png
+outputs/<name>/ rendered figures
+models/         SAM checkpoint and the diffusion cache (not in git)
+tests/          test_tip.py (geometry/rendering) · test_annotation_tools.py (detection on synthetic rooms,
+                corridors, furnished rooms + hallway; editor) · test_completion.py · test_patch_completion.py
+                · test_evaluation.py
+```
+
+## Known limitations
+
+- Assumes one-point perspective and box-shaped segments. Alcoves and side doors are flattened onto the walls.
+- No lens-distortion correction. On the hallway the room edges are straight to within about 1–2 px (iPhones correct distortion in-camera). Also, radial distortion leaves lines through the image center straight, and TIP's room edges all run through the VP near the center. So even a 15% barrel distortion moves the detected VP by only about 2 px (tested on synthetic rooms). Distortion would only slightly warp wall textures near the photo borders. It would matter for fisheye/GoPro-style lenses or VPs far off-center.
+- Foreground objects are flat cutouts. Big sideways moves reveal that they're cards. Only furniture square to the room becomes a 3D box and only upright round objects become solids; a turned chair or an angled desk stays a cutout.
+- Solids are upright (no tilt), and a wall-hung solid is assumed to touch the wall. The yellow extinguisher hangs off a bracket and leans; with the auto room geometry the mount test calls it floor-standing, so it sits a few cm off. Small objects (under about 16 px wide at 800 px) are not judged.
+- Wall boxes are axis-aligned boxes, so a V-shaped two-sided sign becomes its bounding box. Thickness is only measured where the photo shows it (a near face at least 2 px wide at 800 px); a paper poster or the glass bulletin board, whose near end is out of frame, stays flat on the wall. Objects touching each other in the photo (a sign hanging in front of a pipe) can merge into one proposal and be rejected.
+- Pipes must run along the room's depth axis and touch the ceiling; cross pipes (along X) and pipes on hangers stay painted on the ceiling. The light fixture and cable tray are rejected, except that the tray's smooth side rail is taken as a pipe. Pipe widths come out about 20–30% thin on the hallway, where edges are soft at 800 px.
+- Standing cutouts are flat cards at one depth, so the saint's desk, which reaches back to the wall, stays painted on the wall. Their outlines need Segment Anything (a learned model, the one exception to classical CV here); without it the step is skipped.
+- Object detection needs the front face's outline to be mostly visible (not hidden behind something else). Its depth comes from the receding edges, so a box whose side matches the background in color can come out too shallow.
+- The photo has no data close to the camera along the side walls, so even a small sideways step reveals large holes there (see the left/right views).
+- The focal length is an assumption (26 mm equivalent) unless the floor shows diagonal tiles (distance points).
+- Paintings: Carpaccio's *St Augustine* works end to end. On the six other paintings tried so far the vanishing point is often right but the back wall is not, and had to be set by hand; see [Famous paintings](#famous-paintings) for what fails in each. On Vermeer's *Music Lesson* the VP and focal length are right, but the back wall still comes out wrong (about half its true width): the right side of that room is out of frame, and the search only tries rectangles inside the image.
+- Completion fills holes but does not repair geometry. A mesh silhouette, a misplaced cutout, a stretched texture or a mask that left part of an object on the wall all survive the fill, because every observed texel is preserved exactly by design.
+- The completion prompts are written per scene and per surface, by hand. Diffusion also gets a hand-placed inference rectangle on the hallway's right wall and patch copying a hand-picked donor rectangle, so the two are not an untuned head-to-head benchmark.
+- Stable Diffusion's safety checker refuses some perfectly ordinary textures. It rejects Van Gogh's bedroom floor on every seed tried, and the pipeline then refuses to save that surface rather than writing a black image.
+- On a surface the picture barely shows (the Arnolfini's right wall is 99.96% hole), both methods are extrapolating, not completing. The output can look convincing and still be invented; nothing in the pipeline reports that difference.
+- There is still no held-out-view evaluation. `checks.json` measures that known pixels were preserved, not that the fill is right, and the eight-mask pilot scores synthetic holes in one image whose prompts were tuned on it.
+
+## Next steps
+
+- [x] Solids on real photos: OpenCV GrabCut on room-background proposals, wired into `auto_annotate`
+- [x] Wall boxes (signs, alarm boxes, hanging signs) and ceiling pipes, automatic and classical
+- [x] Back wall on paintings (surface-split term), shown on Carpaccio's *St Augustine*
+- [x] Standing cutouts (people, chairs): geometry decides, SAM traces
+- [x] Six more famous paintings end to end, with the room set by hand and the objects automatic
+- [ ] Back walls that run out of frame (Vermeer's *Music Lesson*)
+- [ ] Back walls whose floor junction is hidden by furniture or a crowd (every painting in the gallery): score the top edge and the side corners when the bottom one is missing
+- [ ] Tell "no room here" from "a room I fitted badly" — the *Mona Lisa* currently gets a confident back wall
+- [ ] Cutouts for things that do not reach the floor (the apostles behind the table, the billiard table)
+- [ ] Cross pipes along X, door casings as frames, and splitting touching proposals
+- [ ] Solids: tilted axes, and the SAM tracer for shapes GrabCut can't separate
+- [ ] Diffusion inpainting on the rectified plane textures vs. on the original photo (the main experiment)
+- [x] Eight-mask known-region reconstruction pilot on one hallway (not held-out-view evaluation)
+- [ ] Photograph about 6 scenes, plus held-out nearby views for evaluation
+- [x] Completion on two more paintings (Arnolfini, *The Bedroom*), where the holes are far larger than in the photo
+- [ ] Hole/seam/line-continuity comparison: unfilled vs. push-pull vs. diffusion
+- [ ] Decide between copying and generating per surface instead of per scene: copying wins where the surface repeats, generating where it is plain

@@ -28,6 +28,8 @@ def main():
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--scale", default=0.35, type=float)
     ap.add_argument("--no-gif", action="store_true")
+    ap.add_argument("--move", default=1.0, type=float,
+                    help="scale every camera offset (and the sweep) by this factor, as render_views.py does")
     a = ap.parse_args()
     meta = json.loads((a.scene / "scene.json").read_text())
     ann = load_annotation(a.annotation)
@@ -58,8 +60,9 @@ def main():
         for method in ("patch", "diffusion"):
             if p.get("texture_"+method):
                 preserved.setdefault(method, {})[p["name"]] = float(np.max(np.abs(raw[..., :3][known] - textures[method][..., :3][known])))
-    views = [("original", (0, 0, 0)), ("left", (-0.3, 0, 0)),
-             ("right", (0.3, 0, 0)), ("up", (0, 0.3, 0))]
+    m = a.move
+    views = [("original", (0, 0, 0)), ("left", (-0.3*m, 0, 0)),
+             ("right", (0.3*m, 0, 0)), ("up", (0, 0.3*m, 0))]
     a.out.mkdir(parents=True, exist_ok=True)
     w, h = round(scene.width*a.scale), round(scene.height*a.scale)
     sheet = Image.new("RGB", (len(modes)*w, len(views)*(h+28)), "#151515")
@@ -79,7 +82,7 @@ def main():
     if not a.no_gif:
         frames = []
         for phase in np.linspace(0, 2*np.pi, 24, endpoint=False):
-            pos = (0.3*np.sin(phase), 0.05*np.sin(2*phase), 0.12*(1-np.cos(phase)))
+            pos = (0.3*m*np.sin(phase), 0.05*m*np.sin(2*phase), 0.12*m*(1-np.cos(phase)))
             rgb, _ = render_view(scene, variants["diffusion"], position=pos, scale=min(a.scale, 0.25))
             frames.append(Image.fromarray(np.round(rgb*255).astype(np.uint8)))
         frames[0].save(a.out / "diffusion_sweep.gif", save_all=True, append_images=frames[1:], duration=100, loop=0)

@@ -795,10 +795,15 @@ def object_footprint(front, back_y, vp) -> np.ndarray:
     # Monotone-chain convex hull.
     pts = pts[np.lexsort((pts[:, 1], pts[:, 0]))]
 
+    # 2-D cross product (z of the 3-D one). NumPy 2 removed np.cross for
+    # 2-vectors, so it is written out.
+    def turn(a, b):
+        return a[0] * b[1] - a[1] * b[0]
+
     def half(ps):
         out = []
         for q in ps:
-            while len(out) >= 2 and np.cross(out[-1] - out[-2], q - out[-2]) <= 0:
+            while len(out) >= 2 and turn(out[-1] - out[-2], q - out[-2]) <= 0:
                 out.pop()
             out.append(q)
         return out[:-1]
