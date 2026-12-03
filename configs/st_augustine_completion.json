@@ -1,0 +1,10 @@
+{
+  "negative_prompt": "photograph, modern furniture, people, human figures, text, watermark, distorted architecture, blurry",
+  "prompts": {
+    "s0_floor": "A flat overhead texture of a Renaissance painted interior floor, warm reddish ochre stone, subtle brushwork and aged paint, continue the existing floor pattern and straight borders in the same painting style.",
+    "s0_ceiling": "A flat rectified texture of a Renaissance painted wooden ceiling, dark brown timber with repeating straight beams and rectangular coffers, warm aged pigment, continue the existing painted architectural pattern.",
+    "s0_left": "A flat straight-on texture of a Renaissance painted study wall, pale warm ochre plaster, horizontal wooden shelves with old books, same shelf heights and architectural lines, matching the existing aged painting style.",
+    "s0_right": "A flat rectified texture of a Renaissance painted study wall, dark green gray wall with tall narrow pale architectural panels and horizontal wooden shelves, matching existing brushwork, lighting and colors.",
+    "s0_back": "A flat straight-on texture of a Renaissance painted study wall, warm red and brown wooden paneling, cupboards and architectural trim, continue existing straight edges and aged painted textures, empty room without people."
+  }
+}

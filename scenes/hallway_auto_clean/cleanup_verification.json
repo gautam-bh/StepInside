@@ -1,0 +1,15 @@
+{
+  "original_surface_count": 39,
+  "cleaned_surface_count": 42,
+  "original_geometry_unchanged": true,
+  "original_mesh_textures_unchanged": true,
+  "remaining_observed_room_pixels_preserved": true,
+  "cleanup": {
+    "config": "configs/hallway_accessories.json",
+    "removed_texels": {
+      "s0_floor": 5898,
+      "s0_right": 33514
+    },
+    "note": "Original rotational meshes unchanged; three manually outlined, GrabCut-refined accessory cutouts added. Cutouts remain approximate planar geometry."
+  }
+}

@@ -2,9 +2,9 @@
 
 CS180 final project: turn a single interior photograph into a scene you can step into, moving a little sideways or forward and seeing objects shift against the walls behind them.
 
-The starting point is **Tour Into the Picture** (TIP; Horry, Anjyo & Arai, SIGGRAPH 1997). The room is a textured box (back wall, floor, ceiling, left and right walls), and foreground objects are flat cutouts standing at their estimated depth. When the camera moves, it reveals regions the photo never saw. The project's research question is how to fill those: later we will add diffusion inpainting on the rectified wall and floor textures and compare it against inpainting the original photo directly.
+The starting point is **Tour Into the Picture** (TIP; Horry, Anjyo & Arai, SIGGRAPH 1997). The room is a textured box (back wall, floor, ceiling, left and right walls), and foreground objects are flat cutouts standing at their estimated depth. When the camera moves, it reveals regions the photo never saw. The project's research question is how to fill those: the first diffusion demo now fills rectified wall, floor and ceiling textures. A controlled comparison against inpainting the original photo directly remains to be implemented.
 
-**Status:** TIP baseline working on the hallway scene: a chain of 7 boxes runs from the camera through the doorway to the corridor's end wall. Holes are shown, and a simple push-pull fill is available. Automatic annotation detects the vanishing point, the back wall, the deeper boxes down the corridor, room-aligned furniture (cabinets, desks) as 3D boxes, round objects (vases, extinguishers) as 3D surfaces of revolution, boxes fixed to the walls or ceiling (signs, alarm boxes, hanging signs) as thin 3D boxes, and pipes under the ceiling as 3D cylinders. All of it is classical computer vision with no hand input, and it also runs on a Renaissance painting (Carpaccio's *St Augustine*). An interactive editor lets you adjust the result. Diffusion completion is not started.
+**Status:** TIP baseline working on the hallway scene: a chain of 7 boxes runs from the camera through the doorway to the corridor's end wall. Holes are shown, and a simple push-pull fill is available. Automatic annotation detects the vanishing point, the back wall, the deeper boxes down the corridor, room-aligned furniture (cabinets, desks) as 3D boxes, round objects (vases, extinguishers) as 3D surfaces of revolution, boxes fixed to the walls or ceiling (signs, alarm boxes, hanging signs) as thin 3D boxes, and pipes under the ceiling as 3D cylinders. All of it is classical computer vision with no hand input, and it also runs on a Renaissance painting (Carpaccio's *St Augustine*). An interactive editor lets you adjust the result. Local diffusion and patch-copying comparisons, a known-region evaluation pilot, and a manually refined accessory-mask demo are available; see the completion sections below.
 
 | Hand annotation (7 boxes) | Automatic annotation (4 boxes) | Novel views (top: holes in magenta, bottom: push-pull fill) |
 |---|---|---|
@@ -295,5 +295,234 @@ tests/          test_tip.py (geometry/rendering) · test_annotation_tools.py (de
 - [ ] Cross pipes along X, door casings as frames, and splitting touching proposals
 - [ ] Solids: tilted axes, and the SAM tracer for shapes GrabCut can't separate
 - [ ] Diffusion inpainting on the rectified plane textures vs. on the original photo (the main experiment)
+- [x] Eight-mask known-region reconstruction pilot on one hallway (not held-out-view evaluation)
 - [ ] Photograph about 6 scenes, plus held-out nearby views for evaluation
 - [ ] Hole/seam/line-continuity comparison: unfilled vs. push-pull vs. diffusion
+
+
+## First diffusion demo
+
+The hand-annotated hallway now has Stable Diffusion 1.5 inpainting on its first
+room's left wall, right wall, floor and ceiling. All other surfaces use the
+existing push-pull baseline in diffusion mode. The completed surfaces are fixed
+textures, reused across viewpoints. Geometry and source textures are unchanged.
+
+### Show the precomputed result
+
+```bash
+python scripts/demo_diffusion.py --scene hallway_diffusion
+```
+
+This starts a local server and opens the viewer with diffusion enabled at a
+0.3 m left offset. No model or torch installation is needed for playback. The
+viewer still loads Three.js from its existing CDN, so it needs internet access.
+Use the **Original / Left / Right / Up** buttons for repeatable viewpoints.
+**F** selects simple fill; **V** selects diffusion. Click the active fill button
+again to show the original holes. **Space** starts the camera wiggle.
+
+Start with Left and alternate the fill modes: the missing strip on the left wall
+includes the bulletin board and baseboard. Right shows the opposite wall.
+The Up view's top strip and Right view's outer edge lie outside the existing
+room mesh, so texture completion cannot cover them. Large camera movements still
+expose the original TIP geometry and flat-cutout limitations.
+
+### Reproduce inference
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-diffusion.txt
+HF_HOME="$PWD/models/huggingface" .venv/bin/python scripts/complete_scene.py \
+  scenes/hallway --out scenes/hallway_diffusion \
+  --config configs/hallway_diffusion.json --device auto --resume
+.venv/bin/python scripts/render_completion.py data/annotations/hallway.json \
+  scenes/hallway_diffusion --out outputs/hallway_diffusion
+```
+
+For a fresh independent run, choose another output scene directory. `--planes
+s0_right` limits a run to one surface. `--steps`, `--seed`, `--max-side`, and
+`--device cpu|mps|cuda|auto` are available. Metal acceleration must be available to
+the process; CPU works on the tested M3 Pro as well. The default uses 25 steps,
+a maximum inference side of 512 pixels, guidance 6, and a stable per-surface seed.
+The saved four-surface demo took 195 seconds of CPU inference in total on an
+18 GB M3 Pro (excluding model loading and downloads).
+The first download is several GB. `--dry-run` reports mask and image sizes without
+loading a model or writing outputs.
+
+The model is `stable-diffusion-v1-5/stable-diffusion-inpainting`, pinned to revision
+`8a4288a76071f7280aedbdb3253bdb9e9d5d84bb`, using a DPM multistep scheduler.
+See the [model card](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting)
+and [Diffusers inpainting documentation](https://huggingface.co/docs/diffusers/using-diffusers/inpaint).
+No model training or paid API is involved.
+
+### Data and experiment boundaries
+
+- `tip/completion.py`: physical-aspect resizing, white-for-hole masks, model
+  loading and exact preservation of observed texels in the final composite.
+- `scripts/complete_scene.py`: completes a copy of an exported scene and records
+  prompts, seeds, model revision, settings and timings in `completion.json`.
+  Resume checks source/settings fingerprints before reusing a result.
+- `configs/hallway_diffusion.json`: prompts and inference-mask configuration.
+  The right-wall inference mask uses expanded component rectangles to hide the
+  removed objects' silhouettes. Final compositing still edits only original holes.
+- `scenes/hallway_diffusion/completion_inputs/`: inference inputs, masks and raw
+  generated outputs; `*_diffusion.png`: full-resolution composited textures.
+- `outputs/hallway_diffusion/`: identical-camera raw/simple/diffusion comparisons,
+  an animated camera sweep, and known-pixel preservation checks.
+
+This is a first qualitative demo, not the proposal's completed experiment.
+Prompts were tuned on this hallway. Generated content is plausible completion,
+not recovered ground truth; seams and incorrect structure remain possible.
+Original-image inpainting, held-out-view evaluation, and comparisons with other
+single-image methods remain future work. `checks.json` measures preservation of
+observed texture pixels, not reconstruction accuracy.
+
+```bash
+python tests/test_completion.py
+python tests/test_tip.py
+```
+
+
+## Automatic hallway: patch copying vs diffusion
+
+The automatic comparison uses `hallway_auto_completion`, based on the existing
+`hallway_auto` scene. It preserves both rotational extinguisher meshes, reliefs,
+ceiling tubes, room geometry, and all original textures. The older hand-annotated
+billboard demo remains available with `--scene hallway_diffusion`.
+
+```bash
+python scripts/demo_diffusion.py
+```
+
+Use **F** for push-pull, **C** for patch copying, and **V** for diffusion. Clicking
+an active fill mode reveals the raw holes. Use Original / Left / Right / Up for
+identical camera positions; Box edges shows the meshes. The Foreground toggle
+controls flat cutouts only, so it does not hide the automatic extinguisher meshes.
+Only the first room's four major surfaces receive either new method. Every other
+surface uses the same push-pull baseline across both completion modes.
+
+### Reproduce the comparison
+
+After installing `requirements-diffusion.txt` in a virtual environment:
+
+```bash
+.venv/bin/python scripts/complete_scene.py scenes/hallway_auto \
+  --out scenes/hallway_auto_completion \
+  --config configs/hallway_auto_completion.json --device cpu --resume
+.venv/bin/python scripts/complete_patches.py scenes/hallway_auto_completion \
+  --config configs/hallway_auto_completion.json
+.venv/bin/python scripts/render_completion.py data/annotations/hallway_auto.json \
+  scenes/hallway_auto_completion --out outputs/hallway_auto_completion
+```
+
+Patch copying uses fully observed donor patches from the same rectified surface,
+matched by RGB error over the available target context. It fills boundary patches
+first, feathers overlaps in synthesized regions, and favors similar vertical
+positions on walls. The default patch is 25 pixels at a maximum working side of
+512 pixels. This is a small exemplar-copying baseline, not a complete PatchMatch
+or Criminisi implementation, and it does not use Poisson blending.
+
+The right wall has a manually selected clean-plaster donor rectangle. Its
+coordinates are in `donor_regions` in the config. Diffusion uses an expanded
+`inference_regions` rectangle around the extinguisher area to suppress its
+remaining silhouette during generation. These are different method-specific
+conditioning choices: both methods use exactly the same original alpha holes for
+final compositing, geometry and evaluation viewpoints. Both preserve every known
+texture pixel exactly. Do not describe this as a completely untuned benchmark.
+
+`patch_completion.json` records source hashes, donor coordinates for every copied
+patch, settings and timings. `completion.json` records diffusion prompts, seed,
+revision and timings. `outputs/hallway_auto_completion` contains four-mode images
+at four identical viewpoints and known-pixel checks. These checks establish
+preservation, not reconstruction accuracy; there are no held-out target photos.
+
+The automatic scene's masks remove the extinguisher bodies from the wall, but
+leave some hose/accessory pixels on it. Those observed pixels are deliberately
+preserved by both methods, so ghost fragments can remain when the camera moves.
+Mesh silhouettes, alignment errors, texture stretching, copied repetitions,
+generation artifacts and uncovered geometry are still limitations. Completion
+does not repair those geometry or segmentation issues.
+
+```bash
+python tests/test_patch_completion.py
+python tests/test_completion.py
+```
+
+
+## Known-region evaluation and presentation demos
+
+`outputs/holdout_evaluation` contains a fixed eight-mask pilot: nested 32x32 and
+64x64 holes across four regions (plaster, bulletin board, floor, ceiling) of the
+original automatic hallway. Inputs are resized to physical-aspect 512-side
+textures. Hidden RGB is erased before all preprocessing and donor selection.
+Only newly hidden, originally observed pixels contribute to MAE and PSNR.
+
+```bash
+.venv/bin/python scripts/evaluate_completion.py scenes/hallway_auto \
+  --config configs/hallway_auto_completion.json --out outputs/holdout_evaluation
+```
+
+`experiment.json` freezes the cases, settings, input hashes, prompts and seeds.
+Existing per-case outputs are reused; use a fresh output directory for a new
+experiment. Outputs include per-case target/input/mask/prediction images,
+`results.json`, `scores.csv`, and a contact sheet. Evaluation has no hand-selected
+donor regions or rectangular inference masks; the diffusion mask is dilated by
+4 pixels. It runs one seed per case and completes real holes as well as synthetic
+holes, but scores only the synthetic holdouts.
+
+Pooled pixel-weighted results on these eight masks:
+
+| Method | MAE, 0-255 (lower) | PSNR dB (higher) |
+| --- | ---: | ---: |
+| Push-pull | 31.11 | 13.23 |
+| Patch copy | 14.43 | 20.40 |
+| Diffusion | 11.97 | 22.23 |
+
+By individual-case MAE, push-pull wins 3 cases, patch copying wins 3, and diffusion
+wins 2. Larger floor/ceiling gaps drive much of the pooled difference. Nested
+masks overlap; these are not eight independent scenes. The image and prompts
+were previously used in development. This is a descriptive pilot, not a claim of
+general superiority, perceptual quality, novel-view accuracy, or recovered truth.
+
+### Accessory mask cleanup
+
+```bash
+.venv/bin/python scripts/clean_hallway_masks.py
+.venv/bin/python scripts/complete_scene.py scenes/hallway_auto_clean \
+  --out scenes/hallway_clean_completion --config configs/hallway_auto_completion.json \
+  --device cpu --resume
+.venv/bin/python scripts/complete_patches.py scenes/hallway_clean_completion \
+  --config configs/hallway_auto_completion.json
+.venv/bin/python scripts/render_completion.py data/annotations/hallway_auto_clean.json \
+  scenes/hallway_clean_completion --out outputs/hallway_clean_completion
+```
+
+Cleanup writes a new source scene and matching annotation. It refuses to overwrite
+an existing cleaned source; skip that first command when using the saved scene.
+The manually traced hose/tag polygons in `configs/hallway_accessories.json`, refined
+with OpenCV GrabCut, remove
+those pixels from right-wall/floor textures and retain them as three small planar
+cutouts at the associated mesh depths. All 39 original surfaces, both rotational
+extinguisher meshes and their textures remain unchanged geometrically. Room pixels
+outside the new masks are preserved. The accessories are approximate cutouts, not
+new volumetric meshes; thin cables, shadows and geometry alignment remain limits.
+The Foreground toggle now hides those accessory cutouts, not the extinguisher bodies.
+The default `scripts/demo_diffusion.py` opens this cleaned completion scene when present.
+
+### Step inside the painting
+
+```bash
+.venv/bin/python scripts/complete_scene.py scenes/st_augustine \
+  --out scenes/st_augustine_completion --config configs/st_augustine_completion.json \
+  --device cpu --resume
+.venv/bin/python scripts/complete_patches.py scenes/st_augustine_completion \
+  --config configs/st_augustine_completion.json
+.venv/bin/python scripts/render_completion.py data/annotations/st_augustine.json \
+  scenes/st_augustine_completion --out outputs/st_augustine_completion
+python scripts/demo_diffusion.py --scene st_augustine_completion
+```
+
+This completes five room faces while preserving the original painting geometry,
+solids, tube and foreground cutouts. The large missing left-wall/ceiling regions
+make it a qualitative extrapolation stress test; no painting ground-truth scores
+are claimed. Original-image versus rectified-space inpainting is still a separate
+unfinished experiment.

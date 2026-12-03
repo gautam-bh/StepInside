@@ -1,0 +1,35 @@
+{
+  "negative_prompt": "people, furniture, fire extinguisher, new objects, window, warped lines, perspective view, room interior view, text, watermark, blurry, cartoon",
+  "prompts": {
+    "s0_right": "A seamless flat texture of an empty blank cream painted wall. Plain smooth beige plaster continuing down to a straight dark brown baseboard at the bottom. Empty wall, uniform wall surface, same lighting, photorealistic.",
+    "s0_left": "A straight-on photograph of a flat pale cream painted hallway wall with an existing bulletin board, dark brown horizontal baseboard along the bottom. Seamless continuation of plain beige plaster and the straight baseboard, same lighting and colors, flat architectural wall texture.",
+    "s0_floor": "An overhead orthographic photograph of a continuous pale beige linoleum tile floor, subtle fine speckles, straight evenly spaced tile joints, same texture, scale and lighting as the existing floor, flat floor texture.",
+    "s0_ceiling": "A straight-on upward photograph of a dark gray industrial ceiling, parallel straight pipes and structural beams, continuation of the existing ceiling texture, same colors and lighting, flat ceiling texture."
+  },
+  "negative_prompts": {
+    "s0_right": "people, furniture, fire extinguisher, new objects, window, warped lines, perspective view, room interior view, text, watermark, blurry, cartoon , shelf, shelves, table, sink, cabinet, radiator, bottles, vase, decorations, equipment, fixtures, objects on wall, chair, chair back, bench, handles, hose, fire equipment"
+  },
+  "rectangular_masks": [
+    "s0_right"
+  ],
+  "inference_regions": {
+    "s0_right": [
+      [
+        0.45,
+        0.63,
+        0.9,
+        1.0
+      ]
+    ]
+  },
+  "donor_regions": {
+    "s0_right": [
+      [
+        0.5,
+        0.3,
+        0.95,
+        0.62
+      ]
+    ]
+  }
+}

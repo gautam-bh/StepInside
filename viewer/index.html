@@ -56,6 +56,8 @@
   <h1>StepInside: <span id="scene-name"></span></h1>
   <div class="row">
     <button id="b-fill" title="F">Simple fill</button>
+    <button id="b-diffusion" title="V" hidden>Diffusion</button>
+    <button id="b-patch" title="C" hidden>Patch copy</button>
     <button id="b-fg" class="on" title="G">Foreground</button>
     <button id="b-edges" title="H">Box edges</button>
   </div>
@@ -65,6 +67,13 @@
     <button id="b-hide">Hide panel</button>
   </div>
   <span class="help-short">Drag to move · scroll to walk · Shift+drag to look</span>
+  <p id="completion-note" class="help help-long" hidden></p>
+  <div class="row help-long" id="view-presets">
+    <button data-pose="0,0,0">Original</button>
+    <button data-pose="-0.3,0,0">Left</button>
+    <button data-pose="0.3,0,0">Right</button>
+    <button data-pose="0,0.3,0">Up</button>
+  </div>
   <div id="pos"></div>
   <p class="help help-long">
     Drag to move sideways and up/down · scroll or W/S to walk forward and back ·
@@ -86,7 +95,7 @@ const base = `../scenes/${sceneName}/`;
 document.getElementById("scene-name").textContent = sceneName;
 
 const HOLE_COLOR = 0xff00ff;
-const state = { fill: false, fg: true, edges: false, wiggle: false, t0: 0 };
+const state = { fill: false, diffusion: params.get("fill") === "diffusion", fg: true, edges: false, wiggle: false, t0: 0 };
 
 function fail(msg) {
   const e = document.getElementById("err");
@@ -143,6 +152,21 @@ function quad(corners) {
 }
 
 const boxMeshes = [], fgMeshes = [], edgeLines = [];
+const patchCount = meta.planes.filter(p => p.texture_patch).length;
+const patchButton = document.getElementById("b-patch");
+patchButton.hidden = patchCount === 0;
+patchButton.title = "C: exemplar patch copy on completed surfaces; simple fill on the rest";
+state.patch = params.get("fill") === "patch" && patchCount > 0;
+const completedCount = meta.planes.filter(p => p.texture_diffusion).length;
+const diffusionButton = document.getElementById("b-diffusion");
+diffusionButton.hidden = completedCount === 0;
+diffusionButton.textContent = "Diffusion";
+diffusionButton.title = "V: diffusion on completed surfaces; simple fill on the rest";
+const completionNote = document.getElementById("completion-note");
+completionNote.hidden = completedCount === 0 && patchCount === 0;
+completionNote.textContent = `Diffusion on ${completedCount} surfaces; simple fill elsewhere. F: simple fill · V: diffusion.`;
+if (patchCount) completionNote.textContent += ` Patch copy on ${patchCount} surfaces. C: patch copy.`;
+if (!completedCount) state.diffusion = false;
 function lathe(p) {
   // Surface of revolution; uv (i / segments, j / (points - 1)) matches the texture.
   const pts = p.profile.map(([r, y]) => new THREE.Vector2(r, y));
@@ -165,6 +189,8 @@ await Promise.all(meta.planes.map(async (p) => {
   const raw = await loadTex(p.texture);
   if (p.kind === "box" || p.kind === "lathe" || p.kind === "tube") {
     const filled = await loadTex(p.texture_filled);
+    const completed = p.texture_diffusion ? await loadTex(p.texture_diffusion) : filled;
+    const patched = p.texture_patch ? await loadTex(p.texture_patch) : filled;
     const mat = new THREE.MeshBasicMaterial({ map: raw, side: THREE.DoubleSide });
     // Paint holes (alpha < 0.5) solid magenta instead of seeing through them,
     // so a hole in a near wall doesn't show the boxes behind it.
@@ -173,7 +199,7 @@ await Promise.all(meta.planes.map(async (p) => {
         "#include <map_fragment>\n if (diffuseColor.a < 0.5) diffuseColor = vec4(1.0, 0.0, 1.0, 1.0);\n diffuseColor.a = 1.0;");
     };
     const mesh = new THREE.Mesh(geo, mat);
-    mesh.userData = { raw, filled };
+    mesh.userData = { raw, filled, completed, patched };
     boxMeshes.push(mesh);
     scene.add(mesh);
     const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, p.kind === "box" ? 1 : 30),
@@ -206,6 +232,10 @@ const limits = {
   z: zLimits,
 };
 const pose = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0 };
+for (const key of ["x", "y", "z"]) {
+  const value = Number(params.get(key));
+  if (Number.isFinite(value)) pose[key] = value;
+}
 const clamp = (v, [a, b]) => Math.min(b, Math.max(a, v));
 
 function applyPose() {
@@ -225,11 +255,16 @@ function applyPose() {
 
 function setButtons() {
   document.getElementById("b-fill").classList.toggle("on", state.fill);
+  diffusionButton.classList.toggle("on", state.diffusion);
+  patchButton.classList.toggle("on", state.patch);
+  patchButton.setAttribute("aria-pressed", state.patch);
+  document.getElementById("b-fill").setAttribute("aria-pressed", state.fill);
+  diffusionButton.setAttribute("aria-pressed", state.diffusion);
   document.getElementById("b-fg").classList.toggle("on", state.fg);
   document.getElementById("b-edges").classList.toggle("on", state.edges);
   document.getElementById("b-wiggle").classList.toggle("on", state.wiggle);
   for (const m of boxMeshes) {
-    m.material.map = state.fill ? m.userData.filled : m.userData.raw;
+    m.material.map = state.patch ? m.userData.patched : state.diffusion ? m.userData.completed : state.fill ? m.userData.filled : m.userData.raw;
     m.material.needsUpdate = true;
   }
   fgMeshes.forEach((m) => (m.visible = state.fg));
@@ -237,17 +272,29 @@ function setButtons() {
 }
 
 const actions = {
-  fill: () => { state.fill = !state.fill; setButtons(); },
+  fill: () => { state.fill = !state.fill; state.diffusion = false; state.patch = false; setButtons(); },
+  diffusion: () => { if (completedCount) { state.diffusion = !state.diffusion; state.fill = false; state.patch = false; setButtons(); } },
+  patch: () => { if (patchCount) { state.patch = !state.patch; state.fill = false; state.diffusion = false; setButtons(); } },
   fg: () => { state.fg = !state.fg; setButtons(); },
   edges: () => { state.edges = !state.edges; setButtons(); },
   wiggle: () => { state.wiggle = !state.wiggle; state.t0 = performance.now(); setButtons(); },
   reset: () => { Object.assign(pose, { x: 0, y: 0, z: 0, yaw: 0, pitch: 0 }); state.wiggle = false; setButtons(); },
 };
 document.getElementById("b-fill").onclick = actions.fill;
+diffusionButton.onclick = actions.diffusion;
+patchButton.onclick = actions.patch;
 document.getElementById("b-fg").onclick = actions.fg;
 document.getElementById("b-edges").onclick = actions.edges;
 document.getElementById("b-wiggle").onclick = actions.wiggle;
 document.getElementById("b-reset").onclick = actions.reset;
+document.querySelectorAll("#view-presets button").forEach(button => {
+  button.onclick = () => {
+    const [x, y, z] = button.dataset.pose.split(",").map(Number);
+    Object.assign(pose, {x, y, z, yaw: 0, pitch: 0});
+    state.wiggle = false;
+    setButtons();
+  };
+});
 document.getElementById("b-hide").onclick = () => {
   document.getElementById("panel").style.display = "none";
   document.getElementById("toggle").style.display = "block";
@@ -289,6 +336,8 @@ const keys = new Set();
 addEventListener("keydown", (e) => {
   const k = e.key.toLowerCase();
   if (k === "f") actions.fill();
+  else if (k === "v") actions.diffusion();
+  else if (k === "c") actions.patch();
   else if (k === "g") actions.fg();
   else if (k === "h") actions.edges();
   else if (k === "r") actions.reset();

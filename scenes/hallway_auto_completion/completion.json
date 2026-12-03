@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "surfaces": {
+    "s0_right": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, furniture, fire extinguisher, new objects, window, warped lines, perspective view, room interior view, text, watermark, blurry, cartoon , shelf, shelves, table, sink, cabinet, radiator, bottles, vase, decorations, equipment, fixtures, objects on wall, chair, chair back, bench, handles, hose, fire equipment",
+      "mask_rectangles": true,
+      "inference_regions": [
+        [
+          0.45,
+          0.63,
+          0.9,
+          1.0
+        ]
+      ],
+      "prompt": "A seamless flat texture of an empty blank cream painted wall. Plain smooth beige plaster continuing down to a straight dark brown baseboard at the bottom. Empty wall, uniform wall surface, same lighting, photorealistic.",
+      "actual_seed": 69265528,
+      "device": "cpu",
+      "seconds": 52.92,
+      "fingerprint": "0d168c4ea1c82a645a33c460d585c7e52d708cc44dd9bc8d61656cb77c15a951",
+      "output": "s0_right_diffusion.png",
+      "inference_size": [
+        512,
+        344
+      ],
+      "content_size": [
+        512,
+        341
+      ]
+    },
+    "s0_left": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, furniture, fire extinguisher, new objects, window, warped lines, perspective view, room interior view, text, watermark, blurry, cartoon",
+      "mask_rectangles": false,
+      "prompt": "A straight-on photograph of a flat pale cream painted hallway wall with an existing bulletin board, dark brown horizontal baseboard along the bottom. Seamless continuation of plain beige plaster and the straight baseboard, same lighting and colors, flat architectural wall texture.",
+      "actual_seed": 1216355991,
+      "device": "cpu",
+      "seconds": 51.73,
+      "fingerprint": "2a2260f3bf6275a24e11db0b07e6eae0a4512481644399d9912d528a9574f433",
+      "output": "s0_left_diffusion.png",
+      "inference_size": [
+        512,
+        344
+      ],
+      "content_size": [
+        512,
+        341
+      ]
+    },
+    "s0_floor": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, furniture, fire extinguisher, new objects, window, warped lines, perspective view, room interior view, text, watermark, blurry, cartoon",
+      "mask_rectangles": false,
+      "prompt": "An overhead orthographic photograph of a continuous pale beige linoleum tile floor, subtle fine speckles, straight evenly spaced tile joints, same texture, scale and lighting as the existing floor, flat floor texture.",
+      "actual_seed": 678298986,
+      "device": "cpu",
+      "seconds": 52.14,
+      "fingerprint": "0ea29fc3bedc95bacb55989bba9d90ef0209d2ffc9e612027ec92e8dc1915214",
+      "output": "s0_floor_diffusion.png",
+      "inference_size": [
+        336,
+        512
+      ],
+      "content_size": [
+        331,
+        512
+      ]
+    },
+    "s0_ceiling": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, furniture, fire extinguisher, new objects, window, warped lines, perspective view, room interior view, text, watermark, blurry, cartoon",
+      "mask_rectangles": false,
+      "prompt": "A straight-on upward photograph of a dark gray industrial ceiling, parallel straight pipes and structural beams, continuation of the existing ceiling texture, same colors and lighting, flat ceiling texture.",
+      "actual_seed": 1760961359,
+      "device": "cpu",
+      "seconds": 51.11,
+      "fingerprint": "e1a1a6d4c366f96fde43bfa69c59159ce8535135a2eabff43b5009d772c47d26",
+      "output": "s0_ceiling_diffusion.png",
+      "inference_size": [
+        336,
+        512
+      ],
+      "content_size": [
+        331,
+        512
+      ]
+    }
+  },
+  "source_scene": "hallway_auto",
+  "source_hash": "088a125620448469ff2e90307f21a3c7674af47b75048360404435e141189821"
+}

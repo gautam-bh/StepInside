@@ -1,0 +1,15 @@
+{
+  "known_texel_max_error": {
+    "s0_floor": 0.0,
+    "s0_ceiling": 0.0,
+    "s0_left": 0.0,
+    "s0_right": 0.0
+  },
+  "completed_surfaces": [
+    "s0_ceiling",
+    "s0_floor",
+    "s0_left",
+    "s0_right"
+  ],
+  "note": "Pixel-preservation checks, not reconstruction quality metrics. Other surfaces use push-pull."
+}

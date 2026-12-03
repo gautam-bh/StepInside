@@ -1,0 +1,70 @@
+STEPINSIDE - FOUR-MINUTE DEMO WALKTHROUGH
+
+Before presenting
+Run the hallway launcher. Playback uses saved textures, so no inference is needed.
+The viewer loads Three.js from its existing CDN; keep internet available.
+Have the results brief and saved comparison images open as backups.
+
+0:00 - What the system does
+Show the source hallway and the Original viewpoint.
+Say: "We reconstruct an approximate room from a single photograph using classical
+computer vision and simple geometry. We then complete missing surface textures
+so nearby camera movements reveal plausible content."
+
+0:30 - Explain the missing data
+Open the cleaned hallway:
+http://127.0.0.1:8765/viewer/?scene=hallway_clean_completion&fill=diffusion&x=-0.3
+Choose Left, then click the active fill mode to reveal magenta holes.
+Enable Box edges briefly to show the room, extinguisher meshes, and ceiling tubes.
+Say: "These regions are either outside the input photograph or hidden behind
+objects. We work on flattened 2D surface textures, then map them back onto the
+same geometry. The extinguishers stay as rotational meshes."
+
+1:00 - Compare methods
+Stay at the Left viewpoint; use F for push-pull, C for patch copy, V for diffusion.
+Repeat at Right. Do not move the camera between methods.
+Say: "Push-pull propagates colors. Patch copying reuses observed texture from the
+same surface. Diffusion generates missing content from visible context and a
+surface description. Every mode uses fixed saved textures across viewpoints."
+Explain that manually selected clean plaster donors and an enlarged diffusion
+inference region were used for the qualitative hallway demo. The final target
+holes are the same. The quantitative pilot uses neither of those manual choices.
+
+1:45 - Present the pilot evidence
+Open StepInside-results-brief.pdf.
+Say: "We erased known regions before filling and compared with the hidden original
+pixels. Across eight masks on four regions of this one hallway, pooled MAE was
+31.11 for push-pull, 14.43 for copying, and 11.97 for diffusion. Lower is better."
+Then qualify: "No method wins every region: by MAE the per-case wins are 3, 3 and
+2 respectively. Masks are nested and overlap, and the hallway was used during
+development. These are pilot reconstruction scores, not a general benchmark."
+Show the bulletin-board crop: plausible generated detail can still be incorrect.
+
+2:45 - Step inside a painting
+Open:
+http://127.0.0.1:8765/viewer/?scene=st_augustine_completion&fill=diffusion&x=-0.3
+Show Original and Left, then alternate F, C and V. Use small camera movements.
+Say: "The same pipeline can turn a painted interior into a navigable scene.
+This is a qualitative extrapolation demo; we have no hidden-view ground truth
+for the painting. Large missing areas and inaccurate geometry remain difficult."
+
+3:30 - Explain limits and next experiment
+Say: "Filling improves appearance but does not fix geometry or recover the true
+hidden scene. Some accessories remain planar cutouts. Diffusion can invent
+objects; copying can repeat or misalign patterns. Our next main experiment is
+original-image inpainting versus rectified-surface inpainting, followed by more
+scenes and held-out nearby photographs."
+
+Useful controls
+F: push-pull. C: patch copy. V: diffusion.
+Click the active method again: raw holes.
+Original / Left / Right / Up: repeatable viewpoints.
+Box edges: geometry outlines. Space: automatic camera motion. R: reset.
+Foreground: flat cutouts only; rotational meshes remain visible.
+
+Do not claim
+- That a score on these eight overlapping masks proves general superiority.
+- That the painting has quantitative ground-truth evaluation.
+- That generated details are recovered truth.
+- That the original-image-vs-rectified-space experiment is complete.
+- That accessory cutouts are full 3D hose meshes.

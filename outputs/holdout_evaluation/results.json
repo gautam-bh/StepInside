@@ -1,0 +1,239 @@
+{
+  "scope": "Eight nested masks across four regions of one previously used hallway; descriptive pilot only.",
+  "aggregation": "pixel-weighted across all masks; nested targets overlap",
+  "aggregate": {
+    "simple": {
+      "mae_255": 31.107698567708333,
+      "psnr_db": 13.226076494719962,
+      "seconds": 0.121
+    },
+    "patch": {
+      "mae_255": 14.431412760416666,
+      "psnr_db": 20.40368623783398,
+      "seconds": 36.614
+    },
+    "diffusion": {
+      "mae_255": 11.97373046875,
+      "psnr_db": 22.22625748670207,
+      "seconds": 602.351
+    }
+  },
+  "rows": [
+    {
+      "case": "plaster_32",
+      "method": "simple",
+      "seconds": 0.016,
+      "mae_255": 2.7900390625,
+      "mse_255": 9.2216796875,
+      "psnr_db": 38.48270327821561,
+      "pixels": 1024
+    },
+    {
+      "case": "plaster_32",
+      "method": "patch",
+      "seconds": 4.023,
+      "mae_255": 1.5511067708333333,
+      "mse_255": 3.8245442708333335,
+      "psnr_db": 42.3050066842504,
+      "pixels": 1024
+    },
+    {
+      "case": "plaster_32",
+      "method": "diffusion",
+      "seconds": 55.915,
+      "mae_255": 2.4287109375,
+      "mse_255": 7.411783854166667,
+      "psnr_db": 39.43157615130851,
+      "pixels": 1024
+    },
+    {
+      "case": "plaster_64",
+      "method": "simple",
+      "seconds": 0.011,
+      "mae_255": 3.4259440104166665,
+      "mse_255": 16.158040364583332,
+      "psnr_db": 36.04691672155445,
+      "pixels": 4096
+    },
+    {
+      "case": "plaster_64",
+      "method": "patch",
+      "seconds": 5.126,
+      "mae_255": 4.409830729166667,
+      "mse_255": 26.427571614583332,
+      "psnr_db": 33.910231024974266,
+      "pixels": 4096
+    },
+    {
+      "case": "plaster_64",
+      "method": "diffusion",
+      "seconds": 83.47,
+      "mae_255": 3.811279296875,
+      "mse_255": 16.009847005208332,
+      "psnr_db": 36.08693179174173,
+      "pixels": 4096
+    },
+    {
+      "case": "board_32",
+      "method": "simple",
+      "seconds": 0.011,
+      "mae_255": 15.618489583333334,
+      "mse_255": 405.6790364583333,
+      "psnr_db": 22.048977948340244,
+      "pixels": 1024
+    },
+    {
+      "case": "board_32",
+      "method": "patch",
+      "seconds": 4.677,
+      "mae_255": 23.8662109375,
+      "mse_255": 881.8994140625,
+      "psnr_db": 18.676613068117433,
+      "pixels": 1024
+    },
+    {
+      "case": "board_32",
+      "method": "diffusion",
+      "seconds": 61.397,
+      "mae_255": 16.193033854166668,
+      "mse_255": 395.0328776041667,
+      "psnr_db": 22.164471184873573,
+      "pixels": 1024
+    },
+    {
+      "case": "board_64",
+      "method": "simple",
+      "seconds": 0.026,
+      "mae_255": 23.55126953125,
+      "mse_255": 873.5857747395834,
+      "psnr_db": 18.717748073964454,
+      "pixels": 4096
+    },
+    {
+      "case": "board_64",
+      "method": "patch",
+      "seconds": 8.051,
+      "mae_255": 37.552897135416664,
+      "mse_255": 2037.53515625,
+      "psnr_db": 15.039752499424443,
+      "pixels": 4096
+    },
+    {
+      "case": "board_64",
+      "method": "diffusion",
+      "seconds": 87.966,
+      "mae_255": 31.732096354166668,
+      "mse_255": 1489.0930989583333,
+      "psnr_db": 16.401585099257264,
+      "pixels": 4096
+    },
+    {
+      "case": "floor_32",
+      "method": "simple",
+      "seconds": 0.011,
+      "mae_255": 25.075846354166668,
+      "mse_255": 1435.2744140625,
+      "psnr_db": 16.561454179027553,
+      "pixels": 1024
+    },
+    {
+      "case": "floor_32",
+      "method": "patch",
+      "seconds": 1.162,
+      "mae_255": 9.060546875,
+      "mse_255": 176.240234375,
+      "psnr_db": 25.669752991735564,
+      "pixels": 1024
+    },
+    {
+      "case": "floor_32",
+      "method": "diffusion",
+      "seconds": 68.318,
+      "mae_255": 9.545572916666666,
+      "mse_255": 204.0546875,
+      "psnr_db": 25.033337851254363,
+      "pixels": 1024
+    },
+    {
+      "case": "floor_64",
+      "method": "simple",
+      "seconds": 0.017,
+      "mae_255": 15.83447265625,
+      "mse_255": 817.0380859375,
+      "psnr_db": 19.00838059382039,
+      "pixels": 4096
+    },
+    {
+      "case": "floor_64",
+      "method": "patch",
+      "seconds": 1.909,
+      "mae_255": 13.325846354166666,
+      "mse_255": 486.111328125,
+      "psnr_db": 21.263446190674813,
+      "pixels": 4096
+    },
+    {
+      "case": "floor_64",
+      "method": "diffusion",
+      "seconds": 78.179,
+      "mae_255": 7.371826171875,
+      "mse_255": 148.142822265625,
+      "psnr_db": 26.423997467389686,
+      "pixels": 4096
+    },
+    {
+      "case": "ceiling_32",
+      "method": "simple",
+      "seconds": 0.018,
+      "mae_255": 111.52180989583333,
+      "mse_255": 15045.408528645834,
+      "psnr_db": 6.356763762143571,
+      "pixels": 1024
+    },
+    {
+      "case": "ceiling_32",
+      "method": "patch",
+      "seconds": 6.761,
+      "mae_255": 3.2708333333333335,
+      "mse_255": 28.824869791666668,
+      "psnr_db": 33.53313006701291,
+      "pixels": 1024
+    },
+    {
+      "case": "ceiling_32",
+      "method": "diffusion",
+      "seconds": 93.155,
+      "mae_255": 10.197591145833334,
+      "mse_255": 223.26204427083334,
+      "psnr_db": 24.64265463881716,
+      "pixels": 1024
+    },
+    {
+      "case": "ceiling_64",
+      "method": "simple",
+      "seconds": 0.011,
+      "mae_255": 73.97526041666667,
+      "mse_255": 9537.626790364584,
+      "psnr_db": 8.336400364853468,
+      "pixels": 4096
+    },
+    {
+      "case": "ceiling_64",
+      "method": "patch",
+      "seconds": 4.905,
+      "mae_255": 7.431315104166667,
+      "mse_255": 139.88818359375,
+      "psnr_db": 26.672993298411775,
+      "pixels": 4096
+    },
+    {
+      "case": "ceiling_64",
+      "method": "diffusion",
+      "seconds": 73.951,
+      "mae_255": 7.362223307291667,
+      "mse_255": 86.576904296875,
+      "psnr_db": 28.756783080442837,
+      "pixels": 4096
+    }
+  ]
+}
