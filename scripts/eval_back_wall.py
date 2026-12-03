@@ -24,7 +24,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from tip.auto_annotate import _lab, downscale, find_back_wall, gradients, to_gray  # noqa: E402
+from tip.auto_annotate import (_lab, _segments, downscale, find_back_wall,  # noqa: E402
+                               gradients, stop_votes, to_gray)
 from tip.textures import load_image  # noqa: E402
 
 
@@ -68,7 +69,9 @@ def main():
         gx, gy = gradients(to_gray(small), sigma=1.0)
         vp = tuple(v * s for v in ann["vanishing_point"])
         try:
-            found, _ = find_back_wall(gx, gy, vp, lab=_lab(small))
+            segs = _segments(image, max_side=1600, min_frac=0.008, margin_deg=1.0)
+            stops = stop_votes(segs, ann["vanishing_point"], small.shape[1], small.shape[0], scale=s)
+            found, _ = find_back_wall(gx, gy, vp, lab=_lab(small), stops=stops)
         except ValueError as e:
             print(f"{name:20s} {'-':>6s}  {e}")
             continue

@@ -40,38 +40,19 @@
   an explicit 2-D determinant. All 27 tests pass again, as do the other four
   suites.
 
+- **2026-12-03 16:40 PT** — Back-wall search improved. Two new terms in
+  `tip/auto_annotate.py`: `ray_contrast` (colour difference *across* each
+  corner's room-edge ray, instead of edge crispness *along* it) and
+  `stop_votes` (the inner endpoints of vanishing-point-converging line segments
+  vote for where the back wall is). Both wired into `find_back_wall` and
+  `auto_annotate_array`. **Mean IoU 0.508 → 0.630 over 11 scenes, with no
+  regression on anything that already worked.** Last Supper 0.21 → 0.62, Night
+  Cafe 0.11 → 0.63, School of Athens 0.30 → 0.56. All 27 annotation tests still
+  pass (now ~4 min, was ~2).
+
 ## In progress
 
-- **Making the back-wall search work automatically on paintings.** Diagnosis is
-  done and is solid; no fix yet. New: `scripts/eval_back_wall.py` scores the
-  search against every saved annotation (IoU at that annotation's own VP).
-  **Baseline: mean IoU 0.508 over 11 scenes, 5 of them above 0.7** - the photos
-  and St Augustine are the 5; the six famous paintings are 0.08-0.30.
-
-  Measured findings (experiments in the session scratchpad, not in the repo):
-  1. The *search* is correct; the *objective* is wrong. The rectangle it picks
-     beats the reference on all three terms at once (rays, side edges, split)
-     on all six paintings, so no reweighting of those three can fix it.
-  2. The objective is biased toward small rectangles, and only on paintings.
-     Scaling the correct rectangle about the VP, the score peaks at k=1.0-1.2
-     on the hallway and St Augustine (sharp) but at k=0.3-0.5 on the paintings,
-     where the landscape is nearly flat. `_edge_terms` returns mean edge
-     strength *per unit length*, so a short crisp furniture outline beats a long
-     soft room corner - and paintings draw furniture crisply and corners softly.
-  3. Masking the clutter the pipeline already detects (cutouts, solids) does
-     NOT fix it: IoU stays 0.08-0.41. The decoys are not only the furniture.
-  4. Two new signals each help partially and both trade against the cases that
-     already work: line-termination votes (where VP-converging segments stop)
-     reach mean 0.47 but drop St Augustine 0.99 -> 0.41; a 3-D (x1, x2, y1)
-     top-edge search with a sqrt(width) factor reaches 0.514 but drops the
-     hallway 0.88 -> 0.71.
-
-  Next thing to try (from the user's suggestion, which the data supports - the
-  top edge is the reliably visible one): find the ceiling/back-wall row, then
-  get its horizontal extent by *tracking* the two ceiling/side-wall junctions
-  outward with the existing `track_edge_line`, rather than by thresholding the
-  row. Then take y2 from a room-height prior when the floor junction is hidden,
-  gated on the top edge not sitting at the image border.
+- Nothing.
 
 ## Blocked
 

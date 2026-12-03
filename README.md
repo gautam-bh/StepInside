@@ -73,7 +73,8 @@ python scripts/face_textures.py data/annotations/hallway.json   # rectified, unf
 
 # Tests
 python tests/test_tip.py                 # geometry + rendering
-python tests/test_annotation_tools.py    # auto-annotation (VP, back wall, deeper boxes, objects, solids) + editor, ~2 min
+python tests/test_annotation_tools.py    # auto-annotation (VP, back wall, deeper boxes, objects, solids) + editor, ~4 min
+python scripts/eval_back_wall.py         # back-wall IoU against every saved annotation
 ```
 
 **Viewer controls:** drag to move sideways and up/down · scroll or `W`/`S` to walk forward and back (go through the doorway and down the corridor) · `A`/`D` strafe · `Q`/`E` up/down · hold `Shift` to run · `Shift`+drag to look around · `F` toggles the simple fill · `C` and `V` switch to the patch-copy and diffusion fills on scenes that have them (clicking the fill that is already on shows the raw holes instead) · `G` toggles the foreground · `H` shows box edges · `Space` wiggles · `R` resets. Holes (no photo data) show in magenta.
@@ -239,7 +240,9 @@ flowchart TD
 1. **Camera.** Pinhole camera at the origin with the vanishing point as the principal point (the classic TIP assumption), so the room's depth axis is the optical axis. Focal length comes from `focal_35mm` (26 mm unless measured, see below).
    - **Finding the vanishing point.** There are up to three candidates. One is a vote by strong edge pixels. Another is a vote by straight line segments (OpenCV's LSD) weighted by length, so a painting's brush strokes, cracks and carpet patterns count for little. The third is the painter's **distance-point construction** run backwards: square tiles laid at 45° have edges converging to two points on the horizon at VP ∓ f. Each tile family alone is a bundle of nearly parallel lines whose meeting point is poorly pinned. So (vx, vy, f) is fitted jointly: the two distance points plus the room's own receding lines at the VP, with segments weighted by length squared (short tile edges near the horizon have biased directions). This also *measures* the focal length instead of assuming one. On a synthetic room with diagonal tiles and a 35 mm lens it recovers the VP to within 1 px and f to within 2%. On Vermeer's *The Music Lesson* it puts the VP on the lady's sleeve, where Vermeer's pinhole has been found, with f ≈ 39 mm. Candidates that explain less than half the long-line evidence of the best one are dropped. Each remaining one is refined jointly with the back wall, without drifting off what the lines say, and the best back-wall fit wins.
 2. **Boxes.**
-   - **Finding the back wall.** Rectangles around the VP are scored by edge strength along their sides and the four room corners, plus a **surface-split** term. Every room surface except the back wall runs along the depth axis (a wall's paint and baseboard, the floor's boards), so along a ray from the VP the colour barely changes until the ray crosses onto the back wall. Each ray is fitted with two constant pieces split where it meets the rectangle, and the term is the colour variance this split explains, averaged over rays. A rectangle hugging a piece of furniture splits rays where nothing changes and leaves the real room corner inside one piece. In paintings, the corners are soft shading changes and the furniture outlines are crisp, so edges alone pick the furniture; the split term finds the room. The gains are tabulated per ray and side position and summed with cumulative sums, so all ~10⁷ rectangles are still scored exhaustively. Deeper boxes are kept only when they are seen through an opening: a doorway, or a clear band of back wall around the first box. A niche or cupboard that fills the wall is not a corridor.
+   - **Finding the back wall.** Rectangles around the VP are scored by edge strength along their sides and the four room corners, plus a **surface-split** term. Every room surface except the back wall runs along the depth axis (a wall's paint and baseboard, the floor's boards), so along a ray from the VP the colour barely changes until the ray crosses onto the back wall. Each ray is fitted with two constant pieces split where it meets the rectangle, and the term is the colour variance this split explains, averaged over rays. A rectangle hugging a piece of furniture splits rays where nothing changes and leaves the real room corner inside one piece. In paintings, the corners are soft shading changes and the furniture outlines are crisp, so edges alone pick the furniture; the split term finds the room. Two further terms exist for the same reason, because on the paintings below the edge score alone is close to flat (scaling the correct rectangle about the VP changes it by about a fifth across a five-fold change of size, against a sharp peak on a photograph, so the search is reading noise). The gains are tabulated per ray and side position and summed with cumulative sums, so all ~10⁷ rectangles are still scored exhaustively. Deeper boxes are kept only when they are seen through an opening: a doorway, or a clear band of back wall around the first box. A niche or cupboard that fills the wall is not a corridor.
+     - **Colour across the room edge** ([`ray_contrast`](tip/auto_annotate.py)). `ray_support` asks whether a crisp edge runs *along* each corner's room-edge ray. The two sides of a real room edge are two different surfaces, so instead this samples a parallel ray a few pixels to either side and takes the distance between the two mean Lab colours. It asks whether the ray separates a ceiling from a wall, rather than whether anybody drew a line there.
+     - **Where the depth lines stop** ([`stop_votes`](tip/auto_annotate.py)). A line through the VP in the image is a line parallel to the room's depth axis in 3D, so it lies on a side wall, the floor or the ceiling, and it must end at the back wall. The inner endpoint of every VP-converging line segment is therefore a length-weighted vote for one back-wall edge. These segments are collected more loosely than the VP vote's, which deliberately drops near-horizontal lines: a room edge near the horizon *is* near-horizontal.
    - The back-wall rectangle is placed at depth `D`, chosen so the floor sits `camera_height` below the camera. Floor, ceiling and side walls run from the back wall toward the camera, out to where they leave the image ([`tip/geometry.py`](tip/geometry.py)). Each extra `segments` box continues behind the previous one. Automatically, the corridor boxes come from a dynamic program over box ends (`find_deeper_boxes`). It drops boxes thinner than 5% of the depth, so a doorway is found separately (`find_opening`): the largest rectangle in the back wall with a strong lintel edge clearly below the wall's top and jamb edges down to the floor. It becomes a door-frame box 3% of the room's depth deep, so the lintel and jambs are wall faces rather than being smeared onto the corridor ceiling. Its depth comes from its rectangle's bottom edge on the floor, and the previous back wall is split into bands around the opening, so the hallway becomes 7 boxes: room → door frame → 5 corridor stretches → end wall, about 49 m away.
 3. **Textures.** For every texel on every plane, we find its 3D point, project it into the photo and sample bilinearly (inverse mapping, so there are no gaps). This removes the perspective distortion: each wall and floor becomes a flat, front-on image, which is where completion will happen. Texels that fall outside the photo, inside a foreground object, or where another plane hides this one in the photo (found with a plane-ID buffer from the input camera) get `alpha = 0`; these are the holes ([`tip/textures.py`](tip/textures.py)).
 4. **Objects.** Each room-aligned object becomes a small box (front, sides, top, back) from its floor contact rows. Its faces are ordinary textured planes, so it hides what's behind it in the photo (those texels become holes) and moves with correct parallax.
@@ -379,6 +382,69 @@ A few things each painting taught:
   reason). No scene is built from it. A back-wall score is a goodness-of-fit,
   not evidence that a room is there; nothing in the pipeline can currently say
   "this is not an interior".
+
+### Making the back wall automatic
+
+Setting the room by hand is the honest description of the gallery above, so the
+next question was whether the search could be fixed. `scripts/eval_back_wall.py`
+scores `find_back_wall` by IoU against each saved annotation, at that
+annotation's own vanishing point, so the back wall is measured on its own rather
+than through the VP search.
+
+The first thing that measurement showed is that **the search was not the
+problem, the objective was**. On all six paintings the rectangle it picked beat
+the reference on all three of its terms at once (corner rays, side edges,
+surface split), so no reweighting of those three could ever have helped. Two
+more diagnostics explain why:
+
+- Scaling the *correct* rectangle about the vanishing point, the score peaks
+  sharply at full size on the hallway and *St Augustine*, but on the paintings
+  it peaks at 30–50% of the true size and the landscape is nearly flat. The
+  search was finding the global maximum of a function that had no useful peak.
+- Masking the clutter the pipeline already detects (cutouts, solids) does **not**
+  fix it. The decoys are not only the furniture: `_edge_terms` scores mean edge
+  strength *per unit length*, so any short crisp side beats a long soft one, and
+  paintings draw furniture crisply and room corners softly.
+
+So the two terms described in [How it works](#how-it-works), step 2 were added —
+colour *across* each room-edge ray, and where the room's depth lines stop. Both
+ask about surfaces and structure rather than about how crisply something is
+drawn. Measured with `scripts/eval_back_wall.py`:
+
+| scene | before | after |
+|---|---:|---:|
+| Leonardo, *The Last Supper* | 0.21 | **0.62** |
+| Van Gogh, *The Night Café* | 0.11 | **0.63** |
+| Raphael, *School of Athens* | 0.30 | **0.56** |
+| Van Gogh, *The Bedroom* | 0.08 | 0.26 |
+| Velázquez, *Las Meninas* | 0.08 | 0.10 |
+| Van Eyck, *Arnolfini Portrait* | 0.23 | 0.18 |
+| Carpaccio, *St Augustine* | 0.99 | 0.99 |
+| Hallway (hand / auto / cleaned) | 0.88 | 0.88 |
+| Synthetic furnished room | 0.93 | 0.93 |
+| **mean IoU over 11 scenes** | **0.508** | **0.630** |
+
+Nothing that already worked moved. End to end on the *Last Supper* the automatic
+back wall is now `[405, 245, 883, 493]` against the `[405, 180, 870, 500]` set by
+hand: both vertical edges essentially exact, the floor line within 8 px, and only
+the ceiling line too low. That is the difference between a box around Christ's
+head and the room.
+
+Three honest limits on this result:
+
+- The two weights were tuned on these eleven scenes, and six of the references
+  are *my own hand estimates* of the room rather than ground truth. The large
+  moves are real; the exact weights are fitted to this set.
+- Half the paintings are still wrong. The *Arnolfini* and *Las Meninas* have no
+  visible floor/wall junction anywhere and are painted dark, so neither new term
+  has much to work with.
+- The back wall is no longer always the bottleneck. On the *School of Athens* the
+  automatic **vanishing point** now lands outside the fresco, and the deeper-box
+  dynamic program invents nested corridor boxes inside a flat back wall. Those
+  are different components.
+
+The gallery scenes above still use the hand annotations, which remain better
+than what the search produces.
 
 ### Reproduce
 
@@ -723,6 +789,7 @@ scripts/        annotate.py · show_annotation.py · build_scene.py · render_vi
                 paintings_figure.py (contact sheet across the painting scenes)
                 complete_scene.py (diffusion) · complete_patches.py (patch copy) · render_completion.py
                 evaluate_completion.py · clean_hallway_masks.py · demo_diffusion.py · serve.py · build_site.py
+                eval_back_wall.py (back-wall IoU against the saved annotations)
 configs/        completion prompts, donor/inference regions and accessory masks, one JSON per demo
 viewer/         three.js interactive viewer (loads scenes/<name>/scene.json)
 site/           local gallery page; examples.json is generated by build_site.py
@@ -749,7 +816,7 @@ tests/          test_tip.py (geometry/rendering) · test_annotation_tools.py (de
 - Object detection needs the front face's outline to be mostly visible (not hidden behind something else). Its depth comes from the receding edges, so a box whose side matches the background in color can come out too shallow.
 - The photo has no data close to the camera along the side walls, so even a small sideways step reveals large holes there (see the left/right views).
 - The focal length is an assumption (26 mm equivalent) unless the floor shows diagonal tiles (distance points).
-- Paintings: Carpaccio's *St Augustine* works end to end. On the six other paintings tried so far the vanishing point is often right but the back wall is not, and had to be set by hand; see [Famous paintings](#famous-paintings) for what fails in each. On Vermeer's *Music Lesson* the VP and focal length are right, but the back wall still comes out wrong (about half its true width): the right side of that room is out of frame, and the search only tries rectangles inside the image.
+- Paintings: Carpaccio's *St Augustine* works end to end. On the six other paintings the room was set by hand; the back-wall search has since been improved (mean IoU 0.508 → 0.630, see [Making the back wall automatic](#making-the-back-wall-automatic)) but is still wrong on three of them, and the hand annotations remain better than what it produces. On Vermeer's *Music Lesson* the VP and focal length are right, but the back wall still comes out wrong (about half its true width): the right side of that room is out of frame, and the search only tries rectangles inside the image.
 - Completion fills holes but does not repair geometry. A mesh silhouette, a misplaced cutout, a stretched texture or a mask that left part of an object on the wall all survive the fill, because every observed texel is preserved exactly by design.
 - The completion prompts are written per scene and per surface, by hand. Diffusion also gets a hand-placed inference rectangle on the hallway's right wall and patch copying a hand-picked donor rectangle, so the two are not an untuned head-to-head benchmark.
 - Stable Diffusion's safety checker refuses some perfectly ordinary textures. It rejects Van Gogh's bedroom floor on every seed tried, and the pipeline then refuses to save that surface rather than writing a black image.
