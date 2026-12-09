@@ -1,0 +1,419 @@
+{
+  "image": "arnolfini.jpg",
+  "width": 1280,
+  "height": 1751,
+  "focal": 1264.611111111111,
+  "principal": [
+    645.0,
+    520.0
+  ],
+  "boxes": [
+    {
+      "x": [
+        -0.9523809523809524,
+        1.2825396825396826
+      ],
+      "y": [
+        -1.6,
+        1.1936507936507936
+      ],
+      "z": [
+        -1.6436862532719558,
+        -3.211710758377425
+      ]
+    }
+  ],
+  "planes": [
+    {
+      "name": "s0_floor",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_floor.png",
+      "hole_fraction": 0.4944,
+      "corners": [
+        [
+          -0.95238,
+          -1.6,
+          -3.21171
+        ],
+        [
+          1.28254,
+          -1.6,
+          -3.21171
+        ],
+        [
+          1.28254,
+          -1.6,
+          -1.64369
+        ],
+        [
+          -0.95238,
+          -1.6,
+          -1.64369
+        ]
+      ],
+      "texture_filled": "s0_floor_filled.jpg",
+      "texture_diffusion": "s0_floor_diffusion.png",
+      "texture_patch": "s0_floor_patch.png"
+    },
+    {
+      "name": "s0_ceiling",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_ceiling.png",
+      "hole_fraction": 0.8452,
+      "corners": [
+        [
+          -0.95238,
+          1.19365,
+          -1.64369
+        ],
+        [
+          1.28254,
+          1.19365,
+          -1.64369
+        ],
+        [
+          1.28254,
+          1.19365,
+          -3.21171
+        ],
+        [
+          -0.95238,
+          1.19365,
+          -3.21171
+        ]
+      ],
+      "texture_filled": "s0_ceiling_filled.jpg",
+      "texture_diffusion": "s0_ceiling_diffusion.png",
+      "texture_patch": "s0_ceiling_patch.png"
+    },
+    {
+      "name": "s0_left",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_left.png",
+      "hole_fraction": 0.2455,
+      "corners": [
+        [
+          -0.95238,
+          1.19365,
+          -1.64369
+        ],
+        [
+          -0.95238,
+          1.19365,
+          -3.21171
+        ],
+        [
+          -0.95238,
+          -1.6,
+          -3.21171
+        ],
+        [
+          -0.95238,
+          -1.6,
+          -1.64369
+        ]
+      ],
+      "texture_filled": "s0_left_filled.jpg",
+      "texture_diffusion": "s0_left_diffusion.png",
+      "texture_patch": "s0_left_patch.png"
+    },
+    {
+      "name": "s0_right",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_right.png",
+      "hole_fraction": 0.9996,
+      "corners": [
+        [
+          1.28254,
+          1.19365,
+          -3.21171
+        ],
+        [
+          1.28254,
+          1.19365,
+          -1.64369
+        ],
+        [
+          1.28254,
+          -1.6,
+          -1.64369
+        ],
+        [
+          1.28254,
+          -1.6,
+          -3.21171
+        ]
+      ],
+      "texture_filled": "s0_right_filled.jpg",
+      "texture_diffusion": "s0_right_diffusion.png",
+      "texture_patch": "s0_right_patch.png"
+    },
+    {
+      "name": "s0_back",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_back.png",
+      "hole_fraction": 0.3925,
+      "corners": [
+        [
+          -0.95238,
+          1.19365,
+          -3.21171
+        ],
+        [
+          1.28254,
+          1.19365,
+          -3.21171
+        ],
+        [
+          1.28254,
+          -1.6,
+          -3.21171
+        ],
+        [
+          -0.95238,
+          -1.6,
+          -3.21171
+        ]
+      ],
+      "texture_filled": "s0_back_filled.jpg",
+      "texture_diffusion": "s0_back_diffusion.png",
+      "texture_patch": "s0_back_patch.png"
+    },
+    {
+      "name": "w_relief1_right",
+      "kind": "box",
+      "segment": 0,
+      "texture": "w_relief1_right.png",
+      "hole_fraction": 0.617,
+      "corners": [
+        [
+          -0.51009,
+          0.68141,
+          -2.72179
+        ],
+        [
+          -0.51009,
+          0.68141,
+          -4.01909
+        ],
+        [
+          -0.51009,
+          0.25827,
+          -4.01909
+        ],
+        [
+          -0.51009,
+          0.25827,
+          -2.72179
+        ]
+      ],
+      "texture_filled": "w_relief1_right_filled.jpg"
+    },
+    {
+      "name": "w_relief1_bottom",
+      "kind": "box",
+      "segment": 0,
+      "texture": "w_relief1_bottom.png",
+      "hole_fraction": 0.6176,
+      "corners": [
+        [
+          -0.95238,
+          0.25827,
+          -2.72179
+        ],
+        [
+          -0.51009,
+          0.25827,
+          -2.72179
+        ],
+        [
+          -0.51009,
+          0.25827,
+          -4.01909
+        ],
+        [
+          -0.95238,
+          0.25827,
+          -4.01909
+        ]
+      ],
+      "texture_filled": "w_relief1_bottom_filled.jpg"
+    },
+    {
+      "name": "w_relief1_top",
+      "kind": "box",
+      "segment": 0,
+      "texture": "w_relief1_top.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          -0.95238,
+          0.68141,
+          -4.01909
+        ],
+        [
+          -0.51009,
+          0.68141,
+          -4.01909
+        ],
+        [
+          -0.51009,
+          0.68141,
+          -2.72179
+        ],
+        [
+          -0.95238,
+          0.68141,
+          -2.72179
+        ]
+      ],
+      "texture_filled": "w_relief1_top_filled.jpg"
+    },
+    {
+      "name": "w_relief1_front",
+      "kind": "box",
+      "segment": 0,
+      "texture": "w_relief1_front.png",
+      "hole_fraction": 0.0,
+      "corners": [
+        [
+          -0.95238,
+          0.68141,
+          -2.72179
+        ],
+        [
+          -0.51009,
+          0.68141,
+          -2.72179
+        ],
+        [
+          -0.51009,
+          0.25827,
+          -2.72179
+        ],
+        [
+          -0.95238,
+          0.25827,
+          -2.72179
+        ]
+      ],
+      "texture_filled": "w_relief1_front_filled.jpg"
+    },
+    {
+      "name": "w_relief1_back",
+      "kind": "box",
+      "segment": 0,
+      "texture": "w_relief1_back.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          -0.51009,
+          0.68141,
+          -4.01909
+        ],
+        [
+          -0.95238,
+          0.68141,
+          -4.01909
+        ],
+        [
+          -0.95238,
+          0.25827,
+          -4.01909
+        ],
+        [
+          -0.51009,
+          0.25827,
+          -4.01909
+        ]
+      ],
+      "texture_filled": "w_relief1_back_filled.jpg"
+    },
+    {
+      "name": "fg_cutout1",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_cutout1.png",
+      "hole_fraction": 0.2513,
+      "corners": [
+        [
+          0.05633,
+          0.6974,
+          -1.69604
+        ],
+        [
+          0.84895,
+          0.6974,
+          -1.69604
+        ],
+        [
+          0.84895,
+          -1.6,
+          -1.69604
+        ],
+        [
+          0.05633,
+          -1.6,
+          -1.69604
+        ]
+      ]
+    },
+    {
+      "name": "fg_cutout2",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_cutout2.png",
+      "hole_fraction": 0.4813,
+      "corners": [
+        [
+          0.05828,
+          -0.87615,
+          -2.37765
+        ],
+        [
+          0.17861,
+          -0.87615,
+          -2.37765
+        ],
+        [
+          0.17861,
+          -1.6,
+          -2.37765
+        ],
+        [
+          0.05828,
+          -1.6,
+          -2.37765
+        ]
+      ]
+    }
+  ],
+  "completion": {
+    "method": "diffusion",
+    "manifest": "completion.json",
+    "surfaces": [
+      "s0_back",
+      "s0_ceiling",
+      "s0_floor",
+      "s0_left",
+      "s0_right"
+    ],
+    "fallback": "push-pull for surfaces without texture_diffusion"
+  },
+  "patch_completion": {
+    "manifest": "patch_completion.json",
+    "surfaces": [
+      "s0_back",
+      "s0_ceiling",
+      "s0_floor",
+      "s0_left",
+      "s0_right"
+    ],
+    "fallback": "push-pull for surfaces without texture_patch"
+  }
+}

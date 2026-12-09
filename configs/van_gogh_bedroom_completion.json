@@ -1,0 +1,12 @@
+{
+  "_note": "The floor is deliberately not completed here. Stable Diffusion 1.5's safety checker flags the generated Bedroom floor on every seed and prompt tried, so tip.completion.inpaint refuses to save it; the floor keeps the push-pull baseline. The prompt that was rejected is kept below.",
+  "_rejected_prompts": {
+    "s0_floor": "A flat overhead texture of a painted wooden plank floor in Van Gogh's thick impasto style, warm red-brown and pale ochre boards running in straight parallel lines with pale green streaks, heavy visible brushstrokes, continue the existing plank pattern, empty floor."
+  },
+  "negative_prompt": "photograph, photorealistic, people, human figures, text, signature, watermark, smooth gradient, blurry, modern furniture",
+  "prompts": {
+    "s0_left": "A flat straight-on texture of a painted bedroom wall in Van Gogh's style, pale blue-violet plaster with thick visible brushstrokes, a plain wooden baseboard along the bottom, continue the existing wall colour and brush direction, no objects.",
+    "s0_right": "A flat straight-on texture of a painted bedroom wall in Van Gogh's style, pale blue-violet plaster with thick visible brushstrokes and a plain wooden baseboard along the bottom, continue the existing wall colour and brush direction, no objects.",
+    "s0_back": "A flat straight-on texture of a painted bedroom wall in Van Gogh's style, pale blue plaster with thick visible brushstrokes, continue the existing wall colour and the straight baseboard, empty wall without pictures or furniture."
+  }
+}

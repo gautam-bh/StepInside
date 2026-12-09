@@ -22,8 +22,12 @@ sys.path.insert(0, str(ROOT))
 # Scene -> the caption under its column.
 PAINTINGS = {
     "st_augustine": "Carpaccio, St Augustine",
+    "van_gogh_bedroom": "Van Gogh, The Bedroom",
+    "arnolfini": "Van Eyck, Arnolfini Portrait",
     "last_supper": "Leonardo, The Last Supper",
+    "las_meninas": "Velázquez, Las Meninas",
     "night_cafe": "Van Gogh, The Night Café",
+    "school_of_athens": "Raphael, School of Athens",
 }
 
 TILE_H = 260

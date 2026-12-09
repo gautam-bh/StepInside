@@ -1,0 +1,40 @@
+{
+  "image": "data/images/mona_lisa.jpg",
+  "vanishing_point": [
+    253.8,
+    1327.4
+  ],
+  "back_wall": [
+    175.0,
+    1027.0,
+    724.0,
+    1678.0
+  ],
+  "focal_35mm": 26.0,
+  "camera_height": 1.6,
+  "segments": [
+    [
+      202.0,
+      1162.0,
+      484.0,
+      1492.0
+    ],
+    [
+      220.0,
+      1270.0,
+      376.0,
+      1456.0
+    ],
+    [
+      232.0,
+      1294.0,
+      298.0,
+      1384.0
+    ]
+  ],
+  "objects": [],
+  "solids": [],
+  "reliefs": [],
+  "tubes": [],
+  "foreground": []
+}

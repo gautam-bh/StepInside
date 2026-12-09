@@ -72,6 +72,142 @@
   ]
  },
  {
+  "id": "van_gogh_bedroom",
+  "title": "The Bedroom",
+  "medium": "Vincent van Gogh, 1888 \u00b7 oil on canvas",
+  "kind": "Painting",
+  "annotated": "Mixed",
+  "blurb": "The room corner, the baseboard and the vanishing point were set in the editor; everything inside the room was then found automatically. Both yellow chairs and the bed stand up as cutouts, so stepping sideways slides them across the wall behind them and opens the floor they hid. The automatic back-wall search had picked the window shutters instead: Van Gogh's crisp outlines beat the room's own soft corners.",
+  "width": 1280,
+  "height": 1016,
+  "input": "../scenes/van_gogh_bedroom/input.jpg",
+  "thumb": "thumbs/van_gogh_bedroom.jpg",
+  "annotation": "../outputs/van_gogh_bedroom/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/van_gogh_bedroom/original_holes.jpg",
+    "filled": "../outputs/van_gogh_bedroom/original_filled.jpg"
+   },
+   {
+    "label": "0.45 m left",
+    "holes": "../outputs/van_gogh_bedroom/left_0.45m_holes.jpg",
+    "filled": "../outputs/van_gogh_bedroom/left_0.45m_filled.jpg"
+   },
+   {
+    "label": "0.45 m right",
+    "holes": "../outputs/van_gogh_bedroom/right_0.45m_holes.jpg",
+    "filled": "../outputs/van_gogh_bedroom/right_0.45m_filled.jpg"
+   },
+   {
+    "label": "0.45 m up",
+    "holes": "../outputs/van_gogh_bedroom/up_0.45m_holes.jpg",
+    "filled": "../outputs/van_gogh_bedroom/up_0.45m_filled.jpg"
+   },
+   {
+    "label": "2.2 m forward",
+    "holes": "../outputs/van_gogh_bedroom/forward_2.2m_holes.jpg",
+    "filled": "../outputs/van_gogh_bedroom/forward_2.2m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/van_gogh_bedroom/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Round solids",
+    "1"
+   ],
+   [
+    "Cutouts",
+    "4"
+   ],
+   [
+    "Depth",
+    "11.0 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "6.7 \u00d7 5.9 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "arnolfini",
+  "title": "The Arnolfini Portrait",
+  "medium": "Jan van Eyck, 1434 \u00b7 oil on oak",
+  "kind": "Painting",
+  "annotated": "Mixed",
+  "blurb": "The smallest room in the gallery: about 2.2 \u00d7 2.8 \u00d7 3.2 m, which is why its camera steps are 0.15 m. The couple are found automatically and stand as cutouts in front of the wall, so a small step to the side moves them across the convex mirror and opens the window wall. Van Eyck's orthogonals do not meet in one point, so the vanishing point was placed at the mirror.",
+  "width": 1280,
+  "height": 1751,
+  "input": "../scenes/arnolfini/input.jpg",
+  "thumb": "thumbs/arnolfini.jpg",
+  "annotation": "../outputs/arnolfini/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/arnolfini/original_holes.jpg",
+    "filled": "../outputs/arnolfini/original_filled.jpg"
+   },
+   {
+    "label": "0.15 m left",
+    "holes": "../outputs/arnolfini/left_0.15m_holes.jpg",
+    "filled": "../outputs/arnolfini/left_0.15m_filled.jpg"
+   },
+   {
+    "label": "0.15 m right",
+    "holes": "../outputs/arnolfini/right_0.15m_holes.jpg",
+    "filled": "../outputs/arnolfini/right_0.15m_filled.jpg"
+   },
+   {
+    "label": "0.15 m up",
+    "holes": "../outputs/arnolfini/up_0.15m_holes.jpg",
+    "filled": "../outputs/arnolfini/up_0.15m_filled.jpg"
+   },
+   {
+    "label": "0.75 m forward",
+    "holes": "../outputs/arnolfini/forward_0.75m_holes.jpg",
+    "filled": "../outputs/arnolfini/forward_0.75m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/arnolfini/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Wall boxes",
+    "1"
+   ],
+   [
+    "Cutouts",
+    "2"
+   ],
+   [
+    "Depth",
+    "3.2 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "2.2 \u00d7 2.8 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
   "id": "last_supper",
   "title": "The Last Supper",
   "medium": "Leonardo da Vinci, 1495\u20131498 \u00b7 tempera on plaster",
@@ -140,6 +276,74 @@
   ]
  },
  {
+  "id": "las_meninas",
+  "title": "Las Meninas",
+  "medium": "Diego Vel\u00e1zquez, 1656 \u00b7 oil on canvas",
+  "kind": "Painting",
+  "annotated": "Mixed",
+  "blurb": "With the vanishing point in the lit doorway, the painting's own perspective gives a room 7.2 \u00d7 5.3 m and 9.9 m deep: the one painting here whose implied room needs no apology. The canvas on its easel, the Infanta and two of her maids are found standing on the floor, so the easel swings across the back wall as the camera moves while the doorway stays put.",
+  "width": 1280,
+  "height": 1473,
+  "input": "../scenes/las_meninas/input.jpg",
+  "thumb": "thumbs/las_meninas.jpg",
+  "annotation": "../outputs/las_meninas/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/las_meninas/original_holes.jpg",
+    "filled": "../outputs/las_meninas/original_filled.jpg"
+   },
+   {
+    "label": "0.45 m left",
+    "holes": "../outputs/las_meninas/left_0.45m_holes.jpg",
+    "filled": "../outputs/las_meninas/left_0.45m_filled.jpg"
+   },
+   {
+    "label": "0.45 m right",
+    "holes": "../outputs/las_meninas/right_0.45m_holes.jpg",
+    "filled": "../outputs/las_meninas/right_0.45m_filled.jpg"
+   },
+   {
+    "label": "0.45 m up",
+    "holes": "../outputs/las_meninas/up_0.45m_holes.jpg",
+    "filled": "../outputs/las_meninas/up_0.45m_filled.jpg"
+   },
+   {
+    "label": "2.2 m forward",
+    "holes": "../outputs/las_meninas/forward_2.2m_holes.jpg",
+    "filled": "../outputs/las_meninas/forward_2.2m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/las_meninas/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Wall boxes",
+    "1"
+   ],
+   [
+    "Cutouts",
+    "4"
+   ],
+   [
+    "Depth",
+    "9.9 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "7.2 \u00d7 5.3 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
   "id": "night_cafe",
   "title": "The Night Caf\u00e9",
   "medium": "Vincent van Gogh, 1888 \u00b7 oil on canvas",
@@ -200,6 +404,78 @@
    [
     "Width \u00d7 height",
     "23.5 \u00d7 9.8 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "school_of_athens",
+  "title": "The School of Athens",
+  "medium": "Raphael, 1509\u20131511 \u00b7 fresco",
+  "kind": "Painting",
+  "annotated": "Mixed",
+  "blurb": "A barrel-vaulted basilica forced into two boxes: the near bay, then the far arch behind it, with the vanishing point between Plato and Aristotle. Six philosophers are found standing on the steps. The vault reads as a flat ceiling, which is the clearest limit of the box model in the gallery \u2014 and the photograph had to be cropped out of the Stanza's own wall first, or the detector annotated the room the fresco hangs in.",
+  "width": 1015,
+  "height": 785,
+  "input": "../scenes/school_of_athens/input.jpg",
+  "thumb": "thumbs/school_of_athens.jpg",
+  "annotation": "../outputs/school_of_athens/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/school_of_athens/original_holes.jpg",
+    "filled": "../outputs/school_of_athens/original_filled.jpg"
+   },
+   {
+    "label": "0.9 m left",
+    "holes": "../outputs/school_of_athens/left_0.9m_holes.jpg",
+    "filled": "../outputs/school_of_athens/left_0.9m_filled.jpg"
+   },
+   {
+    "label": "0.9 m right",
+    "holes": "../outputs/school_of_athens/right_0.9m_holes.jpg",
+    "filled": "../outputs/school_of_athens/right_0.9m_filled.jpg"
+   },
+   {
+    "label": "0.9 m up",
+    "holes": "../outputs/school_of_athens/up_0.9m_holes.jpg",
+    "filled": "../outputs/school_of_athens/up_0.9m_filled.jpg"
+   },
+   {
+    "label": "4.5 m forward",
+    "holes": "../outputs/school_of_athens/forward_4.5m_holes.jpg",
+    "filled": "../outputs/school_of_athens/forward_4.5m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/school_of_athens/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "2"
+   ],
+   [
+    "Round solids",
+    "2"
+   ],
+   [
+    "Wall boxes",
+    "1"
+   ],
+   [
+    "Cutouts",
+    "6"
+   ],
+   [
+    "Depth",
+    "13.0 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "3.8 \u00d7 3.9 m"
    ],
    [
     "Lens",
@@ -445,6 +721,36 @@
   ]
  },
  {
+  "id": "arnolfini_completion",
+  "title": "Arnolfini completion",
+  "medium": "",
+  "kind": "Scene",
+  "annotated": "",
+  "blurb": "",
+  "width": 1280,
+  "height": 1751,
+  "input": "../scenes/arnolfini_completion/input.jpg",
+  "thumb": "thumbs/arnolfini_completion.jpg",
+  "annotation": null,
+  "views": [],
+  "sweep": null,
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Depth",
+    "3.2 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "2.2 \u00d7 2.8 m"
+   ]
+  ]
+ },
+ {
   "id": "hallway_auto_clean",
   "title": "Hallway auto clean",
   "medium": "",
@@ -623,6 +929,36 @@
    [
     "Width \u00d7 height",
     "9.7 \u00d7 6.0 m"
+   ]
+  ]
+ },
+ {
+  "id": "van_gogh_bedroom_completion",
+  "title": "Van gogh bedroom completion",
+  "medium": "",
+  "kind": "Scene",
+  "annotated": "",
+  "blurb": "",
+  "width": 1280,
+  "height": 1016,
+  "input": "../scenes/van_gogh_bedroom_completion/input.jpg",
+  "thumb": "thumbs/van_gogh_bedroom_completion.jpg",
+  "annotation": null,
+  "views": [],
+  "sweep": null,
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Depth",
+    "11.0 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "6.7 \u00d7 5.9 m"
    ]
   ]
  }

@@ -1,0 +1,10 @@
+{
+  "negative_prompt": "photograph, photorealistic, people, human figures, faces, text, signature, watermark, blurry, modern furniture",
+  "prompts": {
+    "s0_floor": "A flat overhead texture of a fifteenth century Flemish painted interior floor, wide pale wooden planks running in straight parallel lines, warm brown oil paint with fine detail, continue the existing plank pattern.",
+    "s0_ceiling": "A flat rectified texture of a fifteenth century Flemish painted ceiling, dark brown timber beams running in straight parallel lines over pale boards, aged oil paint, continue the existing beam spacing.",
+    "s0_left": "A flat straight-on texture of a fifteenth century Flemish painted chamber wall, muted grey green plaster with a dark wooden window frame and shutters, oil paint with soft modelling, continue the existing wall colour, empty wall.",
+    "s0_right": "A flat straight-on texture of a fifteenth century Flemish painted chamber wall, deep red bed hangings and muted plaster, oil paint with soft folds, continue the existing colours, no people.",
+    "s0_back": "A flat straight-on texture of a fifteenth century Flemish painted chamber wall, pale warm grey plaster with soft even light, oil paint, continue the existing wall colour, empty wall without objects."
+  }
+}

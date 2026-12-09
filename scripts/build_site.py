@@ -33,6 +33,33 @@ EXAMPLES = {
             "so moving the camera shows him in front of the cabinet and back wall, not painted on them."
         ),
     ),
+    "van_gogh_bedroom": dict(
+        title="The Bedroom",
+        medium="Vincent van Gogh, 1888 · oil on canvas",
+        kind="Painting",
+        annotated="Mixed",
+        outputs="van_gogh_bedroom",
+        blurb=(
+            "The room corner, the baseboard and the vanishing point were set in the editor; everything "
+            "inside the room was then found automatically. Both yellow chairs and the bed stand up as "
+            "cutouts, so stepping sideways slides them across the wall behind them and opens the floor "
+            "they hid. The automatic back-wall search had picked the window shutters instead: Van Gogh's "
+            "crisp outlines beat the room's own soft corners."
+        ),
+    ),
+    "arnolfini": dict(
+        title="The Arnolfini Portrait",
+        medium="Jan van Eyck, 1434 · oil on oak",
+        kind="Painting",
+        annotated="Mixed",
+        outputs="arnolfini",
+        blurb=(
+            "The smallest room in the gallery: about 2.2 × 2.8 × 3.2 m, which is why its camera steps "
+            "are 0.15 m. The couple are found automatically and stand as cutouts in front of the wall, "
+            "so a small step to the side moves them across the convex mirror and opens the window wall. "
+            "Van Eyck's orthogonals do not meet in one point, so the vanishing point was placed at the mirror."
+        ),
+    ),
     "last_supper": dict(
         title="The Last Supper",
         medium="Leonardo da Vinci, 1495–1498 · tempera on plaster",
@@ -44,6 +71,19 @@ EXAMPLES = {
             "temple, where Leonardo put it. The back wall had to be set by hand, because the table hides "
             "the junction between the far wall and the floor — the edge the search needs. No apostle "
             "becomes a cutout for the same reason: nothing in the picture reaches the floor."
+        ),
+    ),
+    "las_meninas": dict(
+        title="Las Meninas",
+        medium="Diego Velázquez, 1656 · oil on canvas",
+        kind="Painting",
+        annotated="Mixed",
+        outputs="las_meninas",
+        blurb=(
+            "With the vanishing point in the lit doorway, the painting's own perspective gives a room "
+            "7.2 × 5.3 m and 9.9 m deep: the one painting here whose implied room needs no apology. "
+            "The canvas on its easel, the Infanta and two of her maids are found standing on the floor, "
+            "so the easel swings across the back wall as the camera moves while the doorway stays put."
         ),
     ),
     "night_cafe": dict(
@@ -58,6 +98,20 @@ EXAMPLES = {
             "painted on it. And the room the perspective implies is 23 m wide and 26 m deep — Van Gogh "
             "tilted the floor up until the horizon sits almost on the wall's base, which under a single "
             "pinhole means a hall, not a café."
+        ),
+    ),
+    "school_of_athens": dict(
+        title="The School of Athens",
+        medium="Raphael, 1509–1511 · fresco",
+        kind="Painting",
+        annotated="Mixed",
+        outputs="school_of_athens",
+        blurb=(
+            "A barrel-vaulted basilica forced into two boxes: the near bay, then the far arch behind it, "
+            "with the vanishing point between Plato and Aristotle. Six philosophers are found standing on "
+            "the steps. The vault reads as a flat ceiling, which is the clearest limit of the box model in "
+            "the gallery — and the photograph had to be cropped out of the Stanza's own wall first, or "
+            "the detector annotated the room the fresco hangs in."
         ),
     ),
     "hallway_auto": dict(
