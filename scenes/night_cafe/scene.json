@@ -303,7 +303,11 @@
           -1.6,
           -2.93474
         ]
-      ]
+      ],
+      "bulge": {
+        "texture": "fg_cutout1_bulge.png",
+        "depth": 0.11288
+      }
     },
     {
       "name": "fg_cutout2",
@@ -332,7 +336,11 @@
           -1.6,
           -6.87959
         ]
-      ]
+      ],
+      "bulge": {
+        "texture": "fg_cutout2_bulge.png",
+        "depth": 0.11405
+      }
     },
     {
       "name": "fg_cutout3",
@@ -361,7 +369,11 @@
           -1.6,
           -2.0658
         ]
-      ]
+      ],
+      "bulge": {
+        "texture": "fg_cutout3_bulge.png",
+        "depth": 0.04843
+      }
     },
     {
       "name": "fg_cutout4",
@@ -390,7 +402,11 @@
           -1.6,
           -3.95484
         ]
-      ]
+      ],
+      "bulge": {
+        "texture": "fg_cutout4_bulge.png",
+        "depth": 0.05057
+      }
     },
     {
       "name": "fg_cutout5",
@@ -419,7 +435,11 @@
           -1.6,
           -6.21475
         ]
-      ]
+      ],
+      "bulge": {
+        "texture": "fg_cutout5_bulge.png",
+        "depth": 0.11889
+      }
     },
     {
       "name": "fg_cutout6",
@@ -448,7 +468,11 @@
           -1.6,
           -2.89454
         ]
-      ]
+      ],
+      "bulge": {
+        "texture": "fg_cutout6_bulge.png",
+        "depth": 0.03286
+      }
     },
     {
       "name": "fg_cutout7",
@@ -477,7 +501,11 @@
           -1.6,
           -5.64546
         ]
-      ]
+      ],
+      "bulge": {
+        "texture": "fg_cutout7_bulge.png",
+        "depth": 0.07172
+      }
     },
     {
       "name": "fg_cutout8",
@@ -506,7 +534,11 @@
           -1.6,
           -8.26319
         ]
-      ]
+      ],
+      "bulge": {
+        "texture": "fg_cutout8_bulge.png",
+        "depth": 0.09373
+      }
     },
     {
       "name": "fg_cutout9",
@@ -535,7 +567,11 @@
           -1.6,
           -7.9952
         ]
-      ]
+      ],
+      "bulge": {
+        "texture": "fg_cutout9_bulge.png",
+        "depth": 0.13622
+      }
     },
     {
       "name": "fg_cutout10",
@@ -564,7 +600,11 @@
           -1.6,
           -6.06193
         ]
-      ]
+      ],
+      "bulge": {
+        "texture": "fg_cutout10_bulge.png",
+        "depth": 0.09764
+      }
     },
     {
       "name": "fg_cutout11",
@@ -593,7 +633,11 @@
           -1.6,
           -3.44781
         ]
-      ]
+      ],
+      "bulge": {
+        "texture": "fg_cutout11_bulge.png",
+        "depth": 0.02764
+      }
     }
   ]
 }

@@ -522,7 +522,11 @@
           -1.6,
           -5.35186
         ]
-      ]
+      ],
+      "bulge": {
+        "texture": "fg_cutout1_bulge.png",
+        "depth": 0.20162
+      }
     },
     {
       "name": "fg_cutout2",
@@ -551,7 +555,11 @@
           -1.6,
           -9.30025
         ]
-      ]
+      ],
+      "bulge": {
+        "texture": "fg_cutout2_bulge.png",
+        "depth": 0.1359
+      }
     },
     {
       "name": "fg_cutout3",
@@ -580,7 +588,11 @@
           -1.6,
           -4.73104
         ]
-      ]
+      ],
+      "bulge": {
+        "texture": "fg_cutout3_bulge.png",
+        "depth": 0.06564
+      }
     },
     {
       "name": "fg_cutout4",
@@ -609,7 +621,11 @@
           -1.6,
           -9.23829
         ]
-      ]
+      ],
+      "bulge": {
+        "texture": "fg_cutout4_bulge.png",
+        "depth": 0.06715
+      }
     },
     {
       "name": "fg_cutout5",
@@ -638,7 +654,11 @@
           -1.6,
           -4.20075
         ]
-      ]
+      ],
+      "bulge": {
+        "texture": "fg_cutout5_bulge.png",
+        "depth": 0.02339
+      }
     }
   ]
 }

@@ -1395,7 +1395,11 @@
         ]
       ],
       "texture": "fg_extinguishers.png",
-      "hole_fraction": 0.3833
+      "hole_fraction": 0.3833,
+      "bulge": {
+        "texture": "fg_extinguishers_bulge.png",
+        "depth": 0.06344
+      }
     }
   ]
 }

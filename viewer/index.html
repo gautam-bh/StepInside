@@ -59,6 +59,7 @@
     <button id="b-diffusion" title="V" hidden>Diffusion</button>
     <button id="b-patch" title="C" hidden>Patch copy</button>
     <button id="b-fg" class="on" title="G">Foreground</button>
+    <button id="b-round" title="T: give cutouts rounded depth instead of flat cards" hidden>Rounded</button>
     <button id="b-edges" title="H">Box edges</button>
   </div>
   <div class="row">
@@ -95,7 +96,8 @@ const base = `../scenes/${sceneName}/`;
 document.getElementById("scene-name").textContent = sceneName;
 
 const HOLE_COLOR = 0xff00ff;
-const state = { fill: false, diffusion: params.get("fill") === "diffusion", fg: true, edges: false, wiggle: false, t0: 0 };
+const state = { fill: false, diffusion: params.get("fill") === "diffusion", fg: true, round: params.get("round") !== "0",
+  edges: false, wiggle: false, t0: 0 };
 
 function fail(msg) {
   const e = document.getElementById("err");
@@ -120,9 +122,14 @@ try {
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.autoClear = false;
 document.getElementById("stage").appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
+// Cutouts are drawn after the room with a cleared depth buffer: always over
+// the room (classic TIP), but a rounded cutout hides its own back and the
+// cutouts behind it.
+const fgScene = new THREE.Scene();
 scene.background = new THREE.Color(HOLE_COLOR);
 
 // The vanishing point is the principal point, so it is generally off-center
@@ -151,7 +158,7 @@ function quad(corners) {
   return g;
 }
 
-const boxMeshes = [], fgMeshes = [], edgeLines = [];
+const boxMeshes = [], fgMeshes = [], roundMeshes = [], edgeLines = [];
 const patchCount = meta.planes.filter(p => p.texture_patch).length;
 const patchButton = document.getElementById("b-patch");
 patchButton.hidden = patchCount === 0;
@@ -173,6 +180,45 @@ function lathe(p) {
   const g = new THREE.LatheGeometry(pts, 64);
   g.translate(p.axis[0], 0, p.axis[1]);
   return g;
+}
+
+function bulged(p, img) {
+  // A cutout with body: a grid over its card, each vertex moved along its own
+  // view ray (so the original view is unchanged) by the bulge map's height,
+  // toward the camera for the front and away from it for the back. The two
+  // meet at the outline, where the height is 0.
+  const cv = document.createElement("canvas");
+  cv.width = img.width; cv.height = img.height;
+  const ctx = cv.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0);
+  const hd = ctx.getImageData(0, 0, cv.width, cv.height).data;
+  const cols = cv.width, rows = cv.height, depth = p.bulge.depth;
+  const [tl, tr, , bl] = p.corners.map((c) => new THREE.Vector3(...c));
+  const u = tr.clone().sub(tl), v = bl.clone().sub(tl);
+  const index = [];
+  for (let j = 0; j < rows - 1; j++)
+    for (let i = 0; i < cols - 1; i++) {
+      const a = j * cols + i, b = a + 1, c = a + cols, d = c + 1;
+      index.push(a, c, b, b, c, d);
+    }
+  return [1, -1].map((sign) => {
+    const pos = new Float32Array(cols * rows * 3), uv = new Float32Array(cols * rows * 2);
+    const P = new THREE.Vector3();
+    for (let j = 0; j < rows; j++)
+      for (let i = 0; i < cols; i++) {
+        const k = j * cols + i, s = i / (cols - 1), t = j / (rows - 1);
+        P.copy(tl).addScaledVector(u, s).addScaledVector(v, t);
+        const h = (hd[k * 4] / 255) * depth;
+        P.multiplyScalar(1 - (sign * h) / -P.z);
+        pos.set([P.x, P.y, P.z], k * 3);
+        uv.set([s, 1 - t], k * 2);
+      }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+    g.setIndex(index);
+    return g;
+  });
 }
 
 function tube(p) {
@@ -214,7 +260,16 @@ await Promise.all(meta.planes.map(async (p) => {
     const mesh = new THREE.Mesh(geo, mat);
     mesh.renderOrder = 10;
     fgMeshes.push(mesh);
-    scene.add(mesh);
+    fgScene.add(mesh);
+    if (p.bulge) {
+      const img = (await loadTex(p.bulge.texture)).image;
+      const rmat = new THREE.MeshBasicMaterial({ map: raw, side: THREE.DoubleSide, alphaTest: 0.5 });
+      for (const g of bulged(p, img)) {
+        const rm = new THREE.Mesh(g, rmat);
+        roundMeshes.push(rm);
+        fgScene.add(rm);
+      }
+    }
   }
 }));
 
@@ -253,6 +308,9 @@ function applyPose() {
     `fwd ${(-camera.position.z).toFixed(2)} m` + (yaw || pitch ? `  yaw ${yaw.toFixed(0)}° pitch ${pitch.toFixed(0)}°` : "");
 }
 
+const roundButton = document.getElementById("b-round");
+roundButton.hidden = roundMeshes.length === 0;
+
 function setButtons() {
   document.getElementById("b-fill").classList.toggle("on", state.fill);
   diffusionButton.classList.toggle("on", state.diffusion);
@@ -267,7 +325,11 @@ function setButtons() {
     m.material.map = state.patch ? m.userData.patched : state.diffusion ? m.userData.completed : state.fill ? m.userData.filled : m.userData.raw;
     m.material.needsUpdate = true;
   }
-  fgMeshes.forEach((m) => (m.visible = state.fg));
+  const round = state.round && roundMeshes.length > 0;
+  roundButton.classList.toggle("on", round);
+  roundButton.setAttribute("aria-pressed", round);
+  fgMeshes.forEach((m) => (m.visible = state.fg && !round));
+  roundMeshes.forEach((m) => (m.visible = state.fg && round));
   edgeLines.forEach((e) => (e.visible = state.edges));
 }
 
@@ -276,6 +338,7 @@ const actions = {
   diffusion: () => { if (completedCount) { state.diffusion = !state.diffusion; state.fill = false; state.patch = false; setButtons(); } },
   patch: () => { if (patchCount) { state.patch = !state.patch; state.fill = false; state.diffusion = false; setButtons(); } },
   fg: () => { state.fg = !state.fg; setButtons(); },
+  round: () => { if (roundMeshes.length) { state.round = !state.round; setButtons(); } },
   edges: () => { state.edges = !state.edges; setButtons(); },
   wiggle: () => { state.wiggle = !state.wiggle; state.t0 = performance.now(); setButtons(); },
   reset: () => { Object.assign(pose, { x: 0, y: 0, z: 0, yaw: 0, pitch: 0 }); state.wiggle = false; setButtons(); },
@@ -284,6 +347,7 @@ document.getElementById("b-fill").onclick = actions.fill;
 diffusionButton.onclick = actions.diffusion;
 patchButton.onclick = actions.patch;
 document.getElementById("b-fg").onclick = actions.fg;
+roundButton.onclick = actions.round;
 document.getElementById("b-edges").onclick = actions.edges;
 document.getElementById("b-wiggle").onclick = actions.wiggle;
 document.getElementById("b-reset").onclick = actions.reset;
@@ -339,6 +403,7 @@ addEventListener("keydown", (e) => {
   else if (k === "v") actions.diffusion();
   else if (k === "c") actions.patch();
   else if (k === "g") actions.fg();
+  else if (k === "t") actions.round();
   else if (k === "h") actions.edges();
   else if (k === "r") actions.reset();
   else if (k === " ") { e.preventDefault(); actions.wiggle(); }
@@ -369,7 +434,10 @@ renderer.setAnimationLoop((now) => {
   stepKeys(Math.min(0.05, (now - prev) / 1000));
   prev = now;
   applyPose();
+  renderer.clear();
   renderer.render(scene, camera);
+  renderer.clearDepth();
+  renderer.render(fgScene, camera);
 });
 </script>
 </body>

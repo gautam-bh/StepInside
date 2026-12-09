@@ -1573,7 +1573,11 @@
         ]
       ],
       "texture": "fg_yellow_hose.png",
-      "hole_fraction": 0.8652
+      "hole_fraction": 0.8652,
+      "bulge": {
+        "texture": "fg_yellow_hose_bulge.png",
+        "depth": 0.00971
+      }
     },
     {
       "name": "fg_yellow_tag",
@@ -1602,7 +1606,11 @@
         ]
       ],
       "texture": "fg_yellow_tag.png",
-      "hole_fraction": 0.5914
+      "hole_fraction": 0.5914,
+      "bulge": {
+        "texture": "fg_yellow_tag_bulge.png",
+        "depth": 0.01183
+      }
     },
     {
       "name": "fg_red_hose",
@@ -1631,7 +1639,11 @@
         ]
       ],
       "texture": "fg_red_hose.png",
-      "hole_fraction": 0.5741
+      "hole_fraction": 0.5741,
+      "bulge": {
+        "texture": "fg_red_hose_bulge.png",
+        "depth": 0.01363
+      }
     }
   ],
   "mask_cleanup": {
