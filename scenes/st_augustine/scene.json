@@ -29,7 +29,7 @@
       "kind": "box",
       "segment": 0,
       "texture": "s0_floor.png",
-      "hole_fraction": 0.3484,
+      "hole_fraction": 0.3543,
       "corners": [
         [
           -7.95294,
@@ -608,6 +608,35 @@
           -6.60999,
           -1.6,
           -9.23829
+        ]
+      ]
+    },
+    {
+      "name": "fg_cutout5",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_cutout5.png",
+      "hole_fraction": 0.5187,
+      "corners": [
+        [
+          -1.4449,
+          -1.00866,
+          -4.20075
+        ],
+        [
+          -1.20739,
+          -1.00866,
+          -4.20075
+        ],
+        [
+          -1.20739,
+          -1.6,
+          -4.20075
+        ],
+        [
+          -1.4449,
+          -1.6,
+          -4.20075
         ]
       ]
     }

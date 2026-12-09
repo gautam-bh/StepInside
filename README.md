@@ -920,7 +920,10 @@ tests/          test_tip.py (geometry/rendering) · test_annotation_tools.py (de
 
 - [x] Solids on real photos: OpenCV GrabCut on room-background proposals, wired into `auto_annotate`
 - [x] Wall boxes (signs, alarm boxes, hanging signs) and ceiling pipes, automatic and classical
-- [x] Back wall on paintings (surface-split term), shown on Carpaccio's *St Augustine*
+- [x] Back wall on paintings (surface split, colour across the room edge, where
+      the depth lines stop): mean IoU 0.508 → 0.630 over 11 scenes
+- [ ] Tell a floor/wall junction ray from a spurious one — the two must meet
+      *at* the vanishing point ([`tip/floor_junction.py`](tip/floor_junction.py))
 - [x] Standing cutouts (people, chairs): geometry decides, SAM traces
 - [x] Six more famous paintings end to end, with the room set by hand and the objects automatic
 - [ ] Back walls that run out of frame (Vermeer's *Music Lesson*)

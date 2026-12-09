@@ -112,7 +112,9 @@ def _bridge(mask: np.ndarray, gap: int) -> np.ndarray:
 
 def find_cutouts(image: np.ndarray, scene, checkpoint=None, min_area: float = 0.003, max_area: float = 0.4,
                  min_above: float = 0.25, height_range=(0.4, 3.5), max_recede: float = 1.12,
-                 solids=(), min_stand_ratio: float = 2.5, bridge: float = 0.12,
+                 solids=(), min_stand_ratio: float = 2.5, bridge: float = 0.12, rest_depth: float = 0.6,
+                 grow_up: float = 1.2, max_grow: float = 6.0, max_cut: float = 0.4,
+                 rest_band: float = 0.06, rest_height: float = 2.0, behind_ratio: float = 1.3, stab_tie: float = 0.02, rect_fill: float = 0.85, points: int = 24,
                  debug: list | None = None) -> tuple[list[Foreground], list[int]]:
     """Standing foreground objects as billboards (see the module docstring).
 
@@ -124,6 +126,10 @@ def find_cutouts(image: np.ndarray, scene, checkpoint=None, min_area: float = 0.
     An object whose pixels all lie on the floor can still be standing (a
     dog): if laid flat it would be a strip more than min_stand_ratio times
     longer in depth than it is wide, which a rug or a book is not.
+
+    Something whose lowest visible pixels rest on an object already found
+    (a seated figure behind a table) stands rest_depth metres behind that
+    object's floor contact.
 
     Returns (cutouts, indices of the solids they replace)."""
     from segment_anything import SamAutomaticMaskGenerator, SamPredictor
@@ -162,10 +168,17 @@ def find_cutouts(image: np.ndarray, scene, checkpoint=None, min_area: float = 0.
         return float(np.mean(room_dist[pts[:, 1], pts[:, 0]] <= seam_tol)) if len(pts) else 1.0
 
     sam = _load_sam(checkpoint or os.environ.get("STEPINSIDE_SAM", DEFAULT_CHECKPOINT))
-    masks = SamAutomaticMaskGenerator(sam, points_per_side=24, pred_iou_thresh=0.86,
+    masks = SamAutomaticMaskGenerator(sam, points_per_side=points, pred_iou_thresh=0.86,
                                       stability_score_thresh=0.9).generate(u8)
 
-    def depth_ratio(m, ys, xs):
+    def col_bottoms(ys, xs):
+        """Each column's lowest pixel: (columns, rows)."""
+        low = np.full(W, -1)
+        np.maximum.at(low, xs, ys)
+        cols = np.nonzero(low >= 0)[0]
+        return cols, low[cols]
+
+    def depth_ratio(ys, xs):
         """How far the mask's bottom recedes from one end to the other (z ratio)."""
         x0, x1 = xs.min(), xs.max()
         q = max(1, (x1 - x0) // 7)
@@ -173,14 +186,11 @@ def find_cutouts(image: np.ndarray, scene, checkpoint=None, min_area: float = 0.
         l, r = bot(x0, x0 + q), bot(x1 - q, x1)
         return max(l, r) / min(l, r)
 
-    def hugs_seam(ys, xs):
+    def hugs_seam(cols, low):
         """Fraction of columns whose lowest pixel lies on a floor/wall seam:
         a strip of wall or a door ends along the seam across its width; a
         chair touches it only with its feet."""
-        low = np.full(W, -1)
-        np.maximum.at(low, xs, ys)
-        cols = np.nonzero(low >= 0)[0]
-        return float(np.mean(seam_dist[low[cols], cols] <= seam_tol))
+        return float(np.mean(seam_dist[low, cols] <= seam_tol))
 
     def stands_up(xs, yb, ytop):
         """Laid flat on the floor, would it be an implausibly long strip?"""
@@ -190,74 +200,218 @@ def find_cutouts(image: np.ndarray, scene, checkpoint=None, min_area: float = 0.
         width = (xs.max() - xs.min() + 1) * z_near / f
         return (z_far - z_near) > min_stand_ratio * width
 
-    def check(m):
+    def row_at(z):
+        """Image row of the floor at depth z."""
+        return vy + f * cam_h / z
+
+    def rests_on(m, cols, low, supports):
+        """The accepted object m sits on (a figure behind a table whose
+        lowest visible pixels are the table top): in most of its columns its
+        lowest pixel lies on, or at most rest_band of the image height above,
+        that object's top, and it isn't part of it. Returns the floor row it
+        stands at, rest_depth metres behind the support."""
+        n = m.sum()
+        band = rest_band * H
+        for s in supports:
+            if (m & s["mask"]).sum() > 0.3 * n:
+                continue
+            t = s["top"][cols]
+            gap = t - low
+            if np.mean((t < H) & (gap >= -0.01 * H) & (gap <= band)) >= 0.5:
+                z = f * cam_h / max(s["contact"] - vy, 1.0) + rest_depth
+                return row_at(z)
+        return None
+
+    def check(m, supports=()):
+        """Why m is not a standing object (None if it is), and where it
+        meets the floor."""
         a = m.mean()
         ys, xs = np.nonzero(m)
         yb, ytop = int(ys.max()), int(ys.min())
-        on_floor = isfloor[yb, xs[ys >= yb - 2]].mean()
-        above = 1 - isfloor[m].mean()
-        hm = cam_h * (yb - ytop) / max(yb - vy, 1)
-        why = None
+        bbox = (xs.min(), ytop, xs.max(), yb)
+        cols, low = col_bottoms(ys, xs)
         if not min_area <= a <= max_area:
-            why = f"area {a:.3f}"
-        elif on_floor < 0.5 or yb < back_bottom + 0.02 * H:
-            why = "bottom not on the floor in front of the back wall"
-        elif yb >= H - 3:
-            why = "cut off by the image bottom"
-        elif above < min_above and not stands_up(xs, yb, ytop):
+            return f"area {a:.3f}", a, None, bbox
+        # On the floor: its lowest rows are (a chair's feet), or most of its
+        # columns end there (a tablecloth, whose lowest pixels are two hem
+        # corners that may hang over the side walls).
+        feet = isfloor[yb, xs[ys >= yb - 2]].mean() >= 0.5
+        on_floor = (feet or isfloor[low, cols].mean() >= 0.5) and yb >= back_bottom + 0.02 * H
+        resting = False
+        if on_floor:
+            # Cut off by the image bottom: a chair's legs run off the canvas,
+            # and it stands at least this near. A strip of floor or wall cut
+            # off across its whole width is not an object standing there.
+            edge = H - 1 - 0.015 * H  # paintings' bottom borders are ragged
+            if yb >= edge and np.mean(low >= edge) > max_cut:
+                return "cut off by the image bottom across its width", a, None, bbox
+            contact = float(yb)
+        else:
+            contact = rests_on(m, cols, low, supports) if supports else None
+            if contact is None:
+                return "bottom not on the floor in front of the back wall", a, None, bbox
+            resting = True
+        above = 1 - isfloor[m].mean()
+        hm = cam_h * (contact - ytop) / max(contact - vy, 1)
+        why = None
+        if not resting and above < min_above and not stands_up(xs, yb, ytop):
             why = f"flat on the floor ({above:.0%} above it)"
-        elif not height_range[0] <= hm <= height_range[1]:
+        elif not height_range[0] <= hm <= (rest_height if resting else height_range[1]):
             why = f"height {hm:.1f} m"
-        elif depth_ratio(m, ys, xs) > max_recede:
-            why = "bottom recedes along a wall"
-        elif hugs_seam(ys, xs) > 0.6:
+        elif not resting and hugs_seam(cols, low) > 0.6:
             why = "bottom runs along a floor/wall seam (part of a wall)"
+        elif not resting and depth_ratio(ys, xs) > max_recede and hugs_seam(cols, low) > 0.3:
+            # A door: its bottom recedes AND runs along the wall's seam. A
+            # billiard table or a bar recedes too but stands clear of the walls.
+            why = "bottom recedes along a wall"
         elif on_room_seams(m) > 0.35:
             why = "outline follows the room's seams (a piece of a room surface)"
         elif any((m & sv).sum() > 0.8 * m.sum() for sv in solids):
             why = "a solid explains it"
-        return why, a, yb, ytop, (xs.min(), ytop, xs.max(), yb)
+        return why, a, contact, bbox
 
     cands = []
     for k, rec in enumerate(masks):
         m = rec["segmentation"]
-        why, a, yb, ytop, bbox = check(m)
-        cands.append(dict(k=k, mask=m, area=a, contact=yb, top=ytop, bbox=bbox, why=why))
-    if debug is not None:
-        debug.extend(cands)
+        why, a, contact, bbox = check(m)
+        cands.append(dict(k=k, mask=m, area=a, contact=contact, bbox=bbox, why=why, resting=False))
+
+    def flat_extra(e, m):
+        """Is e, what a mask adds to m, a patch of floor (a table's shadow)?"""
+        if e.sum() < 0.15 * m.sum():
+            return False
+        ys, xs = np.nonzero(e)
+        # Its top row, robust to slivers along the object's own edge.
+        return isfloor[e].mean() > 0.8 and not stands_up(xs, ys.max(), int(np.percentile(ys, 5)))
+
+    def stands_behind(e, m, contact):
+        """Does e, what a mask adds to m, stand on the floor clearly behind m
+        (a couple seated behind a stove)? Judged in the columns where e hangs
+        free of m: there its lowest pixel is where it meets the floor."""
+        if e.sum() < 0.15 * m.sum():
+            return False
+        ys, xs = np.nonzero(e)
+        cols, low = col_bottoms(ys, xs)
+        mcols = m.any(axis=0)
+        free = ~mcols[cols]
+        if free.sum() < max(3, 0.05 * len(cols)):
+            return False
+        cols, low = cols[free], low[free]
+        deeper = isfloor[low, cols] & (low < vy + (contact - vy) / behind_ratio)
+        return deeper.mean() > 0.5
+
+    floor_patches = []
+
+    def take(pool, keep):
+        for c in sorted(pool, key=lambda c: -c["area"]):
+            if any((c["mask"] & d["mask"]).sum() > 0.5 * c["mask"].sum() for d in keep):
+                continue
+            if any((c["mask"] & p).sum() > 0.5 * c["mask"].sum() for p in floor_patches):
+                continue  # the floor around an object (its shadow), found on its own
+            # A smaller candidate inside this one is the object, and the rest
+            # is flat floor around it: take the smaller one.
+            flat = [c["mask"] & ~d["mask"] for d in pool
+                    if d is not c and (d["mask"] & c["mask"]).sum() > 0.9 * d["mask"].sum()
+                    and d["area"] > 0.3 * c["area"] and flat_extra(c["mask"] & ~d["mask"], d["mask"])]
+            if flat:
+                floor_patches.extend(flat)
+                continue
+            keep.append(c)
+
+    # Room fixtures that SAM finds on their own (windows, doors, wall
+    # panels) are near-perfect axis-aligned rectangles; no part of a figure
+    # or a chair is.
+    def rectangular(o):
+        ys, xs = np.nonzero(o)
+        return len(ys) and o.sum() / ((ys.max() - ys.min() + 1) * (xs.max() - xs.min() + 1)) > rect_fill
+
+    fixtures = [rec["segmentation"] for rec in masks if rectangular(rec["segmentation"])]
 
     keep = []
-    for c in sorted((c for c in cands if c["why"] is None), key=lambda c: -c["area"]):
-        if any((c["mask"] & d["mask"]).sum() > 0.5 * c["mask"].sum() for d in keep):
-            continue
-        keep.append(c)
+    take([c for c in cands if c["why"] is None], keep)
+    # Second pass: things resting on what was found (figures behind a table).
+    def top_rows(m):
+        """Each column's highest pixel (H where the column is empty)."""
+        return np.where(m.any(axis=0), m.argmax(axis=0), H)
+
+    supports = [dict(mask=c["mask"], contact=c["contact"], top=top_rows(c["mask"])) for c in keep]
+    if supports:
+        second = []
+        for c in cands:
+            if c["why"] is None or not c["why"].startswith("bottom not on the floor"):
+                continue
+            why, _, contact, _ = check(c["mask"], supports)
+            if why is None and rectangular(c["mask"]):
+                why = "a rectangle (a picture or panel on the wall)"
+            c["why2"] = why
+            if why is None:
+                c.update(contact=contact, resting=True)
+                second.append(c)
+        take(second, keep)
+    if debug is not None:
+        debug.extend(cands)
     if not keep:
         return [], []
 
     # Grow each kept part to its whole object.
     pred = SamPredictor(sam)
     pred.set_image(u8)
-    out = []
+    out, done = [], []
     for i, c in enumerate(keep):
         m = c["mask"]
         x0, ytop, x1, yb = c["bbox"]
         w = x1 - x0
         dt = cv2.distanceTransform(m.astype(np.uint8), cv2.DIST_L2, 5)
         cy, cx = np.unravel_index(dt.argmax(), dt.shape)  # the part's centre
-        box = np.array([max(0, x0 - 0.15 * w), max(0, ytop - 1.2 * (yb - ytop)), min(W - 1, x1 + 0.15 * w),
-                        min(H - 1, yb + 0.06 * H)])
+        # Reach up for the rest of the object; a resting object doesn't
+        # reach down into what it rests on.
+        box = np.array([max(0, x0 - 0.15 * w), max(0, ytop - grow_up * (yb - ytop)), min(W - 1, x1 + 0.15 * w),
+                        yb if c["resting"] else min(H - 1, yb + 0.06 * H)])
         logits, _, _ = pred.predict(point_coords=np.array([[cx, cy]], float), point_labels=np.ones(1),
                                     box=box, multimask_output=True, return_logits=True)
+        # Other objects found on their own at a different depth (the table a
+        # figure sits behind, a figure behind a stove) are different objects:
+        # the grown mask may not swallow them. Seeds at the same depth may be
+        # parts of this one (a head and a robe), and are merged below.
+        dz = 0.03 * H
+        others = [d["mask"] for d in keep if d is not c and (d["mask"] & m).sum() < 0.2 * d["mask"].sum()
+                  and abs(d["contact"] - c["contact"]) > dz]
+        sup = [s for s in supports if (s["mask"] & m).sum() < 0.3 * m.sum()] if c["resting"] else ()
         # SAM's answers range from the part to the part plus whatever is
         # behind it (a cabinet against the wall). Take the most stable answer
         # (least change between logit thresholds -1 and +1) that still covers
         # the part: leaks into a neighbouring object are the unstable ones.
-        full, best = m, -1.0
+        # Nearly as stable but smaller wins: a robe and the window beside the
+        # head are often as stable together as the figure alone.
+        ok = []
         for lg in logits:
             mm = lg > 0
             stab = (lg > 1).sum() / max((lg > -1).sum(), 1)
-            if (mm & m).sum() >= 0.85 * m.sum() and stab > best and check(mm | m)[0] is None:
-                full, best = mm | m, stab
+            if (mm & m).sum() < 0.85 * m.sum():
+                continue
+            if (mm | m).sum() > max_grow * m.sum():
+                continue  # grew into a scene, not an object
+            if flat_extra(mm & ~m, m):
+                continue  # took in the floor around it (a shadow)
+            if not c["resting"] and stands_behind(mm & ~m, m, c["contact"]):
+                continue  # took in someone standing behind it
+            if any((mm & o).sum() > 0.5 * o.sum() for o in others):
+                continue  # swallowed another object
+            if any((o & m).sum() < 0.05 * o.sum() and o.sum() > 0.1 * m.sum() and (mm & o).sum() > 0.5 * o.sum()
+                   for o in fixtures):
+                continue  # swallowed a window or a door
+            if check(mm | m, sup)[0] is None:
+                ok.append((stab, (mm | m).sum(), mm | m))
+        full = m
+        if ok:
+            top = max(o[0] for o in ok)
+            full = min((o for o in ok if o[0] >= top - stab_tie), key=lambda o: o[1])[2]
+        # Pixels of the other objects belong to them.
+        for o in others:
+            full &= ~o | m
+        if c["resting"]:
+            for s in supports:
+                full &= ~s["mask"] | m
         # Whatever crosses the object in front of it (a desk board across a
         # figure's waist) splits the mask; it is in front anyway, so bridge
         # short vertical gaps and keep the figure in one piece.
@@ -282,12 +436,17 @@ def find_cutouts(image: np.ndarray, scene, checkpoint=None, min_area: float = 0.
         full = np.isin(lab, joined[joined > 0])
         if not full.any():
             continue
+        # Two parts of one figure (a head and a robe) grow into the same mask.
+        if any((full & d).sum() > 0.3 * min(full.sum(), d.sum()) for d in done):
+            continue
+        done.append(full)
         ys = np.nonzero(full)[0]
-        contact = float(ys.max())
+        contact = c["contact"] if c["resting"] else float(ys.max())
         c["full"] = full
         # All pieces stand at the object's floor contact.
+        name = f"cutout{len(done)}"
         for j, poly in enumerate(_polygons(full)):
-            out.append(Foreground(f"cutout{i + 1}" + ("" if j == 0 else chr(ord("a") + j - 1)), poly, contact))
+            out.append(Foreground(name + ("" if j == 0 else chr(ord("a") + j - 1)), poly, round(float(contact), 1)))
     replaced = sorted({j for c in keep if "full" in c for j, sv in enumerate(solids)
                        if (c["full"] & sv).sum() > 0.5 * sv.sum()})
     return out, replaced

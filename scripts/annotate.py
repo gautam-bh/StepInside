@@ -46,6 +46,8 @@ def main():
     ap.add_argument("--focal-35mm", type=float, default=None,
                     help="35mm-equivalent focal length (default: measured from floor distance points if found, else 26)")
     ap.add_argument("--camera-height", type=float, default=1.6)
+    ap.add_argument("--redetect-cutouts", action="store_true",
+                    help="with an annotation .json: replace its standing cutouts by detecting them again")
     a = ap.parse_args()
 
     src = Path(a.input)
@@ -53,6 +55,14 @@ def main():
         ann = load_annotation(src)
         image = load_image(ann.image)
         out = Path(a.out or src)
+        if a.redetect_cutouts:
+            from tip.auto_annotate import add_cutouts
+
+            print("detecting standing cutouts (room geometry + Segment Anything tracing) ...")
+            ann.foreground = []
+            add_cutouts(ann, image)
+            for fg in ann.foreground:
+                print(f"  {fg.name}: {len(fg.polygon)}-point outline, on the floor at row {fg.contact_y:.0f}")
     else:
         image = load_image(src)
         print("auto-detecting vanishing point and back wall ...")
