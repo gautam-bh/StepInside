@@ -53,7 +53,7 @@ Any scene in `scenes/` shows up automatically. Titles and descriptions for known
 ```bash
 pip install -r requirements.txt          # numpy, pillow, matplotlib, opencv-python-headless (GrabCut)
 # optional, for standing cutouts (people, chairs): Segment Anything + its ViT-B checkpoint (375 MB, not in git)
-pip install segment-anything torch
+pip install segment-anything torch torchvision   # segment-anything imports torchvision
 curl -L -o models/sam_vit_b_01ec64.pth https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth
 
 # 1. Build the scene (geometry + per-plane textures) for the viewer

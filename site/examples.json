@@ -307,5 +307,187 @@
     "26 mm equiv."
    ]
   ]
+ },
+ {
+  "id": "hallway_auto_clean",
+  "title": "Hallway auto clean",
+  "medium": "",
+  "kind": "Scene",
+  "annotated": "",
+  "blurb": "",
+  "width": 1200,
+  "height": 1600,
+  "input": "../scenes/hallway_auto_clean/input.jpg",
+  "thumb": "thumbs/hallway_auto_clean.jpg",
+  "annotation": null,
+  "views": [],
+  "sweep": null,
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "4"
+   ],
+   [
+    "Round solids",
+    "2"
+   ],
+   [
+    "Wall boxes",
+    "2"
+   ],
+   [
+    "Pipes",
+    "6"
+   ],
+   [
+    "Cutouts",
+    "3"
+   ],
+   [
+    "Depth",
+    "42.3 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "2.6 \u00d7 2.7 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "hallway_auto_completion",
+  "title": "Hallway auto completion",
+  "medium": "",
+  "kind": "Scene",
+  "annotated": "",
+  "blurb": "",
+  "width": 1200,
+  "height": 1600,
+  "input": "../scenes/hallway_auto_completion/input.jpg",
+  "thumb": "thumbs/hallway_auto_completion.jpg",
+  "annotation": null,
+  "views": [],
+  "sweep": null,
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "4"
+   ],
+   [
+    "Pipes",
+    "6"
+   ],
+   [
+    "Depth",
+    "42.3 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "2.6 \u00d7 2.7 m"
+   ]
+  ]
+ },
+ {
+  "id": "hallway_clean_completion",
+  "title": "Hallway clean completion",
+  "medium": "",
+  "kind": "Scene",
+  "annotated": "",
+  "blurb": "",
+  "width": 1200,
+  "height": 1600,
+  "input": "../scenes/hallway_clean_completion/input.jpg",
+  "thumb": "thumbs/hallway_clean_completion.jpg",
+  "annotation": null,
+  "views": [],
+  "sweep": null,
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "4"
+   ],
+   [
+    "Pipes",
+    "6"
+   ],
+   [
+    "Depth",
+    "42.3 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "2.6 \u00d7 2.7 m"
+   ]
+  ]
+ },
+ {
+  "id": "hallway_diffusion",
+  "title": "Hallway diffusion",
+  "medium": "",
+  "kind": "Scene",
+  "annotated": "",
+  "blurb": "",
+  "width": 1200,
+  "height": 1600,
+  "input": "../scenes/hallway_diffusion/input.jpg",
+  "thumb": "thumbs/hallway_diffusion.jpg",
+  "annotation": null,
+  "views": [],
+  "sweep": null,
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "7"
+   ],
+   [
+    "Depth",
+    "48.7 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "2.6 \u00d7 2.8 m"
+   ]
+  ]
+ },
+ {
+  "id": "st_augustine_completion",
+  "title": "St augustine completion",
+  "medium": "",
+  "kind": "Scene",
+  "annotated": "",
+  "blurb": "",
+  "width": 1200,
+  "height": 793,
+  "input": "../scenes/st_augustine_completion/input.jpg",
+  "thumb": "thumbs/st_augustine_completion.jpg",
+  "annotation": null,
+  "views": [],
+  "sweep": null,
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Pipes",
+    "1"
+   ],
+   [
+    "Depth",
+    "12.0 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "9.7 \u00d7 6.0 m"
+   ]
+  ]
  }
 ]
