@@ -446,6 +446,92 @@ Three honest limits on this result:
 The gallery scenes above still use the hand annotations, which remain better
 than what the search produces.
 
+### Where the floor meets the wall
+
+The next idea tried was geometric rather than statistical: the floor/side-wall
+junction is parallel to the room's depth axis in 3D, so in the image it is a
+**ray through the vanishing point** — one unknown, its angle, not two. The back
+wall's bottom corners are where those two rays stop running toward the VP and
+turn horizontal. Find both rays and the 4-D rectangle search collapses to two
+unknowns.
+
+Finding the junction as an *edge* does not work, and the reason is the same one
+that broke the original objective: in *The Bedroom* Van Gogh paints the base of
+the wall as a change of colour with no line along it, and paints the bed in
+front of it with a hard black outline. So [`tip/floor_junction.py`](tip/floor_junction.py)
+traces it as a **colour step** instead. Each sampled column offers several
+candidate steps and the rays vote, so furniture — which does not line up on a
+ray through the vanishing point — cannot outvote the junction even where its
+steps are stronger. (A first version took one 2-piece colour split per column;
+large dark furniture dragged it off the junction, and the hallway's left wall
+came out 568 px wrong. Several candidates per column fixed that to 2 px.)
+
+`scripts/eval_floor_rays.py` crosses each ray with the reference back wall's
+bottom edge and reports how far off the bottom corner lands:
+
+| | left | right |
+|---|---|---|
+| Hallway (hand / auto) | **−2 / +7 px** | **+16 / +5 px** |
+| Synthetic furnished room | **+4 px** | **−4 px** |
+| Carpaccio, *St Augustine* | −55 px | **−5 px** |
+| Van Eyck, *Arnolfini Portrait* | +52 px | **−41 px** |
+| Leonardo, *The Last Supper* | −417 px | +78 px |
+| Van Gogh, *The Bedroom* | +47 px | −139 px |
+| Velázquez, *Las Meninas* | +395 px | +83 px |
+| Van Gogh, *The Night Café* | +261 px | −352 px |
+| Raphael, *School of Athens* | −215 px | +445 px |
+
+14 of 22 rays land within 80 px, median error 49 px. On a photograph or the
+synthetic room it finds the junction essentially exactly.
+
+**It is not wired into the search**, because the confidence weight does not
+separate the good rays from the bad: the Night Café's right ray is 352 px wrong
+with a weight of 0.92, higher than St Augustine's right ray, which is 5 px
+right. Added as a score term it therefore trades one painting for another —
+*Arnolfini* 0.18 → **0.67**, the *Night Café* 0.63 → **0.30**, mean IoU 0.630 →
+0.636, which is nothing. Two filters were tried on the rays and neither
+separated them: how far the inliers span, and whether the side below the ray
+matches the floor's own colour (the floor's colour varies too much across one
+of these pictures).
+
+What would make this usable is a check on whether a ray is the junction at all,
+rather than a measure of how consistent it is. The two rays must also meet at
+the vanishing point, which is an unused constraint and the natural next thing
+to try — and the VP, not the back wall, is now the bottleneck on the *School of
+Athens*.
+
+### Why *The Bedroom* is still wrong
+
+Worth stating plainly, since it is the clearest failure here. Its back wall is
+`[195, 0, 760, 495]` by hand and the search picks `[212, 84, 412, 452]` at that
+same vanishing point — the
+left edge almost exact, the right edge 348 px short, around the window and
+table instead of the room. Three things stack up:
+
+- **The wall is clipped by the top of the frame.** `y1 = 0`, so two of its four
+  corner rays leave the image immediately. Both ray terms scale by
+  `sqrt(visible length / full ray length)`, so those corners score near zero —
+  the right answer is penalised for being cut off. Averaging over the corners
+  that *have* a ray instead of summing fixes that in principle, but it also
+  lets border-hugging rectangles collect free evidence everywhere else: mean
+  IoU falls 0.630 → 0.364, and no partial version of it helps (the hallways
+  collapse before the paintings improve).
+- **The right edge is visible for only half its length.** The corner at
+  `x = 760` runs from the top of the frame to `y ≈ 270`, where the bed covers
+  it. The side terms take the mean along the whole side, so it scores half.
+  Scoring the *fraction* of the side carrying an edge instead, saturating at
+  half, helps the hallways (0.88 → 0.96) and the *School of Athens*
+  (0.56 → 0.69) but costs the *Last Supper* (0.62 → 0.21) and leaves the
+  bedroom exactly where it was.
+- **The bottom edge is not visible at all.** Along `y = 495` the table, the
+  chair and the bed cover the wall's base from `x = 195` to `x = 760`. A colour
+  step measured along that line peaks on the table top, not the floor.
+
+So the bedroom is not one bug. Every edge of its back wall is either outside
+the frame or behind furniture, and the parts that are visible — the left
+corner, the top of the right corner — are exactly the parts the search already
+gets right.
+
 ### Reproduce
 
 ```bash

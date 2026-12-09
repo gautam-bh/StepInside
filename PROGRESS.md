@@ -50,6 +50,27 @@
   Cafe 0.11 → 0.63, School of Athens 0.30 → 0.56. All 27 annotation tests still
   pass (now ~4 min, was ~2).
 
+- **2026-12-09 11:05 PT** — Pushed the two paintings that work to `main`
+  (`95a0d9c`): Leonardo's *Last Supper* and Van Gogh's *Night Cafe*, plus the
+  back-wall change, `scripts/eval_back_wall.py` and the NumPy 2 fix. Main's
+  own benchmark is 7 scenes: **mean IoU 0.699 -> 0.831**. All 42 tests pass on
+  that tree. The four harder paintings stay on this branch.
+- **2026-12-09 12:40 PT** — Floor/side-wall junction tracer, the geometric
+  idea: the junction is a ray *through* the vanishing point, so it is one
+  unknown, and the back wall's bottom corners sit on the two rays. Traced as a
+  **colour step**, not an edge (Van Gogh paints no line at the base of his
+  bedroom wall but outlines the bed in black), with several candidate steps per
+  column voting, so furniture cannot outvote it. New `tip/floor_junction.py`
+  and `scripts/eval_floor_rays.py`: **14 of 22 rays within 80 px, median 49
+  px**, essentially exact on the photographs and the synthetic room (hallway
+  left -2 px, right +16 px).
+  **Not wired into `find_back_wall`.** The confidence weight does not separate
+  good rays from bad (the Night Cafe's right ray is 352 px wrong at weight
+  0.92; St Augustine's right ray is 5 px right at 0.61), so as a score term it
+  trades Arnolfini 0.18 -> 0.67 against the Night Cafe 0.63 -> 0.30, mean
+  0.630 -> 0.636. Two rejection filters tried and neither separated them
+  (inlier span; floor-colour match below the ray).
+
 ## In progress
 
 - Nothing.
@@ -63,6 +84,24 @@
   `configs/van_gogh_bedroom_completion.json`. To unblock: either a different
   checkpoint, or an explicit opt-out in `load_pipeline` (which would need a
   deliberate decision, not a quiet flag).
+
+## Open, ranked
+
+1. **Validate a floor-junction ray.** The unused constraint is that the left
+   and right rays must meet *at the vanishing point*. That is a check on
+   whether a ray is the junction at all, which is what the weight is not.
+   Would also feed VP refinement, now the bottleneck on the *School of
+   Athens*.
+2. **The Bedroom needs occlusion handling, not a better score.** Measured:
+   its back wall is clipped by the top of the frame (two corner rays score
+   ~0 through the `sqrt(visible/full)` factor), its right edge is behind the
+   bed below y~270, and its bottom edge is behind the table, chair and bed
+   for its whole width. Three fixes measured and rejected, each with the
+   numbers, in README "Why *The Bedroom* is still wrong".
+3. `find_deeper_boxes` invents nested corridor boxes inside a flat painted
+   back wall.
+4. The back-wall weights are fitted on 11 scenes, six of whose references are
+   hand estimates. Worth re-fitting against real ground truth.
 
 ## Notes for whoever picks this up
 
