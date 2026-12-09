@@ -85,6 +85,37 @@ def _polygons(mask: np.ndarray, eps: float = 1.0, min_frac: float = 0.05):
     return out
 
 
+def _spread_points(mask: np.ndarray, dt: np.ndarray, k: int) -> np.ndarray:
+    """Up to k points spread over the mask, as (x, y).
+
+    The first is its thickest point; the rest are chosen farthest-first among
+    pixels at least 1.5 px inside the outline, so a part made of several brush
+    strokes gets a point on each. Prompting SAM with all of them says "all of
+    this is one object", where a single point says "whatever contains this
+    pixel" - one stroke, on a painting.
+    """
+    if k < 2:
+        return np.zeros((0, 2), int)
+    ys, xs = np.nonzero(dt >= 1.5)
+    if len(xs) < 2:
+        ys, xs = np.nonzero(mask)
+    if len(xs) < 2:
+        return np.zeros((0, 2), int)
+    if len(xs) > 4000:  # subsample: farthest-first is O(k x n)
+        i = np.linspace(0, len(xs) - 1, 4000).astype(int)
+        ys, xs = ys[i], xs[i]
+    cy, cx = np.unravel_index(dt.argmax(), dt.shape)
+    pts = [(int(cx), int(cy))]
+    d2 = (xs - cx) ** 2 + (ys - cy) ** 2
+    for _ in range(k - 1):
+        j = int(d2.argmax())
+        if d2[j] <= 0:
+            break
+        pts.append((int(xs[j]), int(ys[j])))
+        d2 = np.minimum(d2, (xs - xs[j]) ** 2 + (ys - ys[j]) ** 2)
+    return np.array(pts, int)
+
+
 def _bridge(mask: np.ndarray, gap: int) -> np.ndarray:
     """Join separate pieces of one object split by something in front of it.
     In each column where one piece lies directly above another, fill the
@@ -114,7 +145,9 @@ def find_cutouts(image: np.ndarray, scene, checkpoint=None, min_area: float = 0.
                  min_above: float = 0.25, height_range=(0.4, 3.5), max_recede: float = 1.12,
                  solids=(), min_stand_ratio: float = 2.5, bridge: float = 0.12, rest_depth: float = 0.6,
                  grow_up: float = 1.2, max_grow: float = 6.0, max_cut: float = 0.4,
-                 rest_band: float = 0.06, rest_height: float = 2.0, behind_ratio: float = 1.3, stab_tie: float = 0.02, rect_fill: float = 0.85, points: int = 24,
+                 rest_band: float = 0.06, rest_height: float = 2.0, behind_ratio: float = 1.3, stab_tie: float = 0.02, rect_fill: float = 0.85, points: int = 32,
+                 grow_points: int = 4, grow_wide: float = 0.5, shadow_chroma: float = 2.5, shadow_max: float = 0.04,
+                 grow_prefer: str = "small", join_gap: float = 0.02, 
                  debug: list | None = None) -> tuple[list[Foreground], list[int]]:
     """Standing foreground objects as billboards (see the module docstring).
 
@@ -134,8 +167,11 @@ def find_cutouts(image: np.ndarray, scene, checkpoint=None, min_area: float = 0.
     Returns (cutouts, indices of the solids they replace)."""
     from segment_anything import SamAutomaticMaskGenerator, SamPredictor
 
+    from .auto_annotate import _lab
+
     H, W = image.shape[:2]
     u8 = (np.clip(image, 0, 1) * 255).astype(np.uint8)
+    lab_img = _lab(image)  # NB: `lab` is used below for component labels
     vy = scene.principal[1]
     isfloor, pid = _plane_map(image, scene)
     # The back wall's bottom row: where the floor starts below the VP.
@@ -276,13 +312,38 @@ def find_cutouts(image: np.ndarray, scene, checkpoint=None, min_area: float = 0.
         why, a, contact, bbox = check(m)
         cands.append(dict(k=k, mask=m, area=a, contact=contact, bbox=bbox, why=why, resting=False))
 
+    def floor_coloured(e):
+        """Is e the floor itself, rather than something lying on it?
+
+        A shadow is the floor only darker, so it keeps the floor's hue; the
+        test is on chroma alone, against the floor immediately around e.
+        Geometry cannot make this call: a chair's seat seen from above is as
+        flat and as horizontal as the shadow beside it. Measured on the Night
+        Cafe, chroma distance to the surrounding floor is 0.9 for the billiard
+        table's shadow and 0.7 for plain floor, against 4.8 for the chair's
+        seat, which the old test threw away with the shadows.
+        """
+        if lab_img is None or e.sum() > shadow_max * e.size:
+            # Grayscale, or far too big to be part of one object: a region
+            # this large lying flat on the floor IS the floor, whatever
+            # colour it is. Measured on the Night Cafe, the chair's seat and
+            # the strokes around it come to ~1.6% of the picture, against
+            # 7.8% for a floor region spanning the billiard table.
+            return True
+        ring = cv2.dilate(e.astype(np.uint8), np.ones((31, 31), np.uint8)).astype(bool) & ~e & isfloor
+        if ring.sum() < 50 or e.sum() < 50:
+            return True  # nothing to compare against: fall back to geometry
+        inside, around = lab_img[e].mean(axis=0), lab_img[ring].mean(axis=0)
+        return float(np.linalg.norm(inside[1:] - around[1:])) <= shadow_chroma
+
     def flat_extra(e, m):
         """Is e, what a mask adds to m, a patch of floor (a table's shadow)?"""
         if e.sum() < 0.15 * m.sum():
             return False
         ys, xs = np.nonzero(e)
         # Its top row, robust to slivers along the object's own edge.
-        return isfloor[e].mean() > 0.8 and not stands_up(xs, ys.max(), int(np.percentile(ys, 5)))
+        return (isfloor[e].mean() > 0.8 and floor_coloured(e)
+                and not stands_up(xs, ys.max(), int(np.percentile(ys, 5))))
 
     def stands_behind(e, m, contact):
         """Does e, what a mask adds to m, stand on the floor clearly behind m
@@ -364,11 +425,33 @@ def find_cutouts(image: np.ndarray, scene, checkpoint=None, min_area: float = 0.
         dt = cv2.distanceTransform(m.astype(np.uint8), cv2.DIST_L2, 5)
         cy, cx = np.unravel_index(dt.argmax(), dt.shape)  # the part's centre
         # Reach up for the rest of the object; a resting object doesn't
-        # reach down into what it rests on.
-        box = np.array([max(0, x0 - 0.15 * w), max(0, ytop - grow_up * (yb - ytop)), min(W - 1, x1 + 0.15 * w),
-                        yb if c["resting"] else min(H - 1, yb + 0.06 * H)])
-        logits, _, _ = pred.predict(point_coords=np.array([[cx, cy]], float), point_labels=np.ones(1),
-                                    box=box, multimask_output=True, return_logits=True)
+        # reach down into what it rests on. `grow_wide` is a second, wider
+        # box: a painted chair's seat sits well outside its back's own box.
+        def grow_box(side):
+            return np.array([max(0, x0 - side * w), max(0, ytop - grow_up * (yb - ytop)),
+                             min(W - 1, x1 + side * w),
+                             yb if c["resting"] else min(H - 1, yb + 0.06 * H)])
+        # One point at the part's centre tells SAM "the thing containing this
+        # pixel", which on a painting is one brush stroke: measured on the
+        # Night Cafe's foreground chair it answers box-IoU 0.35-0.56, WORSE
+        # than the box alone (0.58). Points spread over the part say "all of
+        # this is one object" and reach 0.88. Each prompt's three answers all
+        # go into the pool below, which already keeps the most stable one
+        # that covers the part without swallowing a neighbour.
+        prompts = [(None, None), (np.array([[cx, cy]], float), np.ones(1))]
+        spread = _spread_points(m, dt, grow_points)
+        if len(spread) > 1:
+            prompts.append((spread.astype(float), np.ones(len(spread))))
+        logits = []
+        for side in (0.15, grow_wide):
+            box_s = grow_box(side)
+            for pc, pl in prompts:
+                lg, _, _ = pred.predict(point_coords=pc, point_labels=pl, box=box_s,
+                                        multimask_output=True, return_logits=True)
+                logits.extend(lg)
+            if grow_wide <= 0.15:
+                break
+        box = grow_box(0.15)
         # Other objects found on their own at a different depth (the table a
         # figure sits behind, a figure behind a stove) are different objects:
         # the grown mask may not swallow them. Seeds at the same depth may be
@@ -405,7 +488,15 @@ def find_cutouts(image: np.ndarray, scene, checkpoint=None, min_area: float = 0.
         full = m
         if ok:
             top = max(o[0] for o in ok)
-            full = min((o for o in ok if o[0] >= top - stab_tie), key=lambda o: o[1])[2]
+            near = [o for o in ok if o[0] >= top - stab_tie]
+            # On a photograph the most stable answer is the whole object and a
+            # smaller near-tie is a leak, so the smallest wins. On a painting
+            # the most stable answer is one crisp brush stroke: the Night
+            # Cafe's foreground chair scores 0.95 for its back alone against
+            # 0.79-0.87 for the whole chair. grow_prefer="large" takes the
+            # largest near-tie instead; the guards above already refuse a mask
+            # that swallowed a neighbour, the floor or something behind it.
+            full = (max if grow_prefer == "large" else min)(near, key=lambda o: o[1])[2]
         # Pixels of the other objects belong to them.
         for o in others:
             full &= ~o | m
@@ -432,8 +523,20 @@ def find_cutouts(image: np.ndarray, scene, checkpoint=None, min_area: float = 0.
         full = _bridge(full, max(3, int(bridge * (ys.max() - ys.min()))))
         # Keep the pieces joined to the part that was found.
         n, lab = cv2.connectedComponents(full.astype(np.uint8), connectivity=8)
-        joined = np.unique(lab[full & m])
-        full = np.isin(lab, joined[joined > 0])
+        joined = set(int(j) for j in np.unique(lab[full & m]) if j > 0)
+        if join_gap > 0 and n > 2:
+            # A painted object comes apart into separate strokes with
+            # background showing between them - Van Gogh's chair has its seat
+            # detached from its back - so also keep a piece lying within
+            # join_gap of the part. `full` is one of SAM's own answers, so
+            # these pieces are its reading of this object, not stray
+            # background; `_bridge` above only closes gaps straight down a
+            # column and cannot join a seat offset diagonally from a back.
+            r = max(1, int(join_gap * H))
+            kk = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+            near = cv2.dilate((full & m).astype(np.uint8), kk).astype(bool)
+            joined |= set(int(j) for j in np.unique(lab[near & full]) if j > 0)
+        full = np.isin(lab, sorted(joined)) if joined else np.zeros_like(full)
         if not full.any():
             continue
         # Two parts of one figure (a head and a robe) grow into the same mask.

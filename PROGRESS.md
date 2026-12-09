@@ -71,6 +71,43 @@
   0.630 -> 0.636. Two rejection filters tried and neither separated them
   (inlier span; floor-colour match below the ray).
 
+- **2026-12-09 15:30 PT** — Merged this branch into `main` (`48791e1`), after
+  merging main's cutout overhaul (`45d3f90`) into it first. Conflicts resolved
+  deliberately: the Last Supper and Night Cafe scenes/outputs/annotations are
+  main's (its new detector's results stand), the gallery metadata and contact
+  sheet are this branch's (all seven paintings). `tip/cutouts.py` and
+  `scripts/annotate.py` verified byte-identical to main's. 42/42 tests pass.
+  Main now has all seven paintings including the School of Athens.
+- **2026-12-09 17:10 PT** — Why cutouts come out as fragments on paintings,
+  on the `rounded-cutouts` branch. Measured, not guessed, with a new
+  `scripts/eval_cutouts.py` (8 hand-read target boxes over the Night Cafe and
+  the Last Supper).
+  **Raw SAM is only part of it.** Sweeping the automatic generator on the
+  Night Cafe: the current `points_per_side=24` gives 72 masks and a best
+  box-IoU of 0.61 for the foreground chair, 0.24 for the right chair. Going to
+  32 points lifts the right chair to 0.50. Loosening `pred_iou`/`stability`
+  further (205 masks) and adding `crop_n_layers=1` (436 masks, 157 s) give
+  **no further gain at all**.
+  **The pipeline is the bigger part.** Prompting SAM directly on the same
+  chair: box + the single centre point the grow step uses scores 0.35-0.56,
+  *worse than the box alone* (0.58); four points spread over the part score
+  **0.88**. A single point means "the thing containing this pixel", which on a
+  painting is one brush stroke.
+  Five places where a criterion that is right for a photograph is wrong for
+  Van Gogh, all traced: (1) the single-point prompt; (2) `flat_extra` throws
+  the chair's seat away with the shadows, since a seat seen from above is as
+  flat and horizontal as one; (3) the "most stable answer, smallest among
+  near-ties" rule - the chair's back alone scores 0.946 against 0.79-0.87 for
+  the whole chair; (4) any SAM mask barely overlapping the seed is subtracted
+  out; (5) only pieces 8-connected to the seed survive, and `_bridge` closes
+  gaps straight down a column only, so a seat offset diagonally from a back
+  can never be rejoined.
+  Fixed 1, 2, 3 and 5. **End to end this is worth almost nothing: mean box-IoU
+  0.537 -> 0.544 (-> 0.549 preferring the largest near-tie), 3 of 8 targets
+  found whole either way, the foreground chair 0.34 -> 0.36.** Each fix is
+  justified at the mechanism level and none regresses, but the chain is longer
+  than the four links cut so far.
+
 ## In progress
 
 - Nothing.
@@ -87,12 +124,23 @@
 
 ## Open, ranked
 
-1. **Validate a floor-junction ray.** The unused constraint is that the left
+1. **Finish the cutout chain on paintings.** Four of the five links are cut
+   (see 2026-12-09 17:10) and the chair still comes out as its back. Next
+   suspect is link 4, the blanket subtraction of any SAM mask that barely
+   overlaps the seed. `scripts/eval_cutouts.py` is the harness; its targets
+   are hand-read boxes, good enough to tell a chair back from a chair and not
+   to rank near-identical answers, and it covers only two scenes, so a change
+   to the shared selection rules needs the hallway checked too.
+2. **A cutout's `contact_y` is its lowest VISIBLE pixel.** The Night Cafe's
+   bar is occluded by the billiard table, so it is placed at the depth of
+   y=508 instead of its real, hidden base, far too deep in the room. The code
+   handles "resting on" but not "occluded by".
+3. **Validate a floor-junction ray.** The unused constraint is that the left
    and right rays must meet *at the vanishing point*. That is a check on
    whether a ray is the junction at all, which is what the weight is not.
    Would also feed VP refinement, now the bottleneck on the *School of
    Athens*.
-2. **The Bedroom's evidence is present but outvoted.** Corrected
+4. **The Bedroom's evidence is present but outvoted.** Corrected
    2026-12-09: the base of the wall IS painted (a thin blue line between the
    table legs and past the chair) and 16 of 48 sampled columns put a colour
    step within 8 px of it -- but the table top and the table's lower rail
@@ -101,9 +149,9 @@
    is clipped by the top of the frame (two corner rays score ~0 through the
    `sqrt(visible/full)` factor). Three fixes measured and rejected, with the
    numbers, in README "Why *The Bedroom* is still wrong".
-3. `find_deeper_boxes` invents nested corridor boxes inside a flat painted
+5. `find_deeper_boxes` invents nested corridor boxes inside a flat painted
    back wall.
-4. The back-wall weights are fitted on 11 scenes, six of whose references are
+6. The back-wall weights are fitted on 11 scenes, six of whose references are
    hand estimates. Worth re-fitting against real ground truth.
 
 ## Notes for whoever picks this up
