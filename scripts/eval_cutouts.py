@@ -68,6 +68,12 @@ def main():
     ap.add_argument("--stab-tie", type=float, default=None, help="stability band counted as a tie")
     ap.add_argument("--join-gap", type=float, default=None,
                     help="keep a detached piece of the grown mask within this fraction of the image height")
+    ap.add_argument("--subtract-beyond", type=float, default=None,
+                    help="0 restores the old blanket subtraction of overlapping SAM masks")
+    ap.add_argument("--occluded-frac", type=float, default=None,
+                    help="fraction of an object's bottom hidden by a nearer one before its depth is corrected (>1 disables)")
+    ap.add_argument("--max-cut", type=float, default=None,
+                    help="fraction of an object's width that may run off the image bottom")
     ap.add_argument("--saved", action="store_true",
                     help="score the cutouts saved in the annotation instead of re-running the detector")
     a = ap.parse_args()
@@ -88,7 +94,8 @@ def main():
             kw = {k: v for k, v in (("points", a.points), ("grow_points", a.grow_points),
                                     ("grow_wide", a.grow_wide),
                                     ("grow_prefer", a.grow_prefer), ("stab_tie", a.stab_tie),
-                                    ("join_gap", a.join_gap)) if v is not None}
+                                    ("join_gap", a.join_gap), ("subtract_beyond", a.subtract_beyond),
+                                    ("occluded_frac", a.occluded_frac), ("max_cut", a.max_cut)) if v is not None}
             cutouts, _ = find_cutouts(image, scene, **kw)
             boxes = []
             for c in cutouts:

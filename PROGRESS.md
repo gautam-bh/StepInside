@@ -108,6 +108,39 @@
   justified at the mechanism level and none regresses, but the chain is longer
   than the four links cut so far.
 
+- **2026-12-09 19:20 PT** — The other two setups, both on `rounded-cutouts`.
+  **Occluded footings (`occluded_frac`).** An object whose base is hidden
+  behind a nearer one was placed at the depth of its lowest VISIBLE row, which
+  is the occluder's outline rather than its own footing, so it landed too deep.
+  Five of the Night Cafe's eleven cutouts are in that position (the bar's
+  bottom is the billiard table's top edge across 63% of its width, cutout9
+  across 84%). A correction pass now re-seats such an object `rest_depth`
+  behind its occluder. Measured: 5 of 13 cutouts move, the bar from
+  **6.9 m to 3.5 m**, just behind the billiard table at 2.9 m. `scripts/eval_cutouts.py`
+  cannot see this - it scores silhouettes, not depth - so it shows in the
+  rendered views instead.
+  **Link 4 (`subtract_beyond`).** Subtracting a SAM mask now also requires it
+  to extend beyond this object by at least half the object's own area, which
+  is what the code's comment ("a cabinet behind a figure extends well beyond
+  the figure") always described but never tested.
+  **The chair is still not fixed, and the trace says why.** Seven filters,
+  each independently preferring the fragment; the two that now block the
+  correct mask are: "cut off by the image bottom across its width" (the whole
+  chair runs off the canvas across more than 80% of its width, so even
+  `max_cut=0.8` rejects it) and "flat on the floor (0% above it)" (the chair
+  lies entirely over the floor plane, and `stands_up` says a thing that shape
+  laid flat is not an implausible strip). Link 4 still trims it too: the
+  seat's region belongs to a larger SAM mask that genuinely does extend
+  beyond the chair.
+  **Worth questioning the target.** That chair's feet are off the bottom of
+  the canvas, so nothing in the picture says where it stands - its depth is
+  undetermined, and filters 6 and 7 may be right to refuse it. It may be the
+  wrong object to chase.
+  Benchmark: 0.544 at the shipped defaults; 0.565 with `max_cut=0.8
+  --grow-prefer large --stab-tie 0.30`, which also drops the Last Supper's
+  table from 0.16 to 0.14. Those three are global, the benchmark covers two
+  scenes, so the defaults stay conservative.
+
 ## In progress
 
 - Nothing.
@@ -124,17 +157,17 @@
 
 ## Open, ranked
 
-1. **Finish the cutout chain on paintings.** Four of the five links are cut
-   (see 2026-12-09 17:10) and the chair still comes out as its back. Next
-   suspect is link 4, the blanket subtraction of any SAM mask that barely
-   overlaps the seed. `scripts/eval_cutouts.py` is the harness; its targets
-   are hand-read boxes, good enough to tell a chair back from a chair and not
-   to rank near-identical answers, and it covers only two scenes, so a change
-   to the shared selection rules needs the hallway checked too.
-2. **A cutout's `contact_y` is its lowest VISIBLE pixel.** The Night Cafe's
-   bar is occluded by the billiard table, so it is placed at the depth of
-   y=508 instead of its real, hidden base, far too deep in the room. The code
-   handles "resting on" but not "occluded by".
+1. **Decide whether an object cut off by the canvas should be a cutout at
+   all.** The Night Cafe's foreground chair has its feet off the bottom of
+   the picture, so its depth is undetermined; the two filters that now reject
+   it ("cut off by the image bottom across its width", "flat on the floor")
+   may be right. Either place such objects by an assumption that is stated,
+   or drop them on purpose rather than by accident. This is the fork in the
+   road for the cutout work; everything below it is cheaper.
+2. **Widen `scripts/eval_cutouts.py` past two scenes.** `max_cut`,
+   `grow_prefer` and `stab_tie` are shared with the hallway and the synthetic
+   rooms, and the benchmark cannot see them, which is why the measurably
+   better settings (0.565) are not the defaults.
 3. **Validate a floor-junction ray.** The unused constraint is that the left
    and right rays must meet *at the vanishing point*. That is a check on
    whether a ray is the junction at all, which is what the weight is not.

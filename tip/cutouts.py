@@ -147,7 +147,8 @@ def find_cutouts(image: np.ndarray, scene, checkpoint=None, min_area: float = 0.
                  grow_up: float = 1.2, max_grow: float = 6.0, max_cut: float = 0.4,
                  rest_band: float = 0.06, rest_height: float = 2.0, behind_ratio: float = 1.3, stab_tie: float = 0.02, rect_fill: float = 0.85, points: int = 32,
                  grow_points: int = 4, grow_wide: float = 0.5, shadow_chroma: float = 2.5, shadow_max: float = 0.04,
-                 grow_prefer: str = "small", join_gap: float = 0.02, 
+                 grow_prefer: str = "small", join_gap: float = 0.02,
+                 subtract_beyond: float = 0.5, occluded_frac: float = 0.5, 
                  debug: list | None = None) -> tuple[list[Foreground], list[int]]:
     """Standing foreground objects as billboards (see the module docstring).
 
@@ -417,7 +418,7 @@ def find_cutouts(image: np.ndarray, scene, checkpoint=None, min_area: float = 0.
     # Grow each kept part to its whole object.
     pred = SamPredictor(sam)
     pred.set_image(u8)
-    out, done = [], []
+    out, done, built = [], [], []
     for i, c in enumerate(keep):
         m = c["mask"]
         x0, ytop, x1, yb = c["bbox"]
@@ -511,7 +512,13 @@ def find_cutouts(image: np.ndarray, scene, checkpoint=None, min_area: float = 0.
         for rec in masks:
             o = rec["segmentation"]
             n_o = o.sum()
-            if (o & m).sum() < 0.05 * n_o and (o & full).sum() < 0.5 * n_o:
+            # "Extends well beyond" is the point: a cabinet behind a figure is
+            # big next to the figure, while another stroke of this object is
+            # not. Without the third test any stroke that `full` happens to
+            # cover less than half of is cut out of the answer, which is how
+            # the Night Cafe's chair loses its seat.
+            if ((o & m).sum() < 0.05 * n_o and (o & full).sum() < 0.5 * n_o
+                    and (o & ~full).sum() > subtract_beyond * full.sum()):
                 full &= ~o
         # Drop slivers (a cabinet's finial).
         r = max(1, int(0.003 * W))
@@ -546,10 +553,40 @@ def find_cutouts(image: np.ndarray, scene, checkpoint=None, min_area: float = 0.
         ys = np.nonzero(full)[0]
         contact = c["contact"] if c["resting"] else float(ys.max())
         c["full"] = full
+        built.append(dict(full=full, contact=contact, resting=c["resting"]))
+
+    # An object whose footing is hidden behind a nearer one is placed at the
+    # depth of its lowest VISIBLE row - which is the occluder's outline, not
+    # its own footing - and so lands too deep in the room. On the Night Cafe
+    # five of eleven cutouts are in this position: the bar's bottom is the
+    # billiard table's top edge across 63% of its width, and it is placed at
+    # row 508 instead of somewhere behind row 797. `rests_on` already handles
+    # the same geometry, but only for an object whose bottom is NOT on the
+    # floor plane; here the visible bottom happens to land on it.
+    for b in built:
+        if b["resting"]:
+            continue
+        ys, xs = np.nonzero(b["full"])
+        cols, low = col_bottoms(ys, xs)
+        band = rest_band * H
+        for o in sorted(built, key=lambda o: -o["contact"]):
+            if o is b or o["contact"] <= b["contact"]:
+                continue  # only something NEARER can hide this one's footing
+            t = top_rows(o["full"])[cols]
+            gap = t - low
+            if np.mean((t < H) & (gap >= -0.01 * H) & (gap <= band)) < occluded_frac:
+                continue
+            row = row_at(f * cam_h / max(o["contact"] - vy, 1.0) + rest_depth)
+            if row > b["contact"]:        # only ever bring it nearer
+                b["contact"] = float(row)
+            break
+
+    for i, b in enumerate(built):
         # All pieces stand at the object's floor contact.
-        name = f"cutout{len(done)}"
-        for j, poly in enumerate(_polygons(full)):
-            out.append(Foreground(name + ("" if j == 0 else chr(ord("a") + j - 1)), poly, round(float(contact), 1)))
+        name = f"cutout{i + 1}"
+        for j, poly in enumerate(_polygons(b["full"])):
+            out.append(Foreground(name + ("" if j == 0 else chr(ord("a") + j - 1)), poly,
+                                  round(float(b["contact"]), 1)))
     replaced = sorted({j for c in keep if "full" in c for j, sv in enumerate(solids)
                        if (c["full"] & sv).sum() > 0.5 * sv.sum()})
     return out, replaced
