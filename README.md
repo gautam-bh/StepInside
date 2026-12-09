@@ -523,14 +523,21 @@ table instead of the room. Three things stack up:
   half, helps the hallways (0.88 → 0.96) and the *School of Athens*
   (0.56 → 0.69) but costs the *Last Supper* (0.62 → 0.21) and leaves the
   bedroom exactly where it was.
-- **The bottom edge is not visible at all.** Along `y = 495` the table, the
-  chair and the bed cover the wall's base from `x = 195` to `x = 760`. A colour
-  step measured along that line peaks on the table top, not the floor.
+- **The bottom edge is visible, but the furniture's horizontals are stronger.**
+  Van Gogh does mark the base of the wall, as a thin blue line between the
+  table's legs and on past the chair. Sampling 48 columns across the wall's
+  width and taking the six strongest colour steps in each, 16 of them put a
+  step within 8 px of `y = 495`, so the evidence is real and spread over the
+  whole width. But the table top (`y ≈ 387`) and the table's lower rail
+  (`y ≈ 448`) each collect **24 of 48**, and the rail is 4 px from the bottom
+  edge the search actually picks. The baseboard is not hidden; it is outvoted.
 
-So the bedroom is not one bug. Every edge of its back wall is either outside
-the frame or behind furniture, and the parts that are visible — the left
-corner, the top of the right corner — are exactly the parts the search already
-gets right.
+So the bedroom is not one bug, and it is not simply a case of missing
+evidence: the room's own lines are all there in the paint, and two of the three
+are measurable. They are just weaker, shorter or more clipped than the
+furniture drawn in front of them, which is the same failure as the original
+objective, one level down. The parts the search already gets right — the left
+corner, the top of the right corner — are the parts where nothing competes.
 
 ### Reproduce
 

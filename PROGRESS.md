@@ -92,11 +92,14 @@
    whether a ray is the junction at all, which is what the weight is not.
    Would also feed VP refinement, now the bottleneck on the *School of
    Athens*.
-2. **The Bedroom needs occlusion handling, not a better score.** Measured:
-   its back wall is clipped by the top of the frame (two corner rays score
-   ~0 through the `sqrt(visible/full)` factor), its right edge is behind the
-   bed below y~270, and its bottom edge is behind the table, chair and bed
-   for its whole width. Three fixes measured and rejected, each with the
+2. **The Bedroom's evidence is present but outvoted.** Corrected
+   2026-12-09: the base of the wall IS painted (a thin blue line between the
+   table legs and past the chair) and 16 of 48 sampled columns put a colour
+   step within 8 px of it -- but the table top and the table's lower rail
+   each collect 24 of 48, and the rail is 4 px from the bottom edge the
+   search picks. The right edge is behind the bed below y~270, and the wall
+   is clipped by the top of the frame (two corner rays score ~0 through the
+   `sqrt(visible/full)` factor). Three fixes measured and rejected, with the
    numbers, in README "Why *The Bedroom* is still wrong".
 3. `find_deeper_boxes` invents nested corridor boxes inside a flat painted
    back wall.
