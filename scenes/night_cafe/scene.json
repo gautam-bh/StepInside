@@ -29,7 +29,7 @@
       "kind": "box",
       "segment": 0,
       "texture": "s0_floor.png",
-      "hole_fraction": 0.4159,
+      "hole_fraction": 0.619,
       "corners": [
         [
           -8.14035,
@@ -119,7 +119,7 @@
       "kind": "box",
       "segment": 0,
       "texture": "s0_right.png",
-      "hole_fraction": 0.6119,
+      "hole_fraction": 0.6117,
       "corners": [
         [
           15.32632,
@@ -149,7 +149,7 @@
       "kind": "box",
       "segment": 0,
       "texture": "s0_back.png",
-      "hole_fraction": 0.0197,
+      "hole_fraction": 0.0041,
       "corners": [
         [
           -8.14035,
@@ -179,7 +179,7 @@
       "kind": "lathe",
       "segment": 0,
       "texture": "r_solid1.png",
-      "hole_fraction": 0.3805,
+      "hole_fraction": 0.2038,
       "axis": [
         -1.08334,
         -8.68934
@@ -281,27 +281,27 @@
       "kind": "foreground",
       "segment": 0,
       "texture": "fg_cutout1.png",
-      "hole_fraction": 0.4864,
+      "hole_fraction": 0.5518,
       "corners": [
         [
-          -0.68813,
-          0.13087,
-          -3.90267
+          0.59048,
+          -0.42222,
+          -2.93474
         ],
         [
-          -0.06332,
-          0.13087,
-          -3.90267
+          1.93016,
+          -0.42222,
+          -2.93474
         ],
         [
-          -0.06332,
+          1.93016,
           -1.6,
-          -3.90267
+          -2.93474
         ],
         [
-          -0.68813,
+          0.59048,
           -1.6,
-          -3.90267
+          -2.93474
         ]
       ]
     },
@@ -310,27 +310,27 @@
       "kind": "foreground",
       "segment": 0,
       "texture": "fg_cutout2.png",
-      "hole_fraction": 0.347,
+      "hole_fraction": 0.3969,
       "corners": [
         [
-          3.50252,
-          -0.16134,
-          -6.21475
+          0.93023,
+          -0.38698,
+          -6.87959
         ],
         [
-          4.18824,
-          -0.16134,
-          -6.21475
+          2.61953,
+          -0.38698,
+          -6.87959
         ],
         [
-          4.18824,
+          2.61953,
           -1.6,
-          -6.21475
+          -6.87959
         ],
         [
-          3.50252,
+          0.93023,
           -1.6,
-          -6.21475
+          -6.87959
         ]
       ]
     },
@@ -339,27 +339,27 @@
       "kind": "foreground",
       "segment": 0,
       "texture": "fg_cutout3.png",
-      "hole_fraction": 0.5147,
+      "hole_fraction": 0.5124,
       "corners": [
         [
-          -0.52495,
-          -0.51552,
-          -2.90592
+          -0.02682,
+          -0.96983,
+          -2.0658
         ],
         [
-          -0.08487,
-          -0.51552,
-          -2.90592
+          0.32179,
+          -0.96983,
+          -2.0658
         ],
         [
-          -0.08487,
+          0.32179,
           -1.6,
-          -2.90592
+          -2.0658
         ],
         [
-          -0.52495,
+          -0.02682,
           -1.6,
-          -2.90592
+          -2.0658
         ]
       ]
     },
@@ -368,6 +368,93 @@
       "kind": "foreground",
       "segment": 0,
       "texture": "fg_cutout4.png",
+      "hole_fraction": 0.4746,
+      "corners": [
+        [
+          -0.68877,
+          -0.7615,
+          -3.95484
+        ],
+        [
+          -0.11979,
+          -0.7615,
+          -3.95484
+        ],
+        [
+          -0.11979,
+          -1.6,
+          -3.95484
+        ],
+        [
+          -0.68877,
+          -1.6,
+          -3.95484
+        ]
+      ]
+    },
+    {
+      "name": "fg_cutout5",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_cutout5.png",
+      "hole_fraction": 0.352,
+      "corners": [
+        [
+          3.50924,
+          -0.16134,
+          -6.21475
+        ],
+        [
+          4.18824,
+          -0.16134,
+          -6.21475
+        ],
+        [
+          4.18824,
+          -1.6,
+          -6.21475
+        ],
+        [
+          3.50924,
+          -1.6,
+          -6.21475
+        ]
+      ]
+    },
+    {
+      "name": "fg_cutout6",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_cutout6.png",
+      "hole_fraction": 0.4894,
+      "corners": [
+        [
+          -0.47906,
+          -1.08963,
+          -2.89454
+        ],
+        [
+          -0.14716,
+          -1.08963,
+          -2.89454
+        ],
+        [
+          -0.14716,
+          -1.6,
+          -2.89454
+        ],
+        [
+          -0.47906,
+          -1.6,
+          -2.89454
+        ]
+      ]
+    },
+    {
+      "name": "fg_cutout7",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_cutout7.png",
       "hole_fraction": 0.4195,
       "corners": [
         [
@@ -393,10 +480,68 @@
       ]
     },
     {
-      "name": "fg_cutout5",
+      "name": "fg_cutout8",
       "kind": "foreground",
       "segment": 0,
-      "texture": "fg_cutout5.png",
+      "texture": "fg_cutout8.png",
+      "hole_fraction": 0.5019,
+      "corners": [
+        [
+          -2.62793,
+          -0.55419,
+          -8.26319
+        ],
+        [
+          -1.6,
+          -0.55419,
+          -8.26319
+        ],
+        [
+          -1.6,
+          -1.6,
+          -8.26319
+        ],
+        [
+          -2.62793,
+          -1.6,
+          -8.26319
+        ]
+      ]
+    },
+    {
+      "name": "fg_cutout9",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_cutout9.png",
+      "hole_fraction": 0.365,
+      "corners": [
+        [
+          3.01838,
+          -0.48432,
+          -7.9952
+        ],
+        [
+          4.28973,
+          -0.48432,
+          -7.9952
+        ],
+        [
+          4.28973,
+          -1.6,
+          -7.9952
+        ],
+        [
+          3.01838,
+          -1.6,
+          -7.9952
+        ]
+      ]
+    },
+    {
+      "name": "fg_cutout10",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_cutout10.png",
       "hole_fraction": 0.2869,
       "corners": [
         [
@@ -418,6 +563,35 @@
           -1.7377,
           -1.6,
           -6.06193
+        ]
+      ]
+    },
+    {
+      "name": "fg_cutout11",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_cutout11.png",
+      "hole_fraction": 0.4932,
+      "corners": [
+        [
+          3.1627,
+          -1.12634,
+          -3.44781
+        ],
+        [
+          3.43869,
+          -1.12634,
+          -3.44781
+        ],
+        [
+          3.43869,
+          -1.6,
+          -3.44781
+        ],
+        [
+          3.1627,
+          -1.6,
+          -3.44781
         ]
       ]
     }
