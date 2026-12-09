@@ -146,7 +146,7 @@ flowchart TD
     subgraph ROOM["Room geometry · tip/auto_annotate.py"]
         direction TB
         VP["Vanishing-point candidates<br/>edge vote · LSD line segments ·<br/>floor distance points (also measure f)"]
-        BW["Back wall<br/>exhaustive rectangle search:<br/>edge score + surface-split term"]
+        BW["Back wall<br/>exhaustive rectangle search: edge score +<br/>surface split + colour across the edge +<br/>where the depth lines stop"]
         D["Back-wall depth D<br/>floor sits 1.6 m below the camera"]
         DEEP{"Opening in<br/>the back wall?"}
         DOOR["Doorway → door-frame box<br/>+ corridor boxes (dynamic program)"]
@@ -219,6 +219,8 @@ flowchart TD
    - **Finding the vanishing point.** There are up to three candidates. One is a vote by strong edge pixels. Another is a vote by straight line segments (OpenCV's LSD) weighted by length, so a painting's brush strokes, cracks and carpet patterns count for little. The third is the painter's **distance-point construction** run backwards: square tiles laid at 45° have edges converging to two points on the horizon at VP ∓ f. Each tile family alone is a bundle of nearly parallel lines whose meeting point is poorly pinned. So (vx, vy, f) is fitted jointly: the two distance points plus the room's own receding lines at the VP, with segments weighted by length squared (short tile edges near the horizon have biased directions). This also *measures* the focal length instead of assuming one. On a synthetic room with diagonal tiles and a 35 mm lens it recovers the VP to within 1 px and f to within 2%. On Vermeer's *The Music Lesson* it puts the VP on the lady's sleeve, where Vermeer's pinhole has been found, with f ≈ 39 mm. Candidates that explain less than half the long-line evidence of the best one are dropped. Each remaining one is refined jointly with the back wall, without drifting off what the lines say, and the best back-wall fit wins.
 2. **Boxes.**
    - **Finding the back wall.** Rectangles around the VP are scored by edge strength along their sides and the four room corners, plus a **surface-split** term. Every room surface except the back wall runs along the depth axis (a wall's paint and baseboard, the floor's boards), so along a ray from the VP the colour barely changes until the ray crosses onto the back wall. Each ray is fitted with two constant pieces split where it meets the rectangle, and the term is the colour variance this split explains, averaged over rays. A rectangle hugging a piece of furniture splits rays where nothing changes and leaves the real room corner inside one piece. In paintings, the corners are soft shading changes and the furniture outlines are crisp, so edges alone pick the furniture; the split term finds the room. The gains are tabulated per ray and side position and summed with cumulative sums, so all ~10⁷ rectangles are still scored exhaustively. Deeper boxes are kept only when they are seen through an opening: a doorway, or a clear band of back wall around the first box. A niche or cupboard that fills the wall is not a corridor.
+     - **Colour across the room edge** ([`ray_contrast`](tip/auto_annotate.py)). The edge score asks whether a crisp edge runs *along* each corner's room-edge ray. The two sides of a real room edge are two different surfaces, so this instead samples a parallel ray a few pixels to either side and takes the distance between the two mean Lab colours. It asks whether the ray separates a ceiling from a wall, rather than whether anybody drew a line there.
+     - **Where the depth lines stop** ([`stop_votes`](tip/auto_annotate.py)). A line through the VP in the image is a line parallel to the room's depth axis in 3D, so it lies on a side wall, the floor or the ceiling, and it must end at the back wall. The inner endpoint of every VP-converging line segment is therefore a length-weighted vote for one back-wall edge. These segments are collected more loosely than the VP vote's, which deliberately drops near-horizontal lines: a room edge near the horizon *is* near-horizontal.
    - The back-wall rectangle is placed at depth `D`, chosen so the floor sits `camera_height` below the camera. Floor, ceiling and side walls run from the back wall toward the camera, out to where they leave the image ([`tip/geometry.py`](tip/geometry.py)). Each extra `segments` box continues behind the previous one. Automatically, the corridor boxes come from a dynamic program over box ends (`find_deeper_boxes`). It drops boxes thinner than 5% of the depth, so a doorway is found separately (`find_opening`): the largest rectangle in the back wall with a strong lintel edge clearly below the wall's top and jamb edges down to the floor. It becomes a door-frame box 3% of the room's depth deep, so the lintel and jambs are wall faces rather than being smeared onto the corridor ceiling. Its depth comes from its rectangle's bottom edge on the floor, and the previous back wall is split into bands around the opening, so the hallway becomes 7 boxes: room → door frame → 5 corridor stretches → end wall, about 49 m away.
 3. **Textures.** For every texel on every plane, we find its 3D point, project it into the photo and sample bilinearly (inverse mapping, so there are no gaps). This removes the perspective distortion: each wall and floor becomes a flat, front-on image, which is where completion will happen. Texels that fall outside the photo, inside a foreground object, or where another plane hides this one in the photo (found with a plane-ID buffer from the input camera) get `alpha = 0`; these are the holes ([`tip/textures.py`](tip/textures.py)).
 4. **Objects.** Each room-aligned object becomes a small box (front, sides, top, back) from its floor contact rows. Its faces are ordinary textured planes, so it hides what's behind it in the photo (those texels become holes) and moves with correct parallax.
@@ -254,6 +256,119 @@ flowchart TD
 | 1.5 m forward | 3.3% |
 | 9 m forward (through the doorway) | 0.6% (but blurry: the far corridor is only a few hundred pixels in the photo) |
 
+## Two more paintings
+
+Two paintings join Carpaccio's *St Augustine*, run through the same pipeline as
+the hallway photo: Leonardo's *The Last Supper* and Van Gogh's *The Night Cafe*.
+Build and browse them with `python scripts/serve.py`.
+
+<img src="outputs/paintings/contact_sheet.jpg" width="900">
+
+The **room geometry was set in the editor** for both (vanishing point and
+back-wall rectangle, four numbers plus a rectangle). Every object inside those
+rooms is still found automatically, by the same detectors as on the photo.
+
+| Painting | Vanishing point | Back wall | Implied room (w x h x depth) | Found automatically inside it |
+|---|---|---|---|---|
+| *St Augustine* | - (automatic) | - (automatic) | 9.7 x 6.0 x 12.0 m | 3 solids, 1 pipe, 4 cutouts |
+| *The Last Supper* | 638, 361 | 405, 180, 870, 500 | 5.4 x 3.7 x 10.6 m | 1 solid, no cutouts |
+| *The Night Cafe* | 294, 293 | 4, 2, 840, 350 | 23.5 x 9.8 x 25.9 m | 1 solid, 5 cutouts |
+
+Sizes are what each painting's own lines imply with the default 26 mm lens and
+the eye 1.6 m above the floor. Only the *shape* is fixed by the picture: the back
+wall's aspect ratio sets width against height, and `focal / back-wall width` sets
+depth against width. `camera_height` just sets the scale, so "23 m wide with the
+eye 1.6 m up" and "a 9 m cafe with the eye 0.6 m up" are the same geometry.
+
+- **Leonardo, *The Last Supper*.** The automatic vanishing point was already good
+  enough to keep unchanged: it lands on Christ's temple, where the painted
+  orthogonals converge, and the line-segment vote alone puts it 11 px away at
+  (627, 365). With the back wall at the coffered ceiling's far cornice, the rays
+  out of the vanishing point run along Leonardo's painted ceiling edges, which is
+  a check on the construction. No apostle becomes a cutout: a cutout needs its
+  lowest point on the floor and nothing in the picture reaches the floor, so the
+  tablecloth becomes the floor texture instead.
+- **Van Gogh, *The Night Cafe*.** The strongest parallax here and the worst
+  geometry. The wall meets the floor only ~57 px below the horizon, so a single
+  pinhole reads the room as 26 m deep -- Van Gogh tilted the floor up until the
+  horizon sat almost on the wall's base. The waiter, three drinkers and the stove
+  pillar stand up as cutouts; the billiard table does not, because no part of it
+  reaches the floor in one piece.
+
+### Making the back wall automatic
+
+Setting the room by hand is the honest description of the two scenes above, so
+the next question was whether the search could be fixed.
+`scripts/eval_back_wall.py` scores `find_back_wall` by IoU against each saved
+annotation, **at that annotation's own vanishing point**, so the back wall is
+measured on its own rather than through the VP search.
+
+The first thing that measurement showed is that the search was not the problem,
+the objective was. On the paintings the rectangle it picked beat the reference on
+all three of its terms at once (corner rays, side edges, surface split), so no
+reweighting of those three could have helped. Two diagnostics explain why:
+
+- Scaling the *correct* rectangle about the vanishing point, the score peaks
+  sharply at full size on the hallway and *St Augustine*, but on the paintings it
+  peaks at 30-50% of the true size and the landscape is nearly flat (about a
+  fifth of variation across a five-fold change of size). The cause is that the
+  edge term scores mean edge strength *per unit length*, so a short crisp side
+  beats a long soft one -- and paintings draw furniture crisply and room corners
+  softly.
+- Masking the clutter the pipeline already detects does not fix it.
+
+The two terms added above (`ray_contrast`, `stop_votes`) ask about surfaces
+instead of about how crisply the room was drawn:
+
+| Scene | IoU before | IoU now |
+|---|---|---|
+| Leonardo, *The Last Supper* | 0.21 | **0.62** |
+| Van Gogh, *The Night Cafe* | 0.11 | **0.63** |
+| Carpaccio, *St Augustine* | 0.99 | 0.99 |
+| Hallway (hand / auto / cleaned) | 0.88 | 0.88 |
+| Synthetic furnished room | 0.93 | 0.93 |
+| **mean IoU over 7 scenes** | **0.699** | **0.831** |
+
+Nothing that already worked moved. End to end on the *Last Supper* the automatic
+back wall is now `[405, 245, 883, 493]` against the `[405, 180, 870, 500]` set by
+hand: both vertical edges essentially exact, the floor line within 8 px, and only
+the ceiling line too low. That is the difference between a box around Christ's
+head and the room.
+
+Two limits on this result. The two weights were tuned on these scenes, and the
+painting references are *hand estimates* of the room rather than ground truth --
+the large moves are real, the exact weights are fitted. And the back wall is no
+longer always the bottleneck: the deeper-box dynamic program can invent nested
+corridor boxes inside a flat painted back wall. Four further paintings (the
+*Arnolfini Portrait*, *The Bedroom*, *Las Meninas*, *The School of Athens*) are
+harder still and are kept on the `paintings-and-back-wall` branch rather than
+here.
+
+### Reproduce
+
+```bash
+# the fully automatic attempt
+python scripts/annotate.py data/images/last_supper.jpg --auto-only --no-cutouts
+
+# the scenes above: open the saved annotation in the editor to see or change the
+# room, then build and render
+python scripts/annotate.py data/annotations/last_supper.json      # editor, s to save
+python scripts/build_scene.py data/annotations/last_supper.json
+python scripts/render_views.py data/annotations/last_supper.json --move 1.5
+python scripts/paintings_figure.py                                # the contact sheet above
+python scripts/serve.py                                           # gallery
+
+# the benchmark behind the table
+python scripts/eval_back_wall.py
+```
+
+`--move` scales every camera offset and the GIF sweep; these were built with 1.5
+for the *Last Supper* and 3 for *The Night Cafe*. A forward view that would land
+past the back wall is skipped rather than rendered as an all-magenta frame.
+
+The paintings are public-domain scans from Wikimedia Commons, downloaded at
+1280 px.
+
 ## Layout
 
 ```
@@ -283,13 +398,16 @@ tests/          test_tip.py (geometry/rendering) · test_annotation_tools.py (de
 - Object detection needs the front face's outline to be mostly visible (not hidden behind something else). Its depth comes from the receding edges, so a box whose side matches the background in color can come out too shallow.
 - The photo has no data close to the camera along the side walls, so even a small sideways step reveals large holes there (see the left/right views).
 - The focal length is an assumption (26 mm equivalent) unless the floor shows diagonal tiles (distance points).
-- Paintings: Carpaccio's *St Augustine* works end to end. On Vermeer's *Music Lesson* the VP and focal length are right, but the back wall still comes out wrong (about half its true width): the right side of that room is out of frame, and the search only tries rectangles inside the image. In Leonardo's *Last Supper* the table hides the back wall's bottom edge.
+- Paintings: Carpaccio's *St Augustine* works end to end. On Vermeer's *Music Lesson* the VP and focal length are right, but the back wall still comes out wrong (about half its true width): the right side of that room is out of frame, and the search only tries rectangles inside the image. In Leonardo's *Last Supper* the table hides the back wall's bottom edge, which
+  the two surface terms largely recover (IoU 0.62, ceiling line still too low); the room geometry of both
+  paintings in [Two more paintings](#two-more-paintings) is nonetheless set by hand.
 
 ## Next steps
 
 - [x] Solids on real photos: OpenCV GrabCut on room-background proposals, wired into `auto_annotate`
 - [x] Wall boxes (signs, alarm boxes, hanging signs) and ceiling pipes, automatic and classical
-- [x] Back wall on paintings (surface-split term), shown on Carpaccio's *St Augustine*
+- [x] Back wall on paintings (surface split, colour across the room edge, where
+      the depth lines stop): mean IoU 0.699 -> 0.831 over 7 scenes
 - [x] Standing cutouts (people, chairs): geometry decides, SAM traces
 - [ ] Back walls that run out of frame (Vermeer's *Music Lesson*)
 - [ ] Cross pipes along X, door casings as frames, and splitting touching proposals

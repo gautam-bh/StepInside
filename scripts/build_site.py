@@ -33,6 +33,33 @@ EXAMPLES = {
             "so moving the camera shows him in front of the cabinet and back wall, not painted on them."
         ),
     ),
+    "last_supper": dict(
+        title="The Last Supper",
+        medium="Leonardo da Vinci, 1495–1498 · tempera on plaster",
+        kind="Painting",
+        annotated="Mixed",
+        outputs="last_supper",
+        blurb=(
+            "The one painting where the automatic vanishing point was already right: it lands on Christ's "
+            "temple, where Leonardo put it. The back wall had to be set by hand, because the table hides "
+            "the junction between the far wall and the floor — the edge the search needs. No apostle "
+            "becomes a cutout for the same reason: nothing in the picture reaches the floor."
+        ),
+    ),
+    "night_cafe": dict(
+        title="The Night Café",
+        medium="Vincent van Gogh, 1888 · oil on canvas",
+        kind="Painting",
+        annotated="Mixed",
+        outputs="night_cafe",
+        blurb=(
+            "The waiter in white, three drinkers and the stove pillar are found standing on the floor. "
+            "The billiard table is not: nothing about it reaches the floor in one piece, so it stays "
+            "painted on it. And the room the perspective implies is 23 m wide and 26 m deep — Van Gogh "
+            "tilted the floor up until the horizon sits almost on the wall's base, which under a single "
+            "pinhole means a hall, not a café."
+        ),
+    ),
     "hallway_auto": dict(
         title="Hallway",
         medium="iPhone photograph",
@@ -88,14 +115,29 @@ EXAMPLES = {
     ),
 }
 
-VIEWS = [  # (file stem, label) as written by scripts/render_views.py
-    ("original", "Original camera"),
-    ("left_0.3m", "0.3 m left"),
-    ("right_0.3m", "0.3 m right"),
-    ("up_0.3m", "0.3 m up"),
-    ("forward_1.5m", "1.5 m forward"),
-    ("through_door_9m", "9 m forward"),
-]
+# The order views are shown in, by direction. scripts/render_views.py names its
+# files "<direction>_<distance>m" and --move changes the distance per scene (the
+# painted rooms range from 2 m to 26 m deep), so the distance is read off the
+# file name rather than assumed.
+VIEW_ORDER = ["original", "left", "right", "up", "forward", "through_door"]
+
+
+def view_label(stem: str) -> str:
+    if stem == "original":
+        return "Original camera"
+    direction, _, distance = stem.rpartition("_")
+    words = {"left": "left", "right": "right", "up": "up",
+             "forward": "forward", "through_door": "forward"}
+    return f"{distance.removesuffix('m')} m {words.get(direction, direction)}"
+
+
+def find_views(odir: Path) -> list:
+    """Every viewpoint rendered into odir, in VIEW_ORDER."""
+    stems = sorted(p.name[: -len("_holes.jpg")] for p in odir.glob("*_holes.jpg"))
+    def key(stem):
+        direction = "original" if stem == "original" else stem.rpartition("_")[0]
+        return (VIEW_ORDER.index(direction) if direction in VIEW_ORDER else len(VIEW_ORDER), stem)
+    return sorted(stems, key=key)
 
 
 def rel(p: Path) -> str:
@@ -151,12 +193,12 @@ def main():
                     annotation = (odir / cand).relative_to(ROOT).as_posix()
                     break
         views = []
-        for stem, label in VIEWS:
-            if stem == "through_door_9m" and len(scene["boxes"]) < 2:
+        for stem in find_views(odir):
+            if stem.startswith("through_door") and len(scene["boxes"]) < 2:
                 continue  # one room, nothing to walk through
             h, f = odir / f"{stem}_holes.jpg", odir / f"{stem}_filled.jpg"
             if h.exists() and f.exists():
-                views.append({"label": label, "holes": rel(h), "filled": rel(f)})
+                views.append({"label": view_label(stem), "holes": rel(h), "filled": rel(f)})
         figures = [{"src": "../" + src, "caption": cap} for src, cap in meta.get("figures", [])
                    if (ROOT / src).exists()]
         sweep = odir / "sweep.gif"

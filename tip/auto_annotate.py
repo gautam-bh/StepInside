@@ -205,6 +205,85 @@ def ray_support(gx, gy, vp, cx, cy, n: int = 48, slack: int = 2, bound=None) -> 
     return (np.median(g, axis=1) * np.sqrt(frac)).reshape(shape)
 
 
+def ray_contrast(lab: np.ndarray, vp, cx, cy, n: int = 48, offset: float = 5.0) -> np.ndarray:
+    """Colour difference ACROSS each corner's outward room-edge ray.
+
+    `ray_support` asks whether a crisp edge runs along the ray. A photograph of
+    a room answers yes, but a painting draws the ceiling/wall corner as a soft
+    shading change and answers no, while drawing the furniture in front of it
+    crisply - which is how the search ends up on the furniture.
+
+    The two sides of a real room edge are two different *surfaces* (ceiling and
+    wall, wall and floor), so their mean colours differ whether or not anything
+    is crisp. This samples a parallel ray `offset` px to either side, and
+    returns the distance between the two mean Lab colours, scaled like
+    `ray_support` by sqrt(segment length / full ray length)."""
+    h, w = lab.shape[:2]
+    cx, cy = np.broadcast_arrays(np.asarray(cx, np.float32), np.asarray(cy, np.float32))
+    shape = cx.shape
+    cx, cy = cx.ravel(), cy.ravel()
+    ddx, ddy = cx - vp[0], cy - vp[1]
+    d0 = np.hypot(ddx, ddy) + 1e-6
+    ux, uy = ddx / d0, ddy / d0
+    L = _ray_length(vp, ux, uy, w, h, None)
+    frac = np.clip((L - d0) / L, 0, 1)
+    t = d0[:, None] + np.linspace(0.02, 1, n)[None, :] * np.maximum(L - d0, 0)[:, None]
+    x, y = vp[0] + t * ux[:, None], vp[1] + t * uy[:, None]
+    nx, ny = -uy[:, None], ux[:, None]
+    xa, ya = x + offset * nx, y + offset * ny
+    xb, yb = x - offset * nx, y - offset * ny
+    inside = ((xa >= 0) & (xa <= w - 1) & (ya >= 0) & (ya <= h - 1)
+              & (xb >= 0) & (xb <= w - 1) & (yb >= 0) & (yb <= h - 1))
+    A = np.stack([_sample(lab[..., c], xa, ya) for c in range(3)], -1)
+    B = np.stack([_sample(lab[..., c], xb, yb) for c in range(3)], -1)
+    m = inside[..., None]
+    cnt = np.maximum(inside.sum(1), 1)[:, None]
+    diff = np.linalg.norm((A * m).sum(1) / cnt - (B * m).sum(1) / cnt, axis=-1) / 255.0
+    return (diff * np.sqrt(frac)).reshape(shape)
+
+
+def stop_votes(segments, vp, width: int, height: int, scale: float = 1.0,
+               tol_deg: float = 3.0, sigma_frac: float = 0.012):
+    """Where do the room's depth lines stop? One vote array over x and over y.
+
+    A line through the vanishing point in the image is a line parallel to the
+    room's depth axis in 3D, so it lies on a side wall, the floor or the
+    ceiling - and it must END at the back wall, which is the one plane those
+    surfaces all run into. So the inner endpoint of every vanishing-point-
+    converging segment is a length-weighted vote for one back-wall edge.
+
+    `segments` is (L, lengths) from `_segments` in full-resolution pixels, `vp`
+    is full-resolution too, and `scale` maps full-resolution to the returned
+    arrays' coordinates. Votes are normalised to a maximum of 1."""
+    L, ln = segments
+    Vx, Vy = np.zeros(width), np.zeros(height)
+    if not len(L):
+        return Vx, Vy
+    fw, fh = width / scale, height / scale
+    sigma = sigma_frac * max(fw, fh)
+    ax, ay = np.arange(width) / scale, np.arange(height) / scale
+    mid = (L[:, :2] + L[:, 2:]) / 2
+    d = (L[:, 2:] - L[:, :2]) / ln[:, None]
+    to = np.asarray(vp, float) - mid
+    to /= np.linalg.norm(to, axis=1, keepdims=True) + 1e-12
+    hit = np.abs(to[:, 0] * d[:, 1] - to[:, 1] * d[:, 0]) < np.sin(np.radians(tol_deg))
+    if not hit.any():
+        return Vx, Vy
+    A, B, w8 = L[hit, :2], L[hit, 2:], ln[hit]
+    # The inner endpoint: whichever end is nearer the vanishing point.
+    swap = np.hypot(*(A - vp).T) > np.hypot(*(B - vp).T)
+    P = np.where(swap[:, None], B, A)
+    # A segment ending next to the vanishing point is texture, not a room edge.
+    kx = np.abs(P[:, 0] - vp[0]) > 0.04 * fw
+    ky = np.abs(P[:, 1] - vp[1]) > 0.04 * fh
+    if kx.any():
+        Vx = (w8[kx, None] * np.exp(-0.5 * ((ax[None, :] - P[kx, 0:1]) / sigma) ** 2)).sum(0)
+    if ky.any():
+        Vy = (w8[ky, None] * np.exp(-0.5 * ((ay[None, :] - P[ky, 1:2]) / sigma) ** 2)).sum(0)
+    peak = max(Vx.max(), Vy.max(), 1e-9)
+    return Vx / peak, Vy / peak
+
+
 def _band_max(a: np.ndarray, axis: int, r: int = 1) -> np.ndarray:
     """Max over +-r neighbours along an axis (tolerates off-by-one edges)."""
     out = a.copy()
@@ -348,7 +427,8 @@ def split_gain_terms(lab: np.ndarray, vp, X1, X2, Y1, Y2, n_theta: int = 720) ->
 
 
 def find_back_wall(gx, gy, vp, step: int = 4, min_frac: float = 0.06, lab: np.ndarray | None = None,
-                   split_weight: float = 3e-4, max_bottom: float | None = None):
+                   split_weight: float = 3e-4, max_bottom: float | None = None,
+                   contrast_weight: float = 0.5, stops=None, stop_weight: float = 0.06):
     """Best back-wall rectangle [x1, y1, x2, y2] anywhere in the image, and its score.
 
     With lab (the Lab image), the edge score is joined by split_weight times
@@ -356,6 +436,18 @@ def find_back_wall(gx, gy, vp, step: int = 4, min_frac: float = 0.06, lab: np.nd
     back wall and room surfaces. Edges place the wall precisely where the
     room's corners are crisp; the split finds it where they are soft (paintings),
     against crisp furniture outlines.
+
+    Two further terms matter on paintings, where the edge score alone is close
+    to flat (it varies by a fifth across a five-fold change of size, against a
+    sharp peak on a photograph) because the room's corners are painted softly
+    and the furniture in front of them crisply:
+
+    contrast_weight: times `ray_contrast`, the colour difference across each
+    corner's room-edge ray. It asks whether the two sides are different
+    surfaces rather than whether the boundary is crisp.
+
+    stops: (Vx, Vy) from `stop_votes` in this image's coordinates, weighted by
+    stop_weight: where the room's depth lines stop is where the back wall is.
 
     max_bottom: the bottom edge must be at or above this row (the floor is
     seen up to there, e.g. its tiles, and the back wall can't hold floor)."""
@@ -369,8 +461,19 @@ def find_back_wall(gx, gy, vp, step: int = 4, min_frac: float = 0.06, lab: np.nd
     if max_bottom is not None and (Y2 <= max_bottom).any():
         Y2 = Y2[Y2 <= max_bottom]
     extra = None
-    if lab is not None and min(len(X1), len(X2), len(Y1), len(Y2)) > 0:
-        extra = split_weight * split_gain_terms(lab, vp, X1, X2, Y1, Y2)
+    if min(len(X1), len(X2), len(Y1), len(Y2)) > 0:
+        if lab is not None:
+            extra = split_weight * split_gain_terms(lab, vp, X1, X2, Y1, Y2)
+            if contrast_weight:
+                c = lambda X, Y: ray_contrast(lab, vp, X[:, None], Y[None, :])  # noqa: E731
+                extra = extra + contrast_weight * (
+                    c(X1, Y2)[:, None, None, :] + c(X2, Y2)[None, :, None, :]
+                    + c(X1, Y1)[:, None, :, None] + c(X2, Y1)[None, :, :, None])
+        if stops is not None and stop_weight:
+            Vx, Vy = stops
+            votes = (Vx[X1][:, None, None, None] + Vx[X2][None, :, None, None]
+                     + Vy[Y1][None, None, :, None] + Vy[Y2][None, None, None, :])
+            extra = stop_weight * votes if extra is None else extra + stop_weight * votes
     rect, score = _search_rect(gx, gy, vp, X1, X2, Y1, Y2, extra=extra)
     if rect is None:
         raise ValueError("vanishing point too close to the image border for a back wall")
@@ -795,10 +898,15 @@ def object_footprint(front, back_y, vp) -> np.ndarray:
     # Monotone-chain convex hull.
     pts = pts[np.lexsort((pts[:, 1], pts[:, 0]))]
 
+    # 2-D cross product (z of the 3-D one). NumPy 2 removed np.cross for
+    # 2-vectors, so it is written out.
+    def turn(a, b):
+        return a[0] * b[1] - a[1] * b[0]
+
     def half(ps):
         out = []
         for q in ps:
-            while len(out) >= 2 and np.cross(out[-1] - out[-2], q - out[-2]) <= 0:
+            while len(out) >= 2 and turn(out[-1] - out[-2], q - out[-2]) <= 0:
                 out.pop()
             out.append(q)
         return out[:-1]
@@ -1112,6 +1220,25 @@ def auto_annotate_array(image: np.ndarray, max_side: int = 640, seed: int = 0, d
     # back-wall fit wins. Candidates that explain much less of the image's
     # long straight lines than the best one (a painting's brush strokes can
     # mislead the edge vote) are dropped first.
+    # Segments for the back wall's "where do the depth lines stop" term. Looser
+    # than the VP vote's: a room edge near the horizon is nearly horizontal, and
+    # the VP vote drops those on purpose because they pin a VP badly.
+    try:
+        stop_segs = _segments(image, max_side=1600, min_frac=0.008, margin_deg=1.0)
+    except ImportError:
+        stop_segs = None
+    stop_cache: dict = {}
+
+    def stops_for(v):
+        """stop_votes at a VP candidate (small-image coords), memoised."""
+        if stop_segs is None:
+            return None
+        key = (round(v[0]), round(v[1]))
+        if key not in stop_cache:
+            stop_cache[key] = stop_votes(stop_segs, (v[0] / s, v[1] / s),
+                                         gray.shape[1], gray.shape[0], scale=s)
+        return stop_cache[key]
+
     starts = [(find_vanishing_point(gray, seed=seed), None)]
     sv = find_vp_segments(image)
     if sv is not None:
@@ -1150,7 +1277,7 @@ def auto_annotate_array(image: np.ndarray, max_side: int = 640, seed: int = 0, d
                     if (dx or dy) and evidence(cand, focal) < 0.7 * e0:
                         continue
                     try:
-                        bw, score = find_back_wall(gx, gy, cand, lab=lab,
+                        bw, score = find_back_wall(gx, gy, cand, lab=lab, stops=stops_for(cand),
                                                    max_bottom=floor_top if focal is not None else None)
                     except ValueError:  # too close to the border for a back wall
                         continue
@@ -1175,7 +1302,8 @@ def auto_annotate_array(image: np.ndarray, max_side: int = 640, seed: int = 0, d
         polys = [object_footprint(f, b, vp) for f, b, _ in first]
         keep = ~polygon_mask(polys, gx.shape[1], gx.shape[0], dilate=2)
         rgx, rgy = gx * keep, gy * keep
-        bw, _ = find_back_wall(rgx, rgy, vp, lab=lab, max_bottom=floor_top if focal_px is not None else None)
+        bw, _ = find_back_wall(rgx, rgy, vp, lab=lab, stops=stops_for(vp),
+                               max_bottom=floor_top if focal_px is not None else None)
     rays = rays_from_rect(vp, bw)
     segs, seg_scores = (find_deeper_boxes(rgx, rgy, vp, bw) if deeper else ([], []))
     if segs:

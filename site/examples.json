@@ -72,6 +72,138 @@
   ]
  },
  {
+  "id": "last_supper",
+  "title": "The Last Supper",
+  "medium": "Leonardo da Vinci, 1495\u20131498 \u00b7 tempera on plaster",
+  "kind": "Painting",
+  "annotated": "Mixed",
+  "blurb": "The one painting where the automatic vanishing point was already right: it lands on Christ's temple, where Leonardo put it. The back wall had to be set by hand, because the table hides the junction between the far wall and the floor \u2014 the edge the search needs. No apostle becomes a cutout for the same reason: nothing in the picture reaches the floor.",
+  "width": 1280,
+  "height": 696,
+  "input": "../scenes/last_supper/input.jpg",
+  "thumb": "thumbs/last_supper.jpg",
+  "annotation": "../outputs/last_supper/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/last_supper/original_holes.jpg",
+    "filled": "../outputs/last_supper/original_filled.jpg"
+   },
+   {
+    "label": "0.45 m left",
+    "holes": "../outputs/last_supper/left_0.45m_holes.jpg",
+    "filled": "../outputs/last_supper/left_0.45m_filled.jpg"
+   },
+   {
+    "label": "0.45 m right",
+    "holes": "../outputs/last_supper/right_0.45m_holes.jpg",
+    "filled": "../outputs/last_supper/right_0.45m_filled.jpg"
+   },
+   {
+    "label": "0.45 m up",
+    "holes": "../outputs/last_supper/up_0.45m_holes.jpg",
+    "filled": "../outputs/last_supper/up_0.45m_filled.jpg"
+   },
+   {
+    "label": "2.2 m forward",
+    "holes": "../outputs/last_supper/forward_2.2m_holes.jpg",
+    "filled": "../outputs/last_supper/forward_2.2m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/last_supper/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Round solids",
+    "1"
+   ],
+   [
+    "Depth",
+    "10.6 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "5.4 \u00d7 3.7 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "night_cafe",
+  "title": "The Night Caf\u00e9",
+  "medium": "Vincent van Gogh, 1888 \u00b7 oil on canvas",
+  "kind": "Painting",
+  "annotated": "Mixed",
+  "blurb": "The waiter in white, three drinkers and the stove pillar are found standing on the floor. The billiard table is not: nothing about it reaches the floor in one piece, so it stays painted on it. And the room the perspective implies is 23 m wide and 26 m deep \u2014 Van Gogh tilted the floor up until the horizon sits almost on the wall's base, which under a single pinhole means a hall, not a caf\u00e9.",
+  "width": 1280,
+  "height": 1010,
+  "input": "../scenes/night_cafe/input.jpg",
+  "thumb": "thumbs/night_cafe.jpg",
+  "annotation": "../outputs/night_cafe/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/night_cafe/original_holes.jpg",
+    "filled": "../outputs/night_cafe/original_filled.jpg"
+   },
+   {
+    "label": "0.9 m left",
+    "holes": "../outputs/night_cafe/left_0.9m_holes.jpg",
+    "filled": "../outputs/night_cafe/left_0.9m_filled.jpg"
+   },
+   {
+    "label": "0.9 m right",
+    "holes": "../outputs/night_cafe/right_0.9m_holes.jpg",
+    "filled": "../outputs/night_cafe/right_0.9m_filled.jpg"
+   },
+   {
+    "label": "0.9 m up",
+    "holes": "../outputs/night_cafe/up_0.9m_holes.jpg",
+    "filled": "../outputs/night_cafe/up_0.9m_filled.jpg"
+   },
+   {
+    "label": "4.5 m forward",
+    "holes": "../outputs/night_cafe/forward_4.5m_holes.jpg",
+    "filled": "../outputs/night_cafe/forward_4.5m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/night_cafe/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Round solids",
+    "1"
+   ],
+   [
+    "Cutouts",
+    "5"
+   ],
+   [
+    "Depth",
+    "25.9 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "23.5 \u00d7 9.8 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
   "id": "hallway_auto",
   "title": "Hallway",
   "medium": "iPhone photograph",
@@ -305,6 +437,188 @@
    [
     "Lens",
     "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "hallway_auto_clean",
+  "title": "Hallway auto clean",
+  "medium": "",
+  "kind": "Scene",
+  "annotated": "",
+  "blurb": "",
+  "width": 1200,
+  "height": 1600,
+  "input": "../scenes/hallway_auto_clean/input.jpg",
+  "thumb": "thumbs/hallway_auto_clean.jpg",
+  "annotation": null,
+  "views": [],
+  "sweep": null,
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "4"
+   ],
+   [
+    "Round solids",
+    "2"
+   ],
+   [
+    "Wall boxes",
+    "2"
+   ],
+   [
+    "Pipes",
+    "6"
+   ],
+   [
+    "Cutouts",
+    "3"
+   ],
+   [
+    "Depth",
+    "42.3 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "2.6 \u00d7 2.7 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "hallway_auto_completion",
+  "title": "Hallway auto completion",
+  "medium": "",
+  "kind": "Scene",
+  "annotated": "",
+  "blurb": "",
+  "width": 1200,
+  "height": 1600,
+  "input": "../scenes/hallway_auto_completion/input.jpg",
+  "thumb": "thumbs/hallway_auto_completion.jpg",
+  "annotation": null,
+  "views": [],
+  "sweep": null,
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "4"
+   ],
+   [
+    "Pipes",
+    "6"
+   ],
+   [
+    "Depth",
+    "42.3 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "2.6 \u00d7 2.7 m"
+   ]
+  ]
+ },
+ {
+  "id": "hallway_clean_completion",
+  "title": "Hallway clean completion",
+  "medium": "",
+  "kind": "Scene",
+  "annotated": "",
+  "blurb": "",
+  "width": 1200,
+  "height": 1600,
+  "input": "../scenes/hallway_clean_completion/input.jpg",
+  "thumb": "thumbs/hallway_clean_completion.jpg",
+  "annotation": null,
+  "views": [],
+  "sweep": null,
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "4"
+   ],
+   [
+    "Pipes",
+    "6"
+   ],
+   [
+    "Depth",
+    "42.3 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "2.6 \u00d7 2.7 m"
+   ]
+  ]
+ },
+ {
+  "id": "hallway_diffusion",
+  "title": "Hallway diffusion",
+  "medium": "",
+  "kind": "Scene",
+  "annotated": "",
+  "blurb": "",
+  "width": 1200,
+  "height": 1600,
+  "input": "../scenes/hallway_diffusion/input.jpg",
+  "thumb": "thumbs/hallway_diffusion.jpg",
+  "annotation": null,
+  "views": [],
+  "sweep": null,
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "7"
+   ],
+   [
+    "Depth",
+    "48.7 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "2.6 \u00d7 2.8 m"
+   ]
+  ]
+ },
+ {
+  "id": "st_augustine_completion",
+  "title": "St augustine completion",
+  "medium": "",
+  "kind": "Scene",
+  "annotated": "",
+  "blurb": "",
+  "width": 1200,
+  "height": 793,
+  "input": "../scenes/st_augustine_completion/input.jpg",
+  "thumb": "thumbs/st_augustine_completion.jpg",
+  "annotation": null,
+  "views": [],
+  "sweep": null,
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Pipes",
+    "1"
+   ],
+   [
+    "Depth",
+    "12.0 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "9.7 \u00d7 6.0 m"
    ]
   ]
  }
