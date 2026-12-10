@@ -911,7 +911,20 @@ per strip drift.
   --out scenes/poolrooms_extended --config configs/poolrooms_completion.json --behind 2.5
 ```
 
-TABLE
+| room | starts from | behind the camera | SD calls | SD time | largest strip drift (ΔE) | flagged |
+|---|---|---:|---:|---:|---:|---:|
+| Night Café | diffusion, patch copy floors and walls; floor mirrored | 2.5 m | 7 | 113 s | 0.4 | 4 |
+| The Slippers | diffusion, patch copy floors and walls | 1.5 m | 27 | 1068 s | - | 1 |
+| Poolrooms | patch | 2.5 m | 6 | 116 s | 0.82 | 0 |
+| Backrooms | patch | 2.5 m | 9 | 175 s | 1.99 | 0 |
+| Bedroom | diffusion, patch copy floors; floor mirrored | 2.0 m | 6 | 104 s | 10.31 | 0 |
+| Las Meninas | diffusion, patch copy floors and walls | 2.5 m | 10 | 189 s | 1.42 | 0 |
+| Interior, Strandgade 30 | patch; floor mirrored | 1.5 m | 11 | 196 s | 0.31 | 1 |
+| Music Lesson | diffusion | 2.5 m | 10 | 574 s | 7.29 | 0 |
+| School of Athens | diffusion | 2.5 m | 10 | 206 s | 0.94 | 0 |
+| Saint Augustine | diffusion | 2.5 m | 8 | 161 s | 6.19 | 0 |
+
+Times are on my M-series Mac with SD 1.5 on MPS in float32, while other jobs and apps were using memory, so treat them as rough.
 
 **Which rooms.** The Night Café, the Bedroom and Las Meninas walk from new
 annotations next to the original ones (`data/annotations/*_walk.json`; the
