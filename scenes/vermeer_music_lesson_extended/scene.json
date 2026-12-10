@@ -633,15 +633,16 @@
     ],
     [
      0.99775,
-     -0.70976,
+     -1.6,
      -6.72139
     ],
     [
      0.26804,
-     -0.70976,
+     -1.6,
      -6.72139
     ]
-   ]
+   ],
+   "completed": "legs below the table painted by SD on a green screen and keyed out"
   },
   {
    "name": "fg_woman_chair",
@@ -670,7 +671,8 @@
      -1.75624,
      -5.83443
     ]
-   ]
+   ],
+   "completed": "chair's right half behind the carpet painted by SD on a green screen and keyed out"
   },
   {
    "name": "fg_table_jug",

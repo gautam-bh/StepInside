@@ -1006,7 +1006,13 @@ own diamond period instead of mirroring. The rerun with the matching gilded
 leather corridor walls was too slow while memory was full (the ceiling alone
 took about 12 minutes), so I stopped it after the floor and the ceiling and only
 swapped the floor in; the two corridor walls behind the start still don't
-match. On the Poolrooms the columns past the seventh are still
+match. In the Music Lesson the carpet on the table hid the man's legs and the right
+half of the chair, so from the side he stopped at the hips and the chair had one
+leg. I had SD paint the hidden parts of both cut-outs on a flat green background
+(three seeds each, 23 to 30 s a call on the Mac, one picked by eye), keyed the
+green out, and kept only pixels that the carpet or the chair back hides, so the
+original view is unchanged. The legs and the chair's right half are made up to
+fit, not what Vermeer painted. On the Poolrooms the columns past the seventh are still
 painted on the walls. SD 1.5 likes to paint new people next to painted ones:
 the Music Lesson and Las Meninas extensions needed negative prompts on each
 surface and a second run.
