@@ -921,6 +921,7 @@ per strip drift.
 | Las Meninas | diffusion, patch copy walls | 2.5 m | 10 | 195 s | 1.42 | 0 |
 | Interior, Strandgade 30 | patch; floor mirrored | 1.5 m | 11 | 196 s | 0.31 | 1 |
 | Music Lesson | diffusion | 2.5 m | 10 | 574 s | 7.29 | 0 |
+| Grande Galerie | patch | 2.5 m | 9 | 164 s | 7.28 | 1 |
 | School of Athens | diffusion | 2.5 m | 10 | 206 s | 0.94 | 0 |
 | Saint Augustine | diffusion | 2.5 m | 8 | 161 s | 6.19 | 0 |
 

@@ -1,0 +1,102 @@
+{
+  "behind_m": 2.5,
+  "front_z_before": -9.333333333333332,
+  "steps": 25,
+  "guidance": 6.0,
+  "seed": 180,
+  "dtype": "float32",
+  "surfaces": {
+    "s0_floor": {
+      "edge": "bottom",
+      "added_px": 1294,
+      "added_m": 11.833,
+      "prompt": "A flat overhead texture of a polished pale stone and wooden parquet gallery floor, late eighteenth century French oil painting of the Grande Galerie of the Louvre, warm grey stone, gilt frames, soft skylight from above, empty floor.",
+      "whole_surface_generated": false,
+      "calls": 2,
+      "seconds": 46.9,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 1.85,
+          "detail_ratio": 2.045
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.64,
+          "detail_ratio": 2.744
+        }
+      ]
+    },
+    "s0_ceiling": {
+      "edge": "top",
+      "added_px": 616,
+      "added_m": 11.833,
+      "prompt": "A flat texture of a coffered barrel vault ceiling with a skylight, late eighteenth century French oil painting of the Grande Galerie of the Louvre, warm grey stone, gilt frames, soft skylight from above, empty.",
+      "whole_surface_generated": false,
+      "calls": 3,
+      "seconds": 55.2,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.73,
+          "detail_ratio": 1.822
+        },
+        {
+          "strip": 1,
+          "delta_e": 7.28,
+          "detail_ratio": 1.493
+        }
+      ]
+    },
+    "s0_left": {
+      "edge": "left",
+      "added_px": 821,
+      "added_m": 11.833,
+      "prompt": "A flat straight-on texture of a long gallery wall hung with many old master paintings in gilt frames between stone pilasters, a dark wooden dado below, late eighteenth century French oil painting of the Grande Galerie of the Louvre, warm grey stone, gilt frames, soft skylight from above, no people.",
+      "whole_surface_generated": false,
+      "calls": 1,
+      "seconds": 18.2,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.25,
+          "detail_ratio": 1.232
+        }
+      ]
+    },
+    "s0_right": {
+      "edge": "right",
+      "added_px": 1258,
+      "added_m": 11.833,
+      "prompt": "A flat straight-on texture of a long gallery wall hung with many old master paintings in gilt frames between stone pilasters, a dark wooden dado below, late eighteenth century French oil painting of the Grande Galerie of the Louvre, warm grey stone, gilt frames, soft skylight from above, no people.",
+      "whole_surface_generated": false,
+      "calls": 2,
+      "seconds": 36.1,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.24,
+          "detail_ratio": 1.255
+        },
+        {
+          "strip": 1,
+          "delta_e": 1.42,
+          "detail_ratio": 1.257
+        }
+      ]
+    }
+  },
+  "base_fill": "patch",
+  "front": {
+    "prompt": "A flat straight-on texture of the end wall of a long gallery, a tall round stone archway with a closed double door, gilt framed paintings either side, late eighteenth century French oil painting of the Grande Galerie of the Louvre, warm grey stone, gilt frames, soft skylight from above, no people.",
+    "copied_from": null,
+    "size": [
+      999,
+      1024
+    ],
+    "seconds": 17.8
+  },
+  "sd_calls": 9,
+  "sd_seconds": 163.7,
+  "flagged": 1
+}
