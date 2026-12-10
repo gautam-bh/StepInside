@@ -89,7 +89,7 @@
       "kind": "box",
       "segment": 0,
       "texture": "s0_left.png",
-      "hole_fraction": 0.223,
+      "hole_fraction": 0.3014,
       "corners": [
         [
           -2.68201,
@@ -119,7 +119,7 @@
       "kind": "box",
       "segment": 0,
       "texture": "s0_right.png",
-      "hole_fraction": 0.3229,
+      "hole_fraction": 0.3819,
       "corners": [
         [
           2.6705,
@@ -149,7 +149,7 @@
       "kind": "box",
       "segment": 0,
       "texture": "s0_back.png",
-      "hole_fraction": 0.2444,
+      "hole_fraction": 0.2446,
       "corners": [
         [
           -2.68201,
@@ -617,6 +617,151 @@
           1.46319,
           -0.8267,
           -6.7632
+        ]
+      ]
+    },
+    {
+      "name": "fg_apostle_l1",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_apostle_l1.png",
+      "hole_fraction": 0.2993,
+      "corners": [
+        [
+          -3.93733,
+          0.2212,
+          -6.81618
+        ],
+        [
+          -3.12627,
+          0.2212,
+          -6.81618
+        ],
+        [
+          -3.12627,
+          -1.05438,
+          -6.81618
+        ],
+        [
+          -3.93733,
+          -1.05438,
+          -6.81618
+        ]
+      ]
+    },
+    {
+      "name": "fg_apostle_l2",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_apostle_l2.png",
+      "hole_fraction": 0.2625,
+      "corners": [
+        [
+          -3.16313,
+          0.16221,
+          -6.81618
+        ],
+        [
+          -2.59539,
+          0.16221,
+          -6.81618
+        ],
+        [
+          -2.59539,
+          -0.87742,
+          -6.81618
+        ],
+        [
+          -3.16313,
+          -0.87742,
+          -6.81618
+        ]
+      ]
+    },
+    {
+      "name": "fg_apostle_l3",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_apostle_l3.png",
+      "hole_fraction": 0.4202,
+      "corners": [
+        [
+          -2.08664,
+          -0.06636,
+          -6.81618
+        ],
+        [
+          -1.61475,
+          -0.06636,
+          -6.81618
+        ],
+        [
+          -1.61475,
+          -1.01751,
+          -6.81618
+        ],
+        [
+          -2.08664,
+          -1.01751,
+          -6.81618
+        ]
+      ]
+    },
+    {
+      "name": "fg_apostle_r1",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_apostle_r1.png",
+      "hole_fraction": 0.3066,
+      "corners": [
+        [
+          2.89032,
+          0.15484,
+          -6.81618
+        ],
+        [
+          3.45069,
+          0.15484,
+          -6.81618
+        ],
+        [
+          3.45069,
+          -0.87005,
+          -6.81618
+        ],
+        [
+          2.89032,
+          -0.87005,
+          -6.81618
+        ]
+      ]
+    },
+    {
+      "name": "fg_apostle_r2",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_apostle_r2.png",
+      "hole_fraction": 0.5123,
+      "corners": [
+        [
+          3.33272,
+          0.13272,
+          -6.81618
+        ],
+        [
+          4.17327,
+          0.13272,
+          -6.81618
+        ],
+        [
+          4.17327,
+          -1.75484,
+          -6.81618
+        ],
+        [
+          3.33272,
+          -1.75484,
+          -6.81618
         ]
       ]
     }

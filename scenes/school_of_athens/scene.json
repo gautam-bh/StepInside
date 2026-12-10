@@ -43,7 +43,7 @@
       "kind": "box",
       "segment": 0,
       "texture": "s0_floor.png",
-      "hole_fraction": 0.2724,
+      "hole_fraction": 0.4749,
       "corners": [
         [
           -1.70667,
@@ -133,7 +133,7 @@
       "kind": "box",
       "segment": 0,
       "texture": "s0_right.png",
-      "hole_fraction": 0.0548,
+      "hole_fraction": 0.0763,
       "corners": [
         [
           2.13333,
@@ -253,7 +253,7 @@
       "kind": "box",
       "segment": 1,
       "texture": "s1_floor.png",
-      "hole_fraction": 0.304,
+      "hole_fraction": 0.3247,
       "corners": [
         [
           -0.74667,
@@ -1059,6 +1059,93 @@
           -0.56727,
           -1.6,
           -3.55421
+        ]
+      ]
+    },
+    {
+      "name": "fg_diogenes",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_diogenes.png",
+      "hole_fraction": 0.5622,
+      "corners": [
+        [
+          0.21157,
+          -0.95868,
+          -4.84665
+        ],
+        [
+          1.3157,
+          -0.95868,
+          -4.84665
+        ],
+        [
+          1.3157,
+          -1.6,
+          -4.84665
+        ],
+        [
+          0.21157,
+          -1.6,
+          -4.84665
+        ]
+      ]
+    },
+    {
+      "name": "fg_heraclitus",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_heraclitus.png",
+      "hole_fraction": 0.5516,
+      "corners": [
+        [
+          -0.84058,
+          -0.88696,
+          -4.2496
+        ],
+        [
+          -0.12174,
+          -0.88696,
+          -4.2496
+        ],
+        [
+          -0.12174,
+          -1.6,
+          -4.2496
+        ],
+        [
+          -0.84058,
+          -1.6,
+          -4.2496
+        ]
+      ]
+    },
+    {
+      "name": "fg_ptolemy",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_ptolemy.png",
+      "hole_fraction": 0.3724,
+      "corners": [
+        [
+          2.18405,
+          -0.44172,
+          -3.59782
+        ],
+        [
+          2.62086,
+          -0.44172,
+          -3.59782
+        ],
+        [
+          2.62086,
+          -1.6,
+          -3.59782
+        ],
+        [
+          2.18405,
+          -1.6,
+          -3.59782
         ]
       ]
     }

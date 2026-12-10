@@ -29,7 +29,7 @@
       "kind": "box",
       "segment": 0,
       "texture": "s0_floor.png",
-      "hole_fraction": 0.619,
+      "hole_fraction": 0.6373,
       "corners": [
         [
           -8.14035,
@@ -179,7 +179,7 @@
       "kind": "lathe",
       "segment": 0,
       "texture": "r_solid1.png",
-      "hole_fraction": 0.2038,
+      "hole_fraction": 1.0,
       "axis": [
         -1.08334,
         -8.68934
@@ -335,35 +335,6 @@
       ]
     },
     {
-      "name": "fg_cutout3",
-      "kind": "foreground",
-      "segment": 0,
-      "texture": "fg_cutout3.png",
-      "hole_fraction": 0.5124,
-      "corners": [
-        [
-          -0.02682,
-          -0.96983,
-          -2.0658
-        ],
-        [
-          0.32179,
-          -0.96983,
-          -2.0658
-        ],
-        [
-          0.32179,
-          -1.6,
-          -2.0658
-        ],
-        [
-          -0.02682,
-          -1.6,
-          -2.0658
-        ]
-      ]
-    },
-    {
       "name": "fg_cutout4",
       "kind": "foreground",
       "segment": 0,
@@ -418,64 +389,6 @@
           3.50924,
           -1.6,
           -6.21475
-        ]
-      ]
-    },
-    {
-      "name": "fg_cutout6",
-      "kind": "foreground",
-      "segment": 0,
-      "texture": "fg_cutout6.png",
-      "hole_fraction": 0.4894,
-      "corners": [
-        [
-          -0.47906,
-          -1.08963,
-          -2.89454
-        ],
-        [
-          -0.14716,
-          -1.08963,
-          -2.89454
-        ],
-        [
-          -0.14716,
-          -1.6,
-          -2.89454
-        ],
-        [
-          -0.47906,
-          -1.6,
-          -2.89454
-        ]
-      ]
-    },
-    {
-      "name": "fg_cutout7",
-      "kind": "foreground",
-      "segment": 0,
-      "texture": "fg_cutout7.png",
-      "hole_fraction": 0.4195,
-      "corners": [
-        [
-          5.27634,
-          -0.9771,
-          -5.64546
-        ],
-        [
-          6.01527,
-          -0.9771,
-          -5.64546
-        ],
-        [
-          6.01527,
-          -1.6,
-          -5.64546
-        ],
-        [
-          5.27634,
-          -1.6,
-          -5.64546
         ]
       ]
     },
@@ -567,31 +480,118 @@
       ]
     },
     {
-      "name": "fg_cutout11",
+      "name": "fg_front_chair",
       "kind": "foreground",
       "segment": 0,
-      "texture": "fg_cutout11.png",
-      "hole_fraction": 0.4932,
+      "texture": "fg_front_chair.png",
+      "hole_fraction": 0.4452,
       "corners": [
         [
-          3.1627,
-          -1.12634,
-          -3.44781
+          -0.26592,
+          -0.96983,
+          -2.0658
         ],
         [
-          3.43869,
-          -1.12634,
-          -3.44781
+          0.32179,
+          -0.96983,
+          -2.0658
         ],
         [
-          3.43869,
+          0.32179,
           -1.6,
-          -3.44781
+          -2.0658
         ],
         [
-          3.1627,
+          -0.26592,
           -1.6,
-          -3.44781
+          -2.0658
+        ]
+      ]
+    },
+    {
+      "name": "fg_left_table",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_left_table.png",
+      "hole_fraction": 0.3136,
+      "corners": [
+        [
+          -0.93149,
+          -0.54495,
+          -2.92893
+        ],
+        [
+          -0.23762,
+          -0.54495,
+          -2.92893
+        ],
+        [
+          -0.23762,
+          -1.6,
+          -2.92893
+        ],
+        [
+          -0.93149,
+          -1.6,
+          -2.92893
+        ]
+      ]
+    },
+    {
+      "name": "fg_round_table",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_round_table.png",
+      "hole_fraction": 0.4329,
+      "corners": [
+        [
+          -0.72884,
+          -0.56496,
+          -3.98682
+        ],
+        [
+          -0.12938,
+          -0.56496,
+          -3.98682
+        ],
+        [
+          -0.12938,
+          -1.6,
+          -3.98682
+        ],
+        [
+          -0.72884,
+          -1.6,
+          -3.98682
+        ]
+      ]
+    },
+    {
+      "name": "fg_right_group",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_right_group.png",
+      "hole_fraction": 0.3348,
+      "corners": [
+        [
+          2.52227,
+          -0.49607,
+          -3.2295
+        ],
+        [
+          3.44105,
+          -0.49607,
+          -3.2295
+        ],
+        [
+          3.44105,
+          -1.6,
+          -3.2295
+        ],
+        [
+          2.52227,
+          -1.6,
+          -3.2295
         ]
       ]
     }
