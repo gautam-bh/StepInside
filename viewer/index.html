@@ -212,7 +212,9 @@ await Promise.all(meta.planes.map(async (p) => {
     const mat = new THREE.MeshBasicMaterial({ map: raw, side: THREE.DoubleSide, alphaTest: 0.5,
       depthTest: false, depthWrite: false });
     const mesh = new THREE.Mesh(geo, mat);
-    mesh.renderOrder = 10;
+    // No depth test, so draw far cut-outs first: nearer ones (z closer to 0) paint over them.
+    const z = Math.max(...p.corners.map((c) => c[2]));
+    mesh.renderOrder = 10000 + Math.round(z * 100);
     fgMeshes.push(mesh);
     scene.add(mesh);
   }
