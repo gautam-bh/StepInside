@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "surfaces": {
+    "s0_floor": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, swimmers, face, furniture, text, watermark, signature, dark, plants, sky, ladder",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat overhead texture of small square white ceramic tiles in a straight grid with grey grout, part of it under shallow clear green pool water, soft daylight.",
+      "actual_seed": 678298986,
+      "device": "mps",
+      "seconds": 10.41,
+      "fingerprint": "fdf540636e104855c63c1f87a8a00670ff6e74b17a90ebea4cc268aef271a0d1",
+      "output": "s0_floor_diffusion.png",
+      "inference_size": [
+        232,
+        512
+      ],
+      "content_size": [
+        231,
+        512
+      ]
+    },
+    "s0_ceiling": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, swimmers, face, furniture, text, watermark, signature, dark, plants, sky, ladder",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat texture of a ceiling covered in small square white ceramic tiles in a straight grid with grey grout, soft daylight.",
+      "actual_seed": 1760961359,
+      "device": "mps",
+      "seconds": 9.1,
+      "fingerprint": "e2bc3c196710b8398ecbe504e92e8882eaa48914dbd57e47bd3a89a3a4b0dcad",
+      "output": "s0_ceiling_diffusion.png",
+      "inference_size": [
+        232,
+        512
+      ],
+      "content_size": [
+        231,
+        512
+      ]
+    },
+    "s0_back": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, swimmers, face, furniture, text, watermark, signature, dark, plants, sky, ladder",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a wall of small square white ceramic tiles in a straight grid with grey grout, soft daylight.",
+      "actual_seed": 920185590,
+      "device": "mps",
+      "seconds": 8.04,
+      "fingerprint": "f3636b93c1ca4445c5b97820bc2b56d8f1c47fc387eaa76cf127bae1e90ab271",
+      "output": "s0_back_diffusion.png",
+      "inference_size": [
+        512,
+        168
+      ],
+      "content_size": [
+        512,
+        166
+      ]
+    }
+  },
+  "source_scene": "poolrooms",
+  "source_hash": "49ab14a074c8968821e349532cf7e6e9ee80674a2638a7197d795f9011477daf"
+}

@@ -1,14 +1,44 @@
 {
-  "note": "Paintings on the walk mode home page (viewer/home.html), in order. scenes lists the scene folders to try, best first; the page opens the first one that exists. All paintings are public-domain scans from Wikimedia Commons at 1280 px (see README).",
+  "note": "Pictures on the walk mode home page (viewer/home.html), in order. scenes lists the scene folders to try, best first; the page opens the first one that exists. The paintings are public-domain scans from Wikimedia Commons; the Backrooms and Poolrooms pictures are 3D renders by other people. The Last Supper, The Bedroom and The Night Café are left off: one box room doesn't fit their depth well enough to walk in (the bed and the café chairs stretch as you move, and the Last Supper's end figures are painted on its side walls). Their scenes still open in the normal viewer.",
   "paintings": [
     {
-      "title": "The Last Supper",
-      "artist": "Leonardo da Vinci, 1495–1498",
+      "title": "Mona Lisa",
+      "artist": "Leonardo da Vinci, c. 1503–1519",
       "scenes": [
-        "last_supper_extended",
-        "last_supper_completion",
-        "last_supper"
+        "mona_lisa_walk_extended",
+        "mona_lisa_walk_completion",
+        "mona_lisa_walk"
       ]
+    },
+    {
+      "title": "The Poolrooms",
+      "artist": "3D render by an unknown artist",
+      "scenes": [
+        "poolrooms_extended",
+        "poolrooms_completion",
+        "poolrooms"
+      ],
+      "fill": "patch"
+    },
+    {
+      "title": "The Backrooms",
+      "artist": "3D render by an unknown artist",
+      "scenes": [
+        "backrooms_extended",
+        "backrooms_completion",
+        "backrooms"
+      ],
+      "fill": "patch"
+    },
+    {
+      "title": "Interior, Strandgade 30",
+      "artist": "Vilhelm Hammershøi, 1901",
+      "scenes": [
+        "hammershoi_strandgade_extended",
+        "hammershoi_strandgade_completion",
+        "hammershoi_strandgade"
+      ],
+      "fill": "patch"
     },
     {
       "title": "The School of Athens",
@@ -20,19 +50,21 @@
       ]
     },
     {
-      "title": "The Bedroom",
-      "artist": "Vincent van Gogh, 1888",
+      "title": "Saint Augustine in His Study",
+      "artist": "Vittore Carpaccio, c. 1502",
       "scenes": [
-        "van_gogh_bedroom_extended",
-        "van_gogh_bedroom_completion",
-        "van_gogh_bedroom"
+        "st_augustine_extended",
+        "st_augustine_completion",
+        "st_augustine"
       ]
     },
     {
-      "title": "The Night Café",
-      "artist": "Vincent van Gogh, 1888",
+      "title": "The Arnolfini Portrait",
+      "artist": "Jan van Eyck, 1434",
       "scenes": [
-        "night_cafe"
+        "arnolfini_extended",
+        "arnolfini_completion",
+        "arnolfini"
       ]
     },
     {
@@ -50,24 +82,6 @@
       "scenes": [
         "vermeer_music_lesson_extended",
         "vermeer_music_lesson_completion"
-      ]
-    },
-    {
-      "title": "The Arnolfini Portrait",
-      "artist": "Jan van Eyck, 1434",
-      "scenes": [
-        "arnolfini_extended",
-        "arnolfini_completion",
-        "arnolfini"
-      ]
-    },
-    {
-      "title": "Saint Augustine in His Study",
-      "artist": "Vittore Carpaccio, c. 1502",
-      "scenes": [
-        "st_augustine_extended",
-        "st_augustine_completion",
-        "st_augustine"
       ]
     },
     {

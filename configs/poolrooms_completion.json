@@ -1,0 +1,14 @@
+{
+  "note": "Walk mode fills for a Poolrooms style render (white square tiles, round tiled columns standing in shallow green water).",
+  "negative_prompt": "people, human figures, swimmers, face, furniture, text, watermark, signature, dark, plants, sky, ladder",
+  "prompts": {
+    "s0_floor": "A flat overhead texture of small square white ceramic tiles in a straight grid with grey grout, part of it under shallow clear green pool water, soft daylight.",
+    "s0_ceiling": "A flat texture of a ceiling covered in small square white ceramic tiles in a straight grid with grey grout, soft daylight.",
+    "s0_left": "A flat straight-on texture of a wall of small square white ceramic tiles in a straight grid with grey grout, soft daylight.",
+    "s0_right": "A flat straight-on texture of a wall of small square white ceramic tiles in a straight grid with grey grout, soft daylight, empty wall.",
+    "s0_back": "A flat straight-on texture of a wall of small square white ceramic tiles in a straight grid with grey grout, soft daylight.",
+    "r_column1": "A flat texture of small square white ceramic tiles in a straight grid with grey grout, soft daylight, green water reflections at the bottom.",
+    "r_column2": "A flat texture of small square white ceramic tiles in a straight grid with grey grout, soft daylight, green water reflections at the bottom.",
+    "r_column3": "A flat texture of small square white ceramic tiles in a straight grid with grey grout, soft daylight, green water reflections at the bottom."
+  }
+}

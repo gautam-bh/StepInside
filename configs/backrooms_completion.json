@@ -1,0 +1,14 @@
+{
+  "note": "Walk mode fills for a Backrooms style render (an empty office maze of yellow wallpaper, carpet and fluorescent ceiling panels).",
+  "negative_prompt": "people, human figures, creature, monster, face, furniture, text, watermark, signature, blood, dark, black, window, painting",
+  "prompts": {
+    "s0_floor": "A flat overhead texture of a worn mono-yellow office carpet, uniform fine pile, dull ochre, evenly lit, empty floor.",
+    "s0_ceiling": "A flat texture of a suspended office ceiling, off-white acoustic ceiling tiles in a regular grid with a few rectangular glowing fluorescent light panels.",
+    "s0_back_top": "A flat straight-on texture of pale yellow wallpaper with a faint repeating chevron pattern, evenly lit by fluorescent light, empty wall.",
+    "s0_back_left": "A flat straight-on texture of pale yellow wallpaper with a faint repeating chevron pattern, evenly lit by fluorescent light, empty wall.",
+    "s0_back_right": "A flat straight-on texture of pale yellow wallpaper with a faint repeating chevron pattern, evenly lit by fluorescent light, empty wall.",
+    "o_pillar_left_front": "A flat straight-on texture of pale yellow wallpaper with a faint repeating chevron pattern, evenly lit by fluorescent light, empty wall.",
+    "o_pillar_left_right": "A flat straight-on texture of pale yellow wallpaper with a faint repeating chevron pattern, evenly lit by fluorescent light, empty wall.",
+    "o_pillar_right_left": "A flat straight-on texture of pale yellow wallpaper with a faint repeating chevron pattern, evenly lit by fluorescent light, empty wall."
+  }
+}

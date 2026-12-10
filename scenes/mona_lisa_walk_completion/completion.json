@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "surfaces": {
+    "s0_back": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, woman, person, face, portrait, hands, hair, text, signature, watermark, frame, photograph, buildings, bright colors",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A hazy blue-green mountain landscape with a winding river, rocky crags and a pale greenish sky, Italian Renaissance oil painting, sfumato, soft atmospheric perspective, fine craquelure, no people.",
+      "actual_seed": 920185590,
+      "device": "mps",
+      "seconds": 21.23,
+      "fingerprint": "f995e460bbec3266ff2f8da0c70d9619c5b74c646926bcf7a8f017fb1bacc8e2",
+      "output": "s0_back_diffusion.png",
+      "inference_size": [
+        512,
+        472
+      ],
+      "content_size": [
+        512,
+        465
+      ]
+    }
+  },
+  "source_scene": "mona_lisa_walk",
+  "source_hash": "c2839048cb6331cf39a19432164e30d3620007e634787ef7674365a4a9816bba"
+}

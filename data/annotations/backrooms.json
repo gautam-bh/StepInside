@@ -1,0 +1,49 @@
+{
+  "objects": [
+    {
+      "name": "pillar_left",
+      "front": [
+        -200.0,
+        -121.0,
+        250.0,
+        652.0
+      ],
+      "back_y": 605.0
+    },
+    {
+      "name": "pillar_right",
+      "front": [
+        1356.0,
+        -200.0,
+        2000.0,
+        720.0
+      ],
+      "back_y": 548.0
+    }
+  ],
+  "solids": [],
+  "reliefs": [],
+  "tubes": [],
+  "segments": [
+    [
+      555.0,
+      251.0,
+      649.0,
+      333.0
+    ]
+  ],
+  "foreground": [],
+  "image": "data/images/backrooms.jpg",
+  "vanishing_point": [
+    588.0,
+    295.0
+  ],
+  "back_wall": [
+    120.0,
+    170.0,
+    1180.0,
+    402.0
+  ],
+  "focal_35mm": 20.0,
+  "camera_height": 1.3
+}

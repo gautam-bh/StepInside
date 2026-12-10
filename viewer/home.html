@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StepInside: pick a painting</title>
+<title>StepInside: pick a picture</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
@@ -32,11 +32,11 @@
 </head>
 <body>
 <header>
-  <h1>Step inside a painting</h1>
-  <p>Each painting is turned into a 3D room from the single image. Pick one to walk in: click the view, then mouse to look and WASD to walk. F, C and V switch between the simple, patch copy and Stable Diffusion fills; click the active fill again to see in magenta what the painting never showed.</p>
+  <h1>Step inside a picture</h1>
+  <p>Each picture is turned into a 3D room from that single image. Pick one to walk in: click the view, then mouse to look and WASD to walk. F, C and V switch between the simple, patch copy and Stable Diffusion fills; click the active fill again to see in magenta what the painting never showed.</p>
 </header>
 <main id="grid"></main>
-<footer>Anything that was not in the painting (magenta in hole view) is generated. It is a plausible guess, not what was really there. Paintings are public-domain scans from Wikimedia Commons.</footer>
+<footer>Anything that was not in the painting (magenta in hole view) is generated. It is a plausible guess, not what was really there. Paintings are public-domain scans from Wikimedia Commons; the Backrooms and Poolrooms pictures are 3D renders by other people.</footer>
 <script type="module">
 const grid = document.getElementById("grid");
 const { paintings } = await (await fetch("../configs/walk_gallery.json", { cache: "no-store" })).json();
@@ -57,7 +57,7 @@ paintings.forEach((p, i) => {
   const diffusion = planes.filter((q) => q.texture_diffusion).length;
   const patch = planes.filter((q) => q.texture_patch).length;
   const extended = planes.some((q) => q.name === "s0_front");
-  const fill = diffusion ? "diffusion" : patch ? "patch" : "";
+  const fill = p.fill || (diffusion ? "diffusion" : patch ? "patch" : "");
   const a = document.createElement("a");
   a.className = "card";
   a.href = `./?scene=${encodeURIComponent(s.name)}&walk=1${fill ? `&fill=${fill}` : ""}`;

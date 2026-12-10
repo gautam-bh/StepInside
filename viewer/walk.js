@@ -135,6 +135,7 @@ export async function setupWalk(v) {
       pose.pitch = clampAbs(pose.pitch, 25);
       fgMeshes.forEach((mesh) => (mesh.renderOrder = 10));
     }
+    fgMeshes.forEach((mesh) => (mesh.material.depthTest = on && insideRoom(mesh)));
     button.classList.toggle("on", on);
     hud.hidden = !on;
     showOverlay();
@@ -159,6 +160,17 @@ export async function setupWalk(v) {
   // a wall), but once you move they can cross each other. They all face the
   // original camera, so drawing the farthest in z first gives the right overlap.
   const fgZ = new Map(fgMeshes.map((mesh) => [mesh, mesh.geometry.attributes.position.getZ(0)]));
+  // A cutout that fits inside the room is depth tested while walking, so a wall
+  // in front of it (a doorway's side, say) hides it the way it should.
+  function insideRoom(mesh) {
+    const pos = mesh.geometry.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+      const b = z > boxes[0].z[0] ? boxes[0] : boxes.find((bb) => z <= bb.z[0] + 1e-3 && z >= bb.z[1] - 1e-3);
+      if (!b || x < b.x[0] - 0.05 || x > b.x[1] + 0.05 || y > b.y[1] + 0.05) return false;
+    }
+    return true;
+  }
   function sortCutouts() {
     const z = camera.position.z;
     [...fgMeshes].sort((a, b) => Math.abs(fgZ.get(b) - z) - Math.abs(fgZ.get(a) - z))

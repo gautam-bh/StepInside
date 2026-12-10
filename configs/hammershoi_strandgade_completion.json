@@ -1,0 +1,30 @@
+{
+  "note": "Walk mode fills for Hammershoi's interior at Strandgade 30. Prompts describe the style only. Holes shaped like the woman are hidden as rectangles during inference so the model doesn't paint another figure there, and the chair's outline on the back wall is covered by an inference rectangle for the same reason. The floor keeps its own hole shape: a rectangle there covers nearly the whole surface and the model then ignores the painted boards.",
+  "negative_prompt": "people, human figures, woman, person, face, hands, chair, furniture, text, signature, watermark, photograph, blurry, bright colors",
+  "rectangular_masks": [
+    "s1_floor",
+    "s1_right",
+    "s1_back"
+  ],
+  "prompts": {
+    "s0_floor": "A flat overhead texture of a bare wooden plank floor in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, long grey-brown boards in straight parallel lines, empty floor.",
+    "s0_right": "A flat straight-on texture of a plain dark grey-brown wall in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, simple panelling, empty wall.",
+    "s0_back_top": "A flat straight-on texture of a plain grey plastered wall with a white cornice and panel mouldings in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+    "s0_back_left": "A flat straight-on texture of a plain grey plastered wall with white wainscot panelling below in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall with nothing in front of it.",
+    "s0_back_right": "A flat straight-on texture of a plain grey plastered wall with white wainscot panelling below in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall with nothing in front of it.",
+    "s1_floor": "A flat overhead texture of a bare wooden plank floor in a dim room in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty floor.",
+    "s1_left": "A flat straight-on texture of a dim grey wall in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+    "s1_right": "A flat straight-on texture of a dim grey wall in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+    "s1_back": "A flat straight-on texture of a dim grey wall with a white panelled door frame in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall."
+  },
+  "inference_regions": {
+    "s0_back_left": [
+      [
+        0.0,
+        0.5,
+        0.56,
+        1.0
+      ]
+    ]
+  }
+}

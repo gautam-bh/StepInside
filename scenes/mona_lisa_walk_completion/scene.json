@@ -1,0 +1,366 @@
+{
+  "image": "mona_lisa.jpg",
+  "width": 1280,
+  "height": 1908,
+  "focal": 2650.0,
+  "principal": [
+    640.0,
+    430.0
+  ],
+  "boxes": [
+    {
+      "x": [
+        -1.219672131147541,
+        1.219672131147541
+      ],
+      "y": [
+        -1.2,
+        1.0131147540983607
+      ],
+      "z": [
+        -2.151556156968877,
+        -2.6065573770491803
+      ]
+    }
+  ],
+  "planes": [
+    {
+      "name": "s0_floor",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_floor.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          -1.21967,
+          -1.2,
+          -2.60656
+        ],
+        [
+          1.21967,
+          -1.2,
+          -2.60656
+        ],
+        [
+          1.21967,
+          -1.2,
+          -2.15156
+        ],
+        [
+          -1.21967,
+          -1.2,
+          -2.15156
+        ]
+      ],
+      "texture_filled": "s0_floor_filled.jpg"
+    },
+    {
+      "name": "s0_ceiling",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_ceiling.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          -1.21967,
+          1.01311,
+          -2.15156
+        ],
+        [
+          1.21967,
+          1.01311,
+          -2.15156
+        ],
+        [
+          1.21967,
+          1.01311,
+          -2.60656
+        ],
+        [
+          -1.21967,
+          1.01311,
+          -2.60656
+        ]
+      ],
+      "texture_filled": "s0_ceiling_filled.jpg"
+    },
+    {
+      "name": "s0_left",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_left.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          -1.21967,
+          1.01311,
+          -2.15156
+        ],
+        [
+          -1.21967,
+          1.01311,
+          -2.60656
+        ],
+        [
+          -1.21967,
+          -1.2,
+          -2.60656
+        ],
+        [
+          -1.21967,
+          -1.2,
+          -2.15156
+        ]
+      ],
+      "texture_filled": "s0_left_filled.jpg"
+    },
+    {
+      "name": "s0_right",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_right.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          1.21967,
+          1.01311,
+          -2.60656
+        ],
+        [
+          1.21967,
+          1.01311,
+          -2.15156
+        ],
+        [
+          1.21967,
+          -1.2,
+          -2.15156
+        ],
+        [
+          1.21967,
+          -1.2,
+          -2.60656
+        ]
+      ],
+      "texture_filled": "s0_right_filled.jpg"
+    },
+    {
+      "name": "s0_back",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_back.png",
+      "hole_fraction": 0.8257,
+      "corners": [
+        [
+          -1.21967,
+          1.01311,
+          -2.60656
+        ],
+        [
+          1.21967,
+          1.01311,
+          -2.60656
+        ],
+        [
+          1.21967,
+          -1.2,
+          -2.60656
+        ],
+        [
+          -1.21967,
+          -1.2,
+          -2.60656
+        ]
+      ],
+      "texture_filled": "s0_back_filled.jpg",
+      "texture_diffusion": "s0_back_diffusion.png"
+    },
+    {
+      "name": "o_seat_front",
+      "kind": "box",
+      "segment": 0,
+      "texture": "o_seat_front.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          -0.2502,
+          -0.7251,
+          -1.30008
+        ],
+        [
+          0.2502,
+          -0.7251,
+          -1.30008
+        ],
+        [
+          0.2502,
+          -1.2,
+          -1.30008
+        ],
+        [
+          -0.2502,
+          -1.2,
+          -1.30008
+        ]
+      ],
+      "texture_filled": "o_seat_front_filled.jpg"
+    },
+    {
+      "name": "o_seat_left",
+      "kind": "box",
+      "segment": 0,
+      "texture": "o_seat_left.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          -0.2502,
+          -0.7251,
+          -1.57426
+        ],
+        [
+          -0.2502,
+          -0.7251,
+          -1.30008
+        ],
+        [
+          -0.2502,
+          -1.2,
+          -1.30008
+        ],
+        [
+          -0.2502,
+          -1.2,
+          -1.57426
+        ]
+      ],
+      "texture_filled": "o_seat_left_filled.jpg"
+    },
+    {
+      "name": "o_seat_right",
+      "kind": "box",
+      "segment": 0,
+      "texture": "o_seat_right.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          0.2502,
+          -0.7251,
+          -1.30008
+        ],
+        [
+          0.2502,
+          -0.7251,
+          -1.57426
+        ],
+        [
+          0.2502,
+          -1.2,
+          -1.57426
+        ],
+        [
+          0.2502,
+          -1.2,
+          -1.30008
+        ]
+      ],
+      "texture_filled": "o_seat_right_filled.jpg"
+    },
+    {
+      "name": "o_seat_top",
+      "kind": "box",
+      "segment": 0,
+      "texture": "o_seat_top.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          -0.2502,
+          -0.7251,
+          -1.57426
+        ],
+        [
+          0.2502,
+          -0.7251,
+          -1.57426
+        ],
+        [
+          0.2502,
+          -0.7251,
+          -1.30008
+        ],
+        [
+          -0.2502,
+          -0.7251,
+          -1.30008
+        ]
+      ],
+      "texture_filled": "o_seat_top_filled.jpg"
+    },
+    {
+      "name": "o_seat_back",
+      "kind": "box",
+      "segment": 0,
+      "texture": "o_seat_back.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          0.2502,
+          -0.7251,
+          -1.57426
+        ],
+        [
+          -0.2502,
+          -0.7251,
+          -1.57426
+        ],
+        [
+          -0.2502,
+          -1.2,
+          -1.57426
+        ],
+        [
+          0.2502,
+          -1.2,
+          -1.57426
+        ]
+      ],
+      "texture_filled": "o_seat_back_filled.jpg"
+    },
+    {
+      "name": "fg_mona_lisa",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_mona_lisa.png",
+      "hole_fraction": 0.3393,
+      "corners": [
+        [
+          -0.31398,
+          0.12363,
+          -1.30008
+        ],
+        [
+          0.313,
+          0.12363,
+          -1.30008
+        ],
+        [
+          0.313,
+          -0.72412,
+          -1.30008
+        ],
+        [
+          -0.31398,
+          -0.72412,
+          -1.30008
+        ]
+      ]
+    }
+  ],
+  "completion": {
+    "method": "diffusion",
+    "manifest": "completion.json",
+    "surfaces": [
+      "s0_back"
+    ],
+    "fallback": "push-pull for surfaces without texture_diffusion"
+  }
+}

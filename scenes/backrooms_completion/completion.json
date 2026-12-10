@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "surfaces": {
+    "s0_floor": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 181,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, creature, monster, face, furniture, text, watermark, signature, blood, dark, black, window, painting",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat overhead texture of a worn mono-yellow office carpet, uniform fine pile, dull ochre, evenly lit, empty floor.",
+      "actual_seed": 678298987,
+      "device": "mps",
+      "seconds": 10.4,
+      "fingerprint": "f578dba2a269fb14064d533083b56e72cb7f60316b1ef86085141b7298209124",
+      "output": "s0_floor_diffusion.png",
+      "inference_size": [
+        512,
+        264
+      ],
+      "content_size": [
+        512,
+        257
+      ]
+    },
+    "s0_ceiling": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, creature, monster, face, furniture, text, watermark, signature, blood, dark, black, window, painting",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat texture of a suspended office ceiling, off-white acoustic ceiling tiles in a regular grid with a few rectangular glowing fluorescent light panels.",
+      "actual_seed": 1760961359,
+      "device": "mps",
+      "seconds": 12.02,
+      "fingerprint": "8d7468db702ab0cc7b6f7dbed59bc0a303f7bbf15e59a5b785256927cb3a0f8f",
+      "output": "s0_ceiling_diffusion.png",
+      "inference_size": [
+        512,
+        264
+      ],
+      "content_size": [
+        512,
+        257
+      ]
+    },
+    "s0_back_top": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, creature, monster, face, furniture, text, watermark, signature, blood, dark, black, window, painting",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of pale yellow wallpaper with a faint repeating chevron pattern, evenly lit by fluorescent light, empty wall.",
+      "actual_seed": 592413402,
+      "device": "mps",
+      "seconds": 6.8,
+      "fingerprint": "c1cdd9998334b1e9639faf9be561197edabd71813e3b9bf576117d00125e3f94",
+      "output": "s0_back_top_diffusion.png",
+      "inference_size": [
+        512,
+        8
+      ],
+      "content_size": [
+        512,
+        8
+      ]
+    },
+    "s0_back_left": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, creature, monster, face, furniture, text, watermark, signature, blood, dark, black, window, painting",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of pale yellow wallpaper with a faint repeating chevron pattern, evenly lit by fluorescent light, empty wall.",
+      "actual_seed": 1300116997,
+      "device": "mps",
+      "seconds": 14.57,
+      "fingerprint": "f1d28b35c483868d0e76a6943aa4ef863c07a03ceb1980b4cff3406f670a3948",
+      "output": "s0_back_left_diffusion.png",
+      "inference_size": [
+        512,
+        320
+      ],
+      "content_size": [
+        512,
+        315
+      ]
+    },
+    "s0_back_right": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, creature, monster, face, furniture, text, watermark, signature, blood, dark, black, window, painting",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of pale yellow wallpaper with a faint repeating chevron pattern, evenly lit by fluorescent light, empty wall.",
+      "actual_seed": 239619350,
+      "device": "mps",
+      "seconds": 13.63,
+      "fingerprint": "f75d9313a2cc8f6b162132d2e138073f85fe393af46677106ace926a1ebb5936",
+      "output": "s0_back_right_diffusion.png",
+      "inference_size": [
+        512,
+        288
+      ],
+      "content_size": [
+        512,
+        281
+      ]
+    },
+    "o_pillar_left_front": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, creature, monster, face, furniture, text, watermark, signature, blood, dark, black, window, painting",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of pale yellow wallpaper with a faint repeating chevron pattern, evenly lit by fluorescent light, empty wall.",
+      "actual_seed": 1493286957,
+      "device": "mps",
+      "seconds": 11.69,
+      "fingerprint": "e4f56c7486dcb183b7dc384caf56a16fa4f8b37a734a0463c4fdae81a02d6a10",
+      "output": "o_pillar_left_front_diffusion.png",
+      "inference_size": [
+        304,
+        512
+      ],
+      "content_size": [
+        298,
+        512
+      ]
+    },
+    "o_pillar_right_left": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, creature, monster, face, furniture, text, watermark, signature, blood, dark, black, window, painting",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of pale yellow wallpaper with a faint repeating chevron pattern, evenly lit by fluorescent light, empty wall.",
+      "actual_seed": 261680652,
+      "device": "mps",
+      "seconds": 14.44,
+      "fingerprint": "20a52193afaf37b566fe071d0c207bf1bf8508d561acc8a791517ab5899ed81c",
+      "output": "o_pillar_right_left_diffusion.png",
+      "inference_size": [
+        272,
+        512
+      ],
+      "content_size": [
+        269,
+        512
+      ]
+    }
+  },
+  "source_scene": "backrooms",
+  "source_hash": "a9702fd06f841248164266d3e7321c662339061616cffd4e9433e40aa32d175b"
+}

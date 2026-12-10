@@ -1,0 +1,7 @@
+{
+  "note": "Walk mode fill for the back of the loggia in Leonardo's Mona Lisa: only the landscape behind her. This is a separate walk annotation; the mona_lisa annotation stays the automatic negative control of the evaluation. Prompts describe the style, not the painting by name.",
+  "negative_prompt": "people, human figures, woman, person, face, portrait, hands, hair, text, signature, watermark, frame, photograph, buildings, bright colors",
+  "prompts": {
+    "s0_back": "A hazy blue-green mountain landscape with a winding river, rocky crags and a pale greenish sky, Italian Renaissance oil painting, sfumato, soft atmospheric perspective, fine craquelure, no people."
+  }
+}
