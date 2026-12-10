@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "surfaces": {
+    "s0_floor": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, person, human figures, face, furniture, chair, table, sink, mirror, window, lamp, picture frame, painting, text, watermark, signature, photograph, modern",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat overhead texture of a bare dark brown wooden plank floor in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, long boards in straight parallel lines, empty floor.",
+      "actual_seed": 678298986,
+      "device": "mps",
+      "seconds": 13.08,
+      "fingerprint": "66e2c61b0e720e0c16041831f8e9c65e7ef2dc00083ff8128c1304373fc42579",
+      "output": "s0_floor_diffusion.png",
+      "inference_size": [
+        512,
+        216
+      ],
+      "content_size": [
+        512,
+        215
+      ]
+    },
+    "s2_floor": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, person, human figures, face, furniture, chair, table, sink, mirror, window, lamp, picture frame, painting, text, watermark, signature, photograph, modern",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat overhead texture of a bare dark brown wooden plank floor in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, long boards in straight parallel lines, empty floor.",
+      "actual_seed": 1000268250,
+      "device": "mps",
+      "seconds": 20.04,
+      "fingerprint": "b923b07386188880111cb257c682e0999149a90458826a82566badd7536c7b68",
+      "output": "s2_floor_diffusion.png",
+      "inference_size": [
+        496,
+        512
+      ],
+      "content_size": [
+        489,
+        512
+      ]
+    },
+    "s0_right": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, person, human figures, face, furniture, chair, table, sink, mirror, window, lamp, picture frame, painting, text, watermark, signature, photograph, modern",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a plain pale grey plastered wall with a low grey skirting board in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+      "actual_seed": 69265528,
+      "device": "mps",
+      "seconds": 11.09,
+      "fingerprint": "e906a308d1f0dafda3b9cf7ee449f5ec5f9b4886e0c8427f53117d9898545d0f",
+      "output": "s0_right_diffusion.png",
+      "inference_size": [
+        280,
+        512
+      ],
+      "content_size": [
+        274,
+        512
+      ]
+    },
+    "s0_back_top": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, person, human figures, face, furniture, chair, table, sink, mirror, window, lamp, picture frame, painting, text, watermark, signature, photograph, modern",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a plain pale grey plastered wall with a low grey skirting board in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+      "actual_seed": 592413402,
+      "device": "mps",
+      "seconds": 5.6,
+      "fingerprint": "107feba5e05f42aae201eeac70d4b2e4ef09a3338fe10b9ac9875b734b12f6b8",
+      "output": "s0_back_top_diffusion.png",
+      "inference_size": [
+        512,
+        128
+      ],
+      "content_size": [
+        512,
+        121
+      ]
+    },
+    "s0_back_left": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 181,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, person, human figures, face, furniture, chair, table, sink, mirror, window, lamp, picture frame, painting, text, watermark, signature, photograph, modern",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a plain pale grey plastered wall with a low grey skirting board in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+      "actual_seed": 1300116998,
+      "device": "mps",
+      "seconds": 12.92,
+      "fingerprint": "fd781a04d9ce2ec5a5b355a123b01b8dd7a25bba5a32c03a8261cb9f266b2d73",
+      "output": "s0_back_left_diffusion.png",
+      "inference_size": [
+        384,
+        512
+      ],
+      "content_size": [
+        378,
+        512
+      ]
+    },
+    "s2_right": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, person, human figures, face, furniture, chair, table, sink, mirror, window, lamp, picture frame, painting, text, watermark, signature, photograph, modern",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a plain pale grey plastered wall with a low grey skirting board in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+      "actual_seed": 1679100266,
+      "device": "mps",
+      "seconds": 18.89,
+      "fingerprint": "91aea48f60943f0877f73822ffd26303672729bb333d50c0d1de65dc6ce4e6e7",
+      "output": "s2_right_diffusion.png",
+      "inference_size": [
+        480,
+        512
+      ],
+      "content_size": [
+        474,
+        512
+      ]
+    },
+    "s2_back": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, person, human figures, face, furniture, chair, table, sink, mirror, window, lamp, picture frame, painting, text, watermark, signature, photograph, modern",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a plain pale grey plastered wall with a low grey skirting board in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+      "actual_seed": 564513455,
+      "device": "mps",
+      "seconds": 17.57,
+      "fingerprint": "97190df23ecdf0b51dabcb56458cf4a30e8fa0dd0f8474aeb50f9324eec2c9ae",
+      "output": "s2_back_diffusion.png",
+      "inference_size": [
+        456,
+        512
+      ],
+      "content_size": [
+        453,
+        512
+      ]
+    }
+  },
+  "source_scene": "hammershoi_open_doors",
+  "source_hash": "5be0b7aa9c852277de8ae65191e5fc2102e7150419480141e46b6216d1828e94"
+}

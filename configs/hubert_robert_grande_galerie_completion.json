@@ -1,0 +1,17 @@
+{
+ "_note": "Hubert Robert's 1796 Grande Galerie. Patch copy only for now (SD 1.5 is used past the frame); the prompts list the surfaces to fill.",
+ "negative_prompt": "people, person, crowd, visitor, text, signature, watermark, photograph, photorealistic, modern",
+ "prompts": {
+  "s0_floor": "A flat overhead texture of a polished pale stone and wooden parquet gallery floor, late eighteenth century French oil painting of the Grande Galerie of the Louvre, warm grey stone, gilt frames, soft skylight from above, empty floor.",
+  "s0_ceiling": "A flat texture of a coffered barrel vault ceiling with a skylight, late eighteenth century French oil painting of the Grande Galerie of the Louvre, warm grey stone, gilt frames, soft skylight from above, empty.",
+  "s0_left": "A flat straight-on texture of a long gallery wall hung with many old master paintings in gilt frames between stone pilasters, a dark wooden dado below, late eighteenth century French oil painting of the Grande Galerie of the Louvre, warm grey stone, gilt frames, soft skylight from above, no people.",
+  "s0_right": "A flat straight-on texture of a long gallery wall hung with many old master paintings in gilt frames between stone pilasters, a dark wooden dado below, late eighteenth century French oil painting of the Grande Galerie of the Louvre, warm grey stone, gilt frames, soft skylight from above, no people.",
+  "s1_floor": "A flat overhead texture of a polished pale stone gallery floor, late eighteenth century French oil painting of the Grande Galerie of the Louvre, warm grey stone, gilt frames, soft skylight from above, empty floor.",
+  "s1_left": "A flat straight-on texture of a long gallery wall hung with many old master paintings in gilt frames between stone pilasters, a dark wooden dado below, late eighteenth century French oil painting of the Grande Galerie of the Louvre, warm grey stone, gilt frames, soft skylight from above, no people.",
+  "s1_right": "A flat straight-on texture of a long gallery wall hung with many old master paintings in gilt frames between stone pilasters, a dark wooden dado below, late eighteenth century French oil painting of the Grande Galerie of the Louvre, warm grey stone, gilt frames, soft skylight from above, no people.",
+  "s2_floor": "A flat overhead texture of a polished pale stone gallery floor, late eighteenth century French oil painting of the Grande Galerie of the Louvre, warm grey stone, gilt frames, soft skylight from above, empty floor.",
+  "s2_right": "A flat straight-on texture of a long gallery wall hung with many old master paintings in gilt frames between stone pilasters, a dark wooden dado below, late eighteenth century French oil painting of the Grande Galerie of the Louvre, warm grey stone, gilt frames, soft skylight from above, no people.",
+  "s3_floor": "A flat overhead texture of a polished pale stone gallery floor, late eighteenth century French oil painting of the Grande Galerie of the Louvre, warm grey stone, gilt frames, soft skylight from above, empty floor.",
+  "s3_right": "A flat straight-on texture of a long gallery wall hung with many old master paintings in gilt frames between stone pilasters, a dark wooden dado below, late eighteenth century French oil painting of the Grande Galerie of the Louvre, warm grey stone, gilt frames, soft skylight from above, no people."
+ }
+}

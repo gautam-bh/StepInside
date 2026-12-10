@@ -208,5 +208,24 @@
       "s0_left": "people, person, face, portrait, painting, picture, frame, landscape, tree, sky, window, furniture, text, watermark, signature, photograph",
       "s0_right": "people, person, face, portrait, painting, picture, frame, landscape, tree, sky, window, door, furniture, text, watermark, signature, photograph"
     }
+  },
+  "hubert_robert_grande_galerie_completion": {
+    "base": "patch",
+    "note": "Starts from patch copy, which repeats Robert's own paintings, frames and stone. Past the frame SD continues the walls, floor and vault; the end wall behind the start is made from its prompt alone so the floor's perspective doesn't run up it.",
+    "prompts": {
+      "s0_floor": "A flat overhead texture of a polished pale stone and wooden parquet gallery floor, late eighteenth century French oil painting of the Grande Galerie of the Louvre, warm grey stone, gilt frames, soft skylight from above, empty floor.",
+      "s0_ceiling": "A flat texture of a coffered barrel vault ceiling with a skylight, late eighteenth century French oil painting of the Grande Galerie of the Louvre, warm grey stone, gilt frames, soft skylight from above, empty.",
+      "s0_left": "A flat straight-on texture of a long gallery wall hung with many old master paintings in gilt frames between stone pilasters, a dark wooden dado below, late eighteenth century French oil painting of the Grande Galerie of the Louvre, warm grey stone, gilt frames, soft skylight from above, no people.",
+      "s0_right": "A flat straight-on texture of a long gallery wall hung with many old master paintings in gilt frames between stone pilasters, a dark wooden dado below, late eighteenth century French oil painting of the Grande Galerie of the Louvre, warm grey stone, gilt frames, soft skylight from above, no people."
+    },
+    "front_prompt": "A flat straight-on texture of the end wall of a long gallery, a tall round stone archway with a closed double door, gilt framed paintings either side, late eighteenth century French oil painting of the Grande Galerie of the Louvre, warm grey stone, gilt frames, soft skylight from above, no people.",
+    "front_whole": true,
+    "negative_prompts": {
+      "s0_left": "people, person, crowd, visitor, text, signature, watermark, photograph, perspective",
+      "s0_right": "people, person, crowd, visitor, text, signature, watermark, photograph, perspective",
+      "s0_floor": "people, person, crowd, visitor, text, signature, watermark, photograph, perspective",
+      "s0_ceiling": "people, person, crowd, visitor, text, signature, watermark, photograph, perspective",
+      "s0_front": "people, person, crowd, visitor, text, signature, watermark, photograph, perspective"
+    }
   }
 }

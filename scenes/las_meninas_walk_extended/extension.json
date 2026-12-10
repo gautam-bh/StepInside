@@ -1,0 +1,107 @@
+{
+  "behind_m": 2.5,
+  "front_z_before": -2.813443526170799,
+  "steps": 25,
+  "guidance": 6.0,
+  "seed": 180,
+  "dtype": "float32",
+  "surfaces": {
+    "s0_floor": {
+      "edge": "bottom",
+      "added_px": 1152,
+      "added_m": 5.313,
+      "prompt": "A flat overhead texture of a plain dark floor in a seventeenth century Spanish oil painting, dark brown boards in dim light, loose brushwork, empty floor.",
+      "whole_surface_generated": false,
+      "calls": 2,
+      "seconds": 52.9,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.54,
+          "detail_ratio": 1.187
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.09,
+          "detail_ratio": 1.331
+        }
+      ]
+    },
+    "s0_ceiling": {
+      "edge": "top",
+      "added_px": 1152,
+      "added_m": 5.313,
+      "prompt": "A flat rectified texture of a dim plain ceiling in a seventeenth century Spanish oil painting, brownish grey plaster in shadow, continue the existing colour.",
+      "whole_surface_generated": false,
+      "calls": 2,
+      "seconds": 37.6,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 1.42,
+          "detail_ratio": 0.694
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.6,
+          "detail_ratio": 1.185
+        }
+      ]
+    },
+    "s0_left": {
+      "edge": "left",
+      "added_px": 642,
+      "added_m": 5.313,
+      "prompt": "A flat straight-on texture of a tall dim palace wall in a seventeenth century Spanish oil painting, plain dark brown plaster in deep shadow with a few dark framed paintings, empty wall.",
+      "whole_surface_generated": true,
+      "calls": 3,
+      "seconds": 62.1,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 2.02,
+          "detail_ratio": 1.258
+        },
+        {
+          "strip": 1,
+          "delta_e": 1.37,
+          "detail_ratio": 0.903
+        }
+      ]
+    },
+    "s0_right": {
+      "edge": "right",
+      "added_px": 1152,
+      "added_m": 5.313,
+      "prompt": "A flat straight-on texture of a tall dim palace wall in a seventeenth century Spanish oil painting, dark brown plaster with large dark framed paintings in rows, continue the existing frames, empty wall.",
+      "whole_surface_generated": false,
+      "calls": 2,
+      "seconds": 40.2,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 1.01,
+          "detail_ratio": 1.426
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.94,
+          "detail_ratio": 2.585
+        }
+      ]
+    }
+  },
+  "base_fill": "diffusion",
+  "front": {
+    "prompt": "A flat straight-on texture of a tall dim palace wall in a seventeenth century Spanish oil painting, dark brown plaster with a tall dark wooden door and framed paintings, empty wall.",
+    "copied_from": null,
+    "size": [
+      1022,
+      758
+    ],
+    "seconds": 13.6
+  },
+  "sd_calls": 10,
+  "sd_seconds": 195.1,
+  "flagged": 0
+}

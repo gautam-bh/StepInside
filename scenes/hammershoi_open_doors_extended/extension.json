@@ -1,0 +1,116 @@
+{
+  "behind_m": 2.0,
+  "front_z_before": -2.3703703703703702,
+  "steps": 25,
+  "guidance": 6.0,
+  "seed": 180,
+  "dtype": "float32",
+  "surfaces": {
+    "s2_ceiling": {
+      "whole_surface_generated": true,
+      "prompt": "A flat texture of a plain pale grey-white plaster ceiling in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty.",
+      "seconds": 50.5
+    },
+    "s2_left": {
+      "whole_surface_generated": true,
+      "prompt": "A flat straight-on texture of a plain pale grey plastered wall with a low grey skirting board in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+      "seconds": 18.0
+    },
+    "s0_floor": {
+      "edge": "bottom",
+      "added_px": 2131,
+      "added_m": 4.37,
+      "prompt": "A flat overhead texture of a bare dark brown wooden plank floor in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, long boards in straight parallel lines, empty floor.",
+      "whole_surface_generated": false,
+      "calls": 0,
+      "seconds": 0.0,
+      "drift": []
+    },
+    "s0_ceiling": {
+      "edge": "top",
+      "added_px": 586,
+      "added_m": 4.37,
+      "prompt": "A flat texture of a plain pale grey-white plaster ceiling in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty.",
+      "whole_surface_generated": true,
+      "calls": 4,
+      "seconds": 66.6,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.63,
+          "detail_ratio": 1.057
+        },
+        {
+          "strip": 1,
+          "delta_e": 1.38,
+          "detail_ratio": 0.986
+        }
+      ]
+    },
+    "s0_left": {
+      "edge": "left",
+      "added_px": 747,
+      "added_m": 4.37,
+      "prompt": "A flat straight-on texture of a plain pale grey plastered wall with a tall closed white panelled door and a low grey skirting board in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+      "whole_surface_generated": true,
+      "calls": 4,
+      "seconds": 84.4,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 1.47,
+          "detail_ratio": 0.746
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.83,
+          "detail_ratio": 0.189
+        },
+        {
+          "strip": 2,
+          "delta_e": 0.76,
+          "detail_ratio": 1.537
+        }
+      ]
+    },
+    "s0_right": {
+      "edge": "right",
+      "added_px": 1643,
+      "added_m": 4.37,
+      "prompt": "A flat straight-on texture of a plain pale grey plastered wall with a low grey skirting board in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+      "whole_surface_generated": false,
+      "calls": 3,
+      "seconds": 78.5,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.82,
+          "detail_ratio": 1.777
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.22,
+          "detail_ratio": 2.137
+        },
+        {
+          "strip": 2,
+          "delta_e": 0.42,
+          "detail_ratio": 3.57
+        }
+      ]
+    }
+  },
+  "base_fill": "diffusion",
+  "front": {
+    "prompt": "A flat straight-on texture of a plain pale grey plastered wall with a tall closed white panelled double door and a low grey skirting board in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+    "copied_from": null,
+    "size": [
+      652,
+      512
+    ],
+    "seconds": 59.5
+  },
+  "sd_calls": 15,
+  "sd_seconds": 347.1,
+  "flagged": 2
+}

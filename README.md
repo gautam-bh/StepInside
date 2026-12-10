@@ -915,10 +915,10 @@ per strip drift.
 |---|---|---:|---:|---:|---:|---:|
 | Night Café | diffusion, patch copy floors and walls; floor mirrored | 2.5 m | 7 | 113 s | 0.4 | 4 |
 | The Slippers | diffusion, patch copy floors and walls | 1.5 m | 27 | 1068 s | - | 1 |
-| Poolrooms | patch | 2.5 m | 6 | 116 s | 0.82 | 0 |
+| White Doors, Open Doors | diffusion, patch copy floors and walls; floor mirrored | 2.0 m | 15 | 347 s | 0.82 | 2 |
+| Poolrooms | patch | 2.5 m | 6 | 111 s | 0.82 | 0 |
 | Backrooms | patch | 2.5 m | 9 | 175 s | 1.99 | 0 |
-| Bedroom | diffusion, patch copy floors; floor mirrored | 2.0 m | 6 | 104 s | 10.31 | 0 |
-| Las Meninas | diffusion, patch copy floors and walls | 2.5 m | 10 | 189 s | 1.42 | 0 |
+| Las Meninas | diffusion, patch copy walls | 2.5 m | 10 | 195 s | 1.42 | 0 |
 | Interior, Strandgade 30 | patch; floor mirrored | 1.5 m | 11 | 196 s | 0.31 | 1 |
 | Music Lesson | diffusion | 2.5 m | 10 | 574 s | 7.29 | 0 |
 | School of Athens | diffusion | 2.5 m | 10 | 206 s | 0.94 | 0 |
@@ -926,19 +926,29 @@ per strip drift.
 
 Times are on my M-series Mac with SD 1.5 on MPS in float32, while other jobs and apps were using memory, so treat them as rough.
 
-**Which rooms.** The Night Café, the Bedroom and Las Meninas walk from new
-annotations next to the original ones (`data/annotations/*_walk.json`; the
-originals are unchanged). The automatic cutouts missed most of the furniture
-and some of the figures, so those were painted on the floor and walls and
-stretched as you walked, and the Infanta's cutout started at her neckline, so
-her head stayed on the back wall. In the walk versions I cut out the café's
-chairs and side tables (one card per table group), the Bedroom's bed and table,
-and every figure in Las Meninas, each whole on one card. Where two figures
-overlap, the nearer card keeps the pixels. Van Gogh's bed doesn't follow the
-room's vanishing point, so it is a card at its footboard rather than a box.
+**Which rooms.** The home page puts the demo set first: Saint Augustine, the
+Slippers, White Doors, Open Doors, the Poolrooms, the Backrooms, Strandgade 30,
+the Music Lesson, the Grande Galerie and our hallway photo. The Night Café and
+Las Meninas walk from new annotations next to the original ones
+(`data/annotations/*_walk.json`; the originals are unchanged). The automatic
+cutouts missed most of the café's furniture and some of the figures, so those
+were painted on the floor and walls and stretched as you walked, and the
+Infanta's cutout started at her neckline, so her head stayed on the back wall.
+In the walk versions I cut out the café's chairs and side tables (one card per
+table group) and every figure in Las Meninas, each whole on one card. Where two
+figures overlap, the nearer card keeps the pixels.
 
 I also added rooms that a box fits well, all annotated by hand:
 
+- Hubert Robert's *Project for the Transformation of the Grande Galerie of the
+  Louvre* (1796): a gallery of paintings you can walk down. The vault's centre
+  line and the far arches give the vanishing point, the floor lines along both
+  walls give a gallery 5.3 times the eye height wide, and the figures' heads sit
+  about two thirds of the way from the horizon to their feet, so the eye is about
+  2.4 m up and the gallery about 12.7 m wide, close to the real one. It is four
+  boxes of the same cross section (to 20, 40, 80 and 180 m) so the near walls keep
+  their texture resolution, and nine cards stand up the visitors, the two statues
+  and the painter's easel.
 - Samuel van Hoogstraten's *View of an Interior (The Slippers)*: a room, a
   doorway and a second room, so three boxes. The diamond floor tiles are squares
   turned 45 degrees, so a tile's height over its width is (y - vy) / f, which
@@ -963,22 +973,32 @@ I also added rooms that a box fits well, all annotated by hand:
   `configs/walk_mode.json`). The pool ladder is two cards, one per rail.
 
 I took the Mona Lisa and the Arnolfini Portrait off the walk page (shallow
-rooms with little to walk into), and the Last Supper, whose end figures are
-painted on its side walls. They still open in the normal viewer.
+rooms with little to walk into), the Last Supper, whose end figures are painted
+on its side walls, and the Bedroom: its bed doesn't follow the room's vanishing
+point, so it only works as a flat card, and SD kept painting a new bed in the
+hole it leaves. They still open in the normal viewer.
 
 On plain walls, carpet and tiles SD 1.5 likes to invent things: it painted a
 sink, a mirror, a window and neon stripes into the Hammershøi, Backrooms and
-Poolrooms holes, grey fuzz over the Night Café's boards, and its safety checker
-flags every Bedroom floor. Patch copy repeats what is already there, so those
-surfaces start from it (`"base": "patch"` or `patch_planes`), and the home page
-opens the Hammershøi, the Backrooms and the Poolrooms in patch mode.
+Poolrooms holes, grey fuzz over the Night Café's boards, white moulding behind
+the Las Meninas figures and an ornamental frieze over the Open Doors doorway.
+Patch copy repeats what is already there, so those surfaces start from it
+(`"base": "patch"` or `patch_planes`), and the home page opens the Hammershøi,
+the Backrooms, the Poolrooms and the Grande Galerie in patch mode. When
+continuing a wall's edge pulls the floor's shapes up into the front wall (the
+pool's edge), `front_whole` makes the front wall from its prompt alone.
 
 **Limits.** Everything past the frame is a plausible guess, not what was there.
-Cutouts are still flat cards: from the side the Las Meninas figures and the
-café's table groups are cards, and a card can't show what the figure in front
-hid (Velázquez has no legs from the side). Van Gogh's perspective isn't
-consistent, so his rooms come out big: the Night Café is about 23 by 24 m at
-1.6 m eye height. On the Poolrooms the columns past the seventh are still
+Cutouts are still flat cards: from the side the Las Meninas figures, the
+café's table groups and Robert's visitors are cards, and a card can't show what
+the figure in front hid (Velázquez has no legs from the side). Van Gogh's
+perspective isn't consistent, so his rooms come out big: the Night Café is about
+23 by 24 m at 1.6 m eye height. The Grande Galerie's vault is flat boxes, so its
+curve is painted on the ceiling and the top of the walls, and the far boxes come
+from a few hundred pixels of the painting, so they are blurry up close. In the
+committed Slippers the floor behind the start is mirrored and the two corridor
+walls don't match; `configs/walk_extension.json` has the fix but I didn't rerun
+it (about 18 minutes of SD). On the Poolrooms the columns past the seventh are still
 painted on the walls. SD 1.5 likes to paint new people next to painted ones:
 the Music Lesson and Las Meninas extensions needed negative prompts on each
 surface and a second run.

@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "surfaces": {
+    "s0_left": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, photorealistic, people, human figures, text, signature, watermark, smooth gradient, blurry, modern furniture",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a painted bedroom wall in Van Gogh's style, pale blue-violet plaster with thick visible brushstrokes, a plain wooden baseboard along the bottom, continue the existing wall colour and brush direction, no objects.",
+      "actual_seed": 1216355991,
+      "device": "mps",
+      "seconds": 14.29,
+      "fingerprint": "bd920945b8d6cd6355ca8f19f1bd4f374757fd4abcb4989bdd71386367d38651",
+      "output": "s0_left_diffusion.png",
+      "inference_size": [
+        512,
+        352
+      ],
+      "content_size": [
+        512,
+        345
+      ]
+    },
+    "s0_right": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, photorealistic, people, human figures, text, signature, watermark, smooth gradient, blurry, modern furniture, bed, blanket, pillow, furniture, nightstand, table, chair, lamp, bottle, picture, frame, portrait, painting, window, door",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a plain empty bedroom wall in Van Gogh's style, pale blue-violet plaster with thick visible brushstrokes and a plain wooden baseboard along the bottom, continue the existing wall colour and brush direction, no objects.",
+      "actual_seed": 69265528,
+      "device": "mps",
+      "seconds": 12.52,
+      "fingerprint": "b4bec805687739c912ed7cd6e49f341f5d76b6adaf5cfaae31c9f63ed0cd8de7",
+      "output": "s0_right_diffusion.png",
+      "inference_size": [
+        512,
+        352
+      ],
+      "content_size": [
+        512,
+        345
+      ]
+    },
+    "s0_back": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, photorealistic, people, human figures, text, signature, watermark, smooth gradient, blurry, modern furniture",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a painted bedroom wall in Van Gogh's style, pale blue plaster with thick visible brushstrokes, continue the existing wall colour and the straight baseboard, empty wall without pictures or furniture.",
+      "actual_seed": 920185590,
+      "device": "mps",
+      "seconds": 18.58,
+      "fingerprint": "b98b91dfe87d9f04da4da1daba0b977a2d17048e8a1326ceba5fe11b74aee179",
+      "output": "s0_back_diffusion.png",
+      "inference_size": [
+        512,
+        456
+      ],
+      "content_size": [
+        512,
+        449
+      ]
+    }
+  },
+  "source_scene": "van_gogh_bedroom_walk",
+  "source_hash": "4dfc5f1dec4dead562d866a91124cf60f40265408e5a36f1e9cabb079b494be1"
+}

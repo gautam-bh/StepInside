@@ -1,0 +1,679 @@
+{
+ "image": "hammershoi_open_doors.jpg",
+ "width": 1280,
+ "height": 1084,
+ "focal": 1244.4444444444443,
+ "principal": [
+  450.0,
+  244.0
+ ],
+ "boxes": [
+  {
+   "x": [
+    -1.9161676646706587,
+    1.9001996007984034
+   ],
+   "y": [
+    -1.6,
+    1.398802395209581
+   ],
+   "z": [
+    2.0,
+    -3.974273674872477
+   ]
+  },
+  {
+   "x": [
+    -0.3644251626898048,
+    0.5622559652928417
+   ],
+   "y": [
+    -1.5999999999999999,
+    0.4997830802603037
+   ],
+   "z": [
+    -3.974273674872477,
+    -4.319113039286575
+   ]
+  },
+  {
+   "x": [
+    -1.9017793594306052,
+    0.7402135231316727
+   ],
+   "y": [
+    -1.6,
+    1.3893238434163702
+   ],
+   "z": [
+    -4.319113039286575,
+    -7.08580466587584
+   ]
+  }
+ ],
+ "planes": [
+  {
+   "name": "s0_floor",
+   "kind": "box",
+   "segment": 0,
+   "texture": "s0_floor.png",
+   "hole_fraction": 0.8225,
+   "corners": [
+    [
+     -1.91617,
+     -1.6,
+     -3.97427
+    ],
+    [
+     1.9002,
+     -1.6,
+     -3.97427
+    ],
+    [
+     1.9002,
+     -1.6,
+     2.0
+    ],
+    [
+     -1.91617,
+     -1.6,
+     2.0
+    ]
+   ],
+   "texture_filled": "s0_floor_filled.jpg",
+   "texture_diffusion": "s0_floor_diffusion.jpg"
+  },
+  {
+   "name": "s0_ceiling",
+   "kind": "box",
+   "segment": 0,
+   "texture": "s0_ceiling.png",
+   "hole_fraction": 1.0,
+   "corners": [
+    [
+     -1.91617,
+     1.3988,
+     2.0
+    ],
+    [
+     1.9002,
+     1.3988,
+     2.0
+    ],
+    [
+     1.9002,
+     1.3988,
+     -3.97427
+    ],
+    [
+     -1.91617,
+     1.3988,
+     -3.97427
+    ]
+   ],
+   "texture_filled": "s0_ceiling_filled.jpg",
+   "texture_diffusion": "s0_ceiling_diffusion.jpg"
+  },
+  {
+   "name": "s0_left",
+   "kind": "box",
+   "segment": 0,
+   "texture": "s0_left.png",
+   "hole_fraction": 1.0,
+   "corners": [
+    [
+     -1.91617,
+     1.3988,
+     2.0
+    ],
+    [
+     -1.91617,
+     1.3988,
+     -3.97427
+    ],
+    [
+     -1.91617,
+     -1.6,
+     -3.97427
+    ],
+    [
+     -1.91617,
+     -1.6,
+     2.0
+    ]
+   ],
+   "texture_filled": "s0_left_filled.jpg",
+   "texture_diffusion": "s0_left_diffusion.jpg"
+  },
+  {
+   "name": "s0_right",
+   "kind": "box",
+   "segment": 0,
+   "texture": "s0_right.png",
+   "hole_fraction": 0.9594,
+   "corners": [
+    [
+     1.9002,
+     1.3988,
+     -3.97427
+    ],
+    [
+     1.9002,
+     1.3988,
+     2.0
+    ],
+    [
+     1.9002,
+     -1.6,
+     2.0
+    ],
+    [
+     1.9002,
+     -1.6,
+     -3.97427
+    ]
+   ],
+   "texture_filled": "s0_right_filled.jpg",
+   "texture_diffusion": "s0_right_diffusion.jpg"
+  },
+  {
+   "name": "s0_back_top",
+   "kind": "box",
+   "segment": 0,
+   "texture": "s0_back_top.png",
+   "hole_fraction": 0.7479,
+   "corners": [
+    [
+     -1.91617,
+     1.3988,
+     -3.97427
+    ],
+    [
+     1.9002,
+     1.3988,
+     -3.97427
+    ],
+    [
+     1.9002,
+     0.49978,
+     -3.97427
+    ],
+    [
+     -1.91617,
+     0.49978,
+     -3.97427
+    ]
+   ],
+   "texture_filled": "s0_back_top_filled.jpg",
+   "texture_diffusion": "s0_back_top_patch.png",
+   "texture_patch": "s0_back_top_patch.png"
+  },
+  {
+   "name": "s0_back_left",
+   "kind": "box",
+   "segment": 0,
+   "texture": "s0_back_left.png",
+   "hole_fraction": 0.9221,
+   "corners": [
+    [
+     -1.91617,
+     0.49978,
+     -3.97427
+    ],
+    [
+     -0.36443,
+     0.49978,
+     -3.97427
+    ],
+    [
+     -0.36443,
+     -1.6,
+     -3.97427
+    ],
+    [
+     -1.91617,
+     -1.6,
+     -3.97427
+    ]
+   ],
+   "texture_filled": "s0_back_left_filled.jpg",
+   "texture_diffusion": "s0_back_left_diffusion.png",
+   "texture_patch": "s0_back_left_patch.png"
+  },
+  {
+   "name": "s0_back_right",
+   "kind": "box",
+   "segment": 0,
+   "texture": "s0_back_right.png",
+   "hole_fraction": 0.4599,
+   "corners": [
+    [
+     0.56226,
+     0.49978,
+     -3.97427
+    ],
+    [
+     1.9002,
+     0.49978,
+     -3.97427
+    ],
+    [
+     1.9002,
+     -1.6,
+     -3.97427
+    ],
+    [
+     0.56226,
+     -1.6,
+     -3.97427
+    ]
+   ],
+   "texture_filled": "s0_back_right_filled.jpg",
+   "texture_patch": "s0_back_right_patch.png",
+   "texture_diffusion": "s0_back_right_patch.png"
+  },
+  {
+   "name": "s1_floor",
+   "kind": "box",
+   "segment": 1,
+   "texture": "s1_floor.png",
+   "hole_fraction": 0.0379,
+   "corners": [
+    [
+     -0.36443,
+     -1.6,
+     -4.31911
+    ],
+    [
+     0.56226,
+     -1.6,
+     -4.31911
+    ],
+    [
+     0.56226,
+     -1.6,
+     -3.97427
+    ],
+    [
+     -0.36443,
+     -1.6,
+     -3.97427
+    ]
+   ],
+   "texture_filled": "s1_floor_filled.jpg"
+  },
+  {
+   "name": "s1_ceiling",
+   "kind": "box",
+   "segment": 1,
+   "texture": "s1_ceiling.png",
+   "hole_fraction": 0.0057,
+   "corners": [
+    [
+     -0.36443,
+     0.49978,
+     -3.97427
+    ],
+    [
+     0.56226,
+     0.49978,
+     -3.97427
+    ],
+    [
+     0.56226,
+     0.49978,
+     -4.31911
+    ],
+    [
+     -0.36443,
+     0.49978,
+     -4.31911
+    ]
+   ],
+   "texture_filled": "s1_ceiling_filled.jpg"
+  },
+  {
+   "name": "s1_left",
+   "kind": "box",
+   "segment": 1,
+   "texture": "s1_left.png",
+   "hole_fraction": 0.9268,
+   "corners": [
+    [
+     -0.36443,
+     0.49978,
+     -3.97427
+    ],
+    [
+     -0.36443,
+     0.49978,
+     -4.31911
+    ],
+    [
+     -0.36443,
+     -1.6,
+     -4.31911
+    ],
+    [
+     -0.36443,
+     -1.6,
+     -3.97427
+    ]
+   ],
+   "texture_filled": "s1_left_filled.jpg",
+   "texture_patch": "s1_left_patch.png",
+   "texture_diffusion": "s1_left_patch.png"
+  },
+  {
+   "name": "s1_right",
+   "kind": "box",
+   "segment": 1,
+   "texture": "s1_right.png",
+   "hole_fraction": 0.0,
+   "corners": [
+    [
+     0.56226,
+     0.49978,
+     -4.31911
+    ],
+    [
+     0.56226,
+     0.49978,
+     -3.97427
+    ],
+    [
+     0.56226,
+     -1.6,
+     -3.97427
+    ],
+    [
+     0.56226,
+     -1.6,
+     -4.31911
+    ]
+   ],
+   "texture_filled": "s1_right_filled.jpg"
+  },
+  {
+   "name": "s2_floor",
+   "kind": "box",
+   "segment": 2,
+   "texture": "s2_floor.png",
+   "hole_fraction": 0.5612,
+   "corners": [
+    [
+     -1.90178,
+     -1.6,
+     -7.0858
+    ],
+    [
+     0.74021,
+     -1.6,
+     -7.0858
+    ],
+    [
+     0.74021,
+     -1.6,
+     -4.31911
+    ],
+    [
+     -1.90178,
+     -1.6,
+     -4.31911
+    ]
+   ],
+   "texture_filled": "s2_floor_filled.jpg",
+   "texture_diffusion": "s2_floor_diffusion.png",
+   "texture_patch": "s2_floor_patch.png"
+  },
+  {
+   "name": "s2_ceiling",
+   "kind": "box",
+   "segment": 2,
+   "texture": "s2_ceiling.png",
+   "hole_fraction": 1.0,
+   "corners": [
+    [
+     -1.90178,
+     1.38932,
+     -4.31911
+    ],
+    [
+     0.74021,
+     1.38932,
+     -4.31911
+    ],
+    [
+     0.74021,
+     1.38932,
+     -7.0858
+    ],
+    [
+     -1.90178,
+     1.38932,
+     -7.0858
+    ]
+   ],
+   "texture_filled": "s2_ceiling_filled.jpg",
+   "texture_diffusion": "s2_ceiling_diffusion.jpg"
+  },
+  {
+   "name": "s2_left",
+   "kind": "box",
+   "segment": 2,
+   "texture": "s2_left.png",
+   "hole_fraction": 1.0,
+   "corners": [
+    [
+     -1.90178,
+     1.38932,
+     -4.31911
+    ],
+    [
+     -1.90178,
+     1.38932,
+     -7.0858
+    ],
+    [
+     -1.90178,
+     -1.6,
+     -7.0858
+    ],
+    [
+     -1.90178,
+     -1.6,
+     -4.31911
+    ]
+   ],
+   "texture_filled": "s2_left_filled.jpg",
+   "texture_diffusion": "s2_left_diffusion.jpg"
+  },
+  {
+   "name": "s2_right",
+   "kind": "box",
+   "segment": 2,
+   "texture": "s2_right.png",
+   "hole_fraction": 0.6,
+   "corners": [
+    [
+     0.74021,
+     1.38932,
+     -7.0858
+    ],
+    [
+     0.74021,
+     1.38932,
+     -4.31911
+    ],
+    [
+     0.74021,
+     -1.6,
+     -4.31911
+    ],
+    [
+     0.74021,
+     -1.6,
+     -7.0858
+    ]
+   ],
+   "texture_filled": "s2_right_filled.jpg",
+   "texture_diffusion": "s2_right_diffusion.png",
+   "texture_patch": "s2_right_patch.png"
+  },
+  {
+   "name": "s2_back",
+   "kind": "box",
+   "segment": 2,
+   "texture": "s2_back.png",
+   "hole_fraction": 0.5899,
+   "corners": [
+    [
+     -1.90178,
+     1.38932,
+     -7.0858
+    ],
+    [
+     0.74021,
+     1.38932,
+     -7.0858
+    ],
+    [
+     0.74021,
+     -1.6,
+     -7.0858
+    ],
+    [
+     -1.90178,
+     -1.6,
+     -7.0858
+    ]
+   ],
+   "texture_filled": "s2_back_filled.jpg",
+   "texture_diffusion": "s2_back_diffusion.png",
+   "texture_patch": "s2_back_patch.png"
+  },
+  {
+   "name": "fg_left_leaf",
+   "kind": "foreground",
+   "segment": 0,
+   "texture": "fg_left_leaf.png",
+   "hole_fraction": 0.0514,
+   "corners": [
+    [
+     -1.22528,
+     0.49368,
+     -3.70095
+    ],
+    [
+     -0.30335,
+     0.49368,
+     -3.70095
+    ],
+    [
+     -0.30335,
+     -1.6,
+     -3.70095
+    ],
+    [
+     -1.22528,
+     -1.6,
+     -3.70095
+    ]
+   ]
+  },
+  {
+   "name": "fg_right_leaf",
+   "kind": "foreground",
+   "segment": 0,
+   "texture": "fg_right_leaf.png",
+   "hole_fraction": 0.0265,
+   "corners": [
+    [
+     1.01567,
+     0.46144,
+     -3.12086
+    ],
+    [
+     1.89342,
+     0.46144,
+     -3.12086
+    ],
+    [
+     1.89342,
+     -1.6,
+     -3.12086
+    ],
+    [
+     1.01567,
+     -1.6,
+     -3.12086
+    ]
+   ]
+  },
+  {
+   "name": "s0_front",
+   "kind": "box",
+   "segment": 0,
+   "texture": "s0_front.png",
+   "texture_filled": "s0_front_filled.jpg",
+   "hole_fraction": 1.0,
+   "corners": [
+    [
+     1.9001996007984034,
+     1.398802395209581,
+     2.0
+    ],
+    [
+     -1.9161676646706587,
+     1.398802395209581,
+     2.0
+    ],
+    [
+     -1.9161676646706587,
+     -1.6,
+     2.0
+    ],
+    [
+     1.9001996007984034,
+     -1.6,
+     2.0
+    ]
+   ],
+   "texture_diffusion": "s0_front_diffusion.jpg"
+  }
+ ],
+ "completion": {
+  "method": "diffusion",
+  "manifest": "completion.json",
+  "surfaces": [
+   "s0_back_left",
+   "s0_back_top",
+   "s0_floor",
+   "s0_right",
+   "s2_back",
+   "s2_floor",
+   "s2_right"
+  ],
+  "fallback": "push-pull for surfaces without texture_diffusion"
+ },
+ "patch_completion": {
+  "manifest": "patch_completion.json",
+  "surfaces": [
+   "s0_back_left",
+   "s0_back_right",
+   "s0_back_top",
+   "s0_floor",
+   "s0_right",
+   "s1_left",
+   "s2_back",
+   "s2_floor",
+   "s2_right"
+  ],
+  "fallback": "push-pull for surfaces without texture_patch"
+ },
+ "extension": {
+  "manifest": "extension.json",
+  "behind_m": 2.0,
+  "note": "room extended past the painting; everything added is generated"
+ }
+}

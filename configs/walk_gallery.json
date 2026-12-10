@@ -1,13 +1,13 @@
 {
-  "note": "Pictures on the walk mode home page (viewer/home.html), in order. scenes lists the scene folders to try, best first; the page opens the first one that exists. The paintings are public-domain scans from Wikimedia Commons; the Backrooms and Poolrooms pictures are 3D renders by other people. The Night Café, the Bedroom and Las Meninas use walk versions of their annotations (data/annotations/*_walk.json) where the furniture and figures the automatic cutouts missed are cut out by hand, so they stand up instead of stretching across the floor. The Mona Lisa, the Arnolfini Portrait and the Last Supper are left off: the first two are shallow rooms with little to walk into, and the Last Supper's end figures are painted on its side walls. Their scenes still open in the normal viewer.",
+  "note": "Pictures on the walk mode home page (viewer/home.html), in order; the first nine are the demo set. scenes lists the scene folders to try, best first; the page opens the first one that exists. The paintings are public-domain scans from Wikimedia Commons; the Backrooms and Poolrooms pictures are 3D renders by other people. The Night Café and Las Meninas use walk versions of their annotations (data/annotations/*_walk.json) where the furniture and figures the automatic cutouts missed are cut out by hand, so they stand up instead of stretching across the floor. The Mona Lisa, the Arnolfini Portrait, the Last Supper and the Bedroom are left off: the first two are shallow rooms with little to walk into, the Last Supper's end figures are painted on its side walls, and the Bedroom's bed doesn't follow the room's perspective, so it only works as a flat card. Their scenes still open in the normal viewer.",
   "paintings": [
     {
-      "title": "The Night Café",
-      "artist": "Vincent van Gogh, 1888",
+      "title": "Saint Augustine in His Study",
+      "artist": "Vittore Carpaccio, c. 1502",
       "scenes": [
-        "night_cafe_walk_extended",
-        "night_cafe_walk_completion",
-        "night_cafe_walk"
+        "st_augustine_extended",
+        "st_augustine_completion",
+        "st_augustine"
       ]
     },
     {
@@ -49,24 +49,6 @@
       "fill": "patch"
     },
     {
-      "title": "The Bedroom",
-      "artist": "Vincent van Gogh, 1888",
-      "scenes": [
-        "van_gogh_bedroom_walk_extended",
-        "van_gogh_bedroom_walk_completion",
-        "van_gogh_bedroom_walk"
-      ]
-    },
-    {
-      "title": "Las Meninas",
-      "artist": "Diego Velázquez, 1656",
-      "scenes": [
-        "las_meninas_walk_extended",
-        "las_meninas_walk_completion",
-        "las_meninas_walk"
-      ]
-    },
-    {
       "title": "Interior, Strandgade 30",
       "artist": "Vilhelm Hammershøi, 1901",
       "scenes": [
@@ -85,22 +67,14 @@
       ]
     },
     {
-      "title": "The School of Athens",
-      "artist": "Raphael, 1509–1511",
+      "title": "Project for the Transformation of the Grande Galerie of the Louvre",
+      "artist": "Hubert Robert, 1796",
       "scenes": [
-        "school_of_athens_extended",
-        "school_of_athens_completion",
-        "school_of_athens"
-      ]
-    },
-    {
-      "title": "Saint Augustine in His Study",
-      "artist": "Vittore Carpaccio, c. 1502",
-      "scenes": [
-        "st_augustine_extended",
-        "st_augustine_completion",
-        "st_augustine"
-      ]
+        "hubert_robert_grande_galerie_extended",
+        "hubert_robert_grande_galerie_completion",
+        "hubert_robert_grande_galerie"
+      ],
+      "fill": "patch"
     },
     {
       "title": "Hallway",
@@ -108,6 +82,33 @@
       "scenes": [
         "hallway_clean_completion",
         "hallway"
+      ]
+    },
+    {
+      "title": "The Night Café",
+      "artist": "Vincent van Gogh, 1888",
+      "scenes": [
+        "night_cafe_walk_extended",
+        "night_cafe_walk_completion",
+        "night_cafe_walk"
+      ]
+    },
+    {
+      "title": "Las Meninas",
+      "artist": "Diego Velázquez, 1656",
+      "scenes": [
+        "las_meninas_walk_extended",
+        "las_meninas_walk_completion",
+        "las_meninas_walk"
+      ]
+    },
+    {
+      "title": "The School of Athens",
+      "artist": "Raphael, 1509–1511",
+      "scenes": [
+        "school_of_athens_extended",
+        "school_of_athens_completion",
+        "school_of_athens"
       ]
     }
   ]

@@ -1,0 +1,92 @@
+{
+  "behind_m": 2.5,
+  "front_z_before": -2.5603580920408455,
+  "steps": 25,
+  "guidance": 6.0,
+  "seed": 180,
+  "dtype": "float32",
+  "surfaces": {
+    "s0_floor": {
+      "edge": "bottom",
+      "added_px": 437,
+      "added_m": 5.06,
+      "prompt": "A flat overhead texture of small square white ceramic tiles in a straight grid with grey grout, part of it under shallow clear green pool water, soft daylight.",
+      "whole_surface_generated": false,
+      "calls": 1,
+      "seconds": 32.1,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.82,
+          "detail_ratio": 1.127
+        }
+      ]
+    },
+    "s0_ceiling": {
+      "edge": "top",
+      "added_px": 104,
+      "added_m": 5.06,
+      "prompt": "A flat texture of a ceiling covered in small square white ceramic tiles in a straight grid with grey grout, soft daylight.",
+      "whole_surface_generated": false,
+      "calls": 1,
+      "seconds": 20.4,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.09,
+          "detail_ratio": 1.179
+        }
+      ]
+    },
+    "s0_left": {
+      "edge": "left",
+      "added_px": 437,
+      "added_m": 5.06,
+      "prompt": "A flat straight-on texture of a wall of small square white ceramic tiles in a straight grid with grey grout, soft daylight.",
+      "whole_surface_generated": false,
+      "calls": 1,
+      "seconds": 19.6,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.66,
+          "detail_ratio": 1.02
+        }
+      ]
+    },
+    "s0_right": {
+      "edge": "right",
+      "added_px": 437,
+      "added_m": 5.06,
+      "prompt": "A flat straight-on texture of a wall of small square white ceramic tiles in a straight grid with grey grout, soft daylight, empty wall.",
+      "whole_surface_generated": false,
+      "calls": 2,
+      "seconds": 38.1,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.11,
+          "detail_ratio": 6.069
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.4,
+          "detail_ratio": 6.908
+        }
+      ]
+    }
+  },
+  "base_fill": "patch",
+  "front": {
+    "prompt": "A flat straight-on texture of a plain wall of small square pale cream ceramic tiles in a straight grid with thin grey grout, soft even daylight, empty wall.",
+    "copied_from": null,
+    "size": [
+      1024,
+      549
+    ],
+    "seconds": 10.7
+  },
+  "sd_calls": 6,
+  "sd_seconds": 110.6,
+  "flagged": 0
+}

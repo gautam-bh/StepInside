@@ -1,0 +1,86 @@
+{
+  "behind_m": 2.0,
+  "front_z_before": -2.258184902459712,
+  "steps": 25,
+  "guidance": 6.0,
+  "seed": 180,
+  "dtype": "float32",
+  "surfaces": {
+    "s0_ceiling": {
+      "edge": "top",
+      "added_px": 46,
+      "added_m": 4.258,
+      "prompt": "A flat texture of a plain pale blue-violet plaster ceiling in a painted bedroom in Van Gogh's style, thick visible brushstrokes, empty.",
+      "whole_surface_generated": false,
+      "calls": 1,
+      "seconds": 28.3,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.23,
+          "detail_ratio": 1.281
+        }
+      ]
+    },
+    "s0_floor": {
+      "edge": "bottom",
+      "added_px": 745,
+      "added_m": 4.258,
+      "prompt": "A flat straight-on texture of a painted bedroom wall in Van Gogh's style, pale blue plaster with thick visible brushstrokes, continue the existing wall colour and the straight baseboard, empty wall without pictures or furniture.",
+      "whole_surface_generated": false,
+      "calls": 0,
+      "seconds": 0.0,
+      "drift": []
+    },
+    "s0_left": {
+      "edge": "left",
+      "added_px": 421,
+      "added_m": 4.258,
+      "prompt": "A flat straight-on texture of a painted bedroom wall in Van Gogh's style, pale blue-violet plaster with thick visible brushstrokes, a plain wooden baseboard along the bottom, continue the existing wall colour and brush direction, no objects.",
+      "whole_surface_generated": false,
+      "calls": 1,
+      "seconds": 58.7,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.13,
+          "detail_ratio": 0.634
+        }
+      ]
+    },
+    "s0_right": {
+      "edge": "right",
+      "added_px": 745,
+      "added_m": 4.258,
+      "prompt": "A flat straight-on texture of a plain empty bedroom wall in Van Gogh's style, pale blue-violet plaster with thick visible brushstrokes and a plain wooden baseboard along the bottom, continue the existing wall colour and brush direction, no objects.",
+      "whole_surface_generated": false,
+      "calls": 2,
+      "seconds": 115.9,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 1.56,
+          "detail_ratio": 1.361
+        },
+        {
+          "strip": 1,
+          "delta_e": 6.16,
+          "detail_ratio": 1.591
+        }
+      ]
+    }
+  },
+  "base_fill": "diffusion",
+  "front": {
+    "prompt": "A flat straight-on texture of a plain bedroom wall in Van Gogh's style, pale blue-violet plaster with thick visible brushstrokes, a plain wooden door and a wooden baseboard, empty wall.",
+    "copied_from": null,
+    "size": [
+      1024,
+      897
+    ],
+    "seconds": 35.3
+  },
+  "sd_calls": 6,
+  "sd_seconds": 259.8,
+  "flagged": 0
+}
