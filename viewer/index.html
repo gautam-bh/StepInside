@@ -35,7 +35,10 @@
   body.embed #panel h1, body.embed #b-hide, body.embed .help-long { display: none; }
   body.embed #panel .row { margin: 0; flex-wrap: nowrap; }
   body.embed button { background: transparent; border: 1px solid #3a3228; border-radius: 999px;
-    padding: 5px 12px; color: var(--muted); transition: color .2s, border-color .2s, background .2s; }
+    padding: 5px 10px; color: var(--muted); transition: color .2s, border-color .2s, background .2s;
+    white-space: nowrap; }
+  body.embed #panel { gap: 12px; overflow-x: auto; }
+  body.embed #b-wiggle { display: none; }
   body.embed button:hover { color: var(--fg); border-color: #5a4d3c; }
   body.embed button.on { color: #1a140c; background: var(--accent); border-color: var(--accent); }
   body.embed button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -63,6 +66,10 @@
   </div>
   <div class="row">
     <button id="b-wiggle" title="Space">Wiggle</button>
+    <button id="b-tour" title="T: play a scripted camera tour">Tour</button>
+    <button id="b-record" title="Play the tour and save it as a video file">● Record tour</button>
+    <button id="b-free" title="P: record whatever you do (move, switch fills) until you press it again">● Record</button>
+    <span id="rec-timer" style="display:none; align-self:center; font: 600 14px ui-monospace, Menlo, monospace; color:#ff5a5a; min-width:4.5em;">0:00.0</span>
     <button id="b-reset" title="R">Reset</button>
     <button id="b-hide">Hide panel</button>
   </div>
@@ -77,7 +84,8 @@
   <div id="pos"></div>
   <p class="help help-long">
     Drag to move sideways and up/down · scroll or W/S to walk forward and back ·
-    A/D strafe · Q/E up/down · hold Shift to run · Shift+drag to look around.
+    A/D strafe · Q/E up/down · hold Shift to run · Shift+drag to look around ·
+    T plays a camera tour; Record tour saves it as a video. P (● Record) records whatever you do until you press P again.
     <span id="door-hint">Walk through the doorway to go down the corridor.</span><br>
     Holes (no photo data) show in magenta.
   </p>
@@ -105,7 +113,7 @@ function fail(msg) {
 
 let meta;
 try {
-  const r = await fetch(base + "scene.json");
+  const r = await fetch(base + "scene.json", { cache: "no-store" });
   if (!r.ok) throw new Error(r.status + " " + r.statusText);
   meta = await r.json();
 } catch (e) {
@@ -138,8 +146,9 @@ camera.setViewOffset(fullW, fullH, fullW / 2 - vx, fullH / 2 - vy, W, H);
 
 // ---- planes ----------------------------------------------------------------
 const loader = new THREE.TextureLoader();
+const bust = Date.now();  // always load freshly rebuilt textures
 const loadTex = (file) => new Promise((res, rej) =>
-  loader.load(base + file, (t) => { t.colorSpace = THREE.SRGBColorSpace;
+  loader.load(base + file + "?v=" + bust, (t) => { t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = renderer.capabilities.getMaxAnisotropy(); res(t); }, undefined, rej));
 
 function quad(corners) {
@@ -212,7 +221,9 @@ await Promise.all(meta.planes.map(async (p) => {
     const mat = new THREE.MeshBasicMaterial({ map: raw, side: THREE.DoubleSide, alphaTest: 0.5,
       depthTest: false, depthWrite: false });
     const mesh = new THREE.Mesh(geo, mat);
-    mesh.renderOrder = 10;
+    // No depth test, so draw far cut-outs first: nearer ones (z closer to 0) paint over them.
+    const z = Math.max(...p.corners.map((c) => c[2]));
+    mesh.renderOrder = 10000 + Math.round(z * 100);
     fgMeshes.push(mesh);
     scene.add(mesh);
   }
@@ -295,6 +306,144 @@ document.querySelectorAll("#view-presets button").forEach(button => {
     setButtons();
   };
 });
+// ---- scripted tour & recording ------------------------------------------------
+// A fixed camera path for videos: hold on the original view (it looks like the
+// flat picture), drift left and right so the foreground separates from the
+// walls, then push forward into the room. Sizes scale with the first box.
+// URL overrides: side, up, fwd (meters), speed (>1 is faster), tourfill
+// (best | holes | simple | patch | diffusion | reveal), rec_h (video height),
+// tour=1 (start on load).
+const num = (k, d) => { const v = Number(params.get(k)); return params.has(k) && Number.isFinite(v) ? v : d; };
+function buildTour() {
+  const b0 = boxes[0];
+  const width = b0.x[1] - b0.x[0];
+  const depth = -b0.z[1];
+  const side = num("side", Math.min(0.45, Math.max(0.15, 0.12 * width)));
+  const up = num("up", 0.12 * side);
+  const fwd = num("fwd", 0.45 * depth);
+  const k = 1 / num("speed", 1);
+  // [time s, x, y, z]
+  const pts = [
+    [0, 0, 0, 0],
+    [2.5, 0, 0, 0],
+    [6.5, -side, up, 0],
+    [11, side, up, -0.1 * fwd],
+    [13.5, 0, 0, -0.2 * fwd],
+    [19, 0.2 * side, -up, -fwd],
+    [21, 0.2 * side, -up, -fwd],
+  ];
+  return pts.map(([t, ...p]) => [t * k, ...p]);
+}
+// Cubic Hermite through the keyframes: smooth, and still at holds and the ends.
+function sampleTour(pts, t) {
+  if (t <= pts[0][0]) return pts[0].slice(1);
+  const n = pts.length - 1;
+  if (t >= pts[n][0]) return pts[n].slice(1);
+  let i = 0;
+  while (t > pts[i + 1][0]) i++;
+  const tangent = (j, c) => {
+    if (j === 0 || j === n || pts[j][c] === pts[j - 1][c] || pts[j][c] === pts[j + 1][c]) return 0;
+    return (pts[j + 1][c] - pts[j - 1][c]) / (pts[j + 1][0] - pts[j - 1][0]);
+  };
+  const h = pts[i + 1][0] - pts[i][0], s = (t - pts[i][0]) / h;
+  const s2 = s * s, s3 = s2 * s;
+  return [1, 2, 3].map((c) => (2 * s3 - 3 * s2 + 1) * pts[i][c] + (s3 - 2 * s2 + s) * h * tangent(i, c)
+    + (-2 * s3 + 3 * s2) * pts[i + 1][c] + (s3 - s2) * h * tangent(i + 1, c));
+}
+function setFill(mode) {
+  state.fill = mode === "simple";
+  state.diffusion = mode === "diffusion" && completedCount > 0;
+  state.patch = mode === "patch" && patchCount > 0;
+  setButtons();
+}
+const bestFill = completedCount ? "diffusion" : "simple";
+let tour = null;
+function startTour(onDone) {
+  const pts = buildTour();
+  const want = params.get("tourfill") || "best";
+  const reveal = want === "reveal";
+  const fill = want === "best" || reveal ? bestFill : want;
+  // "reveal": raw holes for the first sweep, then switch to the fill.
+  tour = { pts, t0: performance.now(), end: pts[pts.length - 1][0], onDone,
+           switchAt: reveal ? pts[3][0] : -1, fill };
+  state.wiggle = false;
+  Object.assign(pose, { x: 0, y: 0, z: 0, yaw: 0, pitch: 0 });
+  setFill(reveal ? "holes" : fill);
+  document.getElementById("b-tour").classList.add("on");
+}
+function stopTour() {
+  if (!tour) return;
+  const done = tour.onDone;
+  tour = null;
+  document.getElementById("b-tour").classList.remove("on");
+  if (done) done();
+}
+function stepTour(now) {
+  const t = (now - tour.t0) / 1000;
+  if (tour.switchAt >= 0 && t >= tour.switchAt) { setFill(tour.fill); tour.switchAt = -1; }
+  [pose.x, pose.y, pose.z] = sampleTour(tour.pts, t);
+  if (t >= tour.end) stopTour();
+}
+
+let recording = false;   // true while a video is being captured
+let recMode = null;      // "tour": scripted, input locked; "free": user drives
+let recorder = null;
+function beginRecording(mode, tag) {
+  if (recording) return false;
+  if (!window.MediaRecorder || !canvas.captureStream) { alert("This browser can't record the canvas; try Chrome."); return false; }
+  const recH = Math.round(num("rec_h", 1080) / 2) * 2;
+  const recW = Math.round((recH * W) / H / 2) * 2;
+  const types = ["video/mp4;codecs=avc1.640033", "video/mp4", "video/webm;codecs=vp9", "video/webm"];
+  const mimeType = types.find((t) => MediaRecorder.isTypeSupported(t));
+  recording = true; recMode = mode;
+  const btn = document.getElementById(mode === "tour" ? "b-record" : "b-free");
+  btn.classList.add("on");
+  if (mode === "free") btn.textContent = "■ Stop (P)";
+  // Render at the video resolution; the on-screen size stays the same.
+  renderer.setPixelRatio(1);
+  renderer.setSize(recW, recH, false);
+  const rec = new MediaRecorder(canvas.captureStream(60), { mimeType, videoBitsPerSecond: 25e6 });
+  const chunks = [];
+  rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+  rec.onstop = () => {
+    const ext = rec.mimeType.includes("mp4") ? "mp4" : "webm";
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType }));
+    a.download = `${sceneName}_${tag}.${ext}`;
+    a.click();
+    recording = false; recMode = null; recorder = null;
+    btn.classList.remove("on");
+    if (mode === "free") btn.textContent = "● Record";
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    resize();
+  };
+  rec.start();
+  recorder = rec;
+  // Elapsed-time readout next to the buttons (the panel is not part of the video).
+  const timer = document.getElementById("rec-timer"), t0 = performance.now();
+  const tick = () => {
+    const t = (performance.now() - t0) / 1000;
+    timer.textContent = `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
+  };
+  tick(); timer.style.display = "inline";
+  const iv = setInterval(tick, 100);
+  rec.addEventListener("stop", () => { clearInterval(iv); timer.style.display = "none"; });
+  return true;
+}
+function endRecording() { if (recorder && recorder.state !== "inactive") recorder.stop(); }
+function recordTour() {
+  if (beginRecording("tour", `tour_${params.get("tourfill") || "best"}`))
+    startTour(() => setTimeout(endRecording, 300));
+}
+function toggleFreeRecording() {
+  if (recording) { if (recMode === "free") endRecording(); return; }
+  const stamp = new Date().toISOString().slice(11, 19).replace(/:/g, "");
+  beginRecording("free", `walk_${stamp}`);
+}
+document.getElementById("b-tour").onclick = () => (tour ? stopTour() : startTour());
+document.getElementById("b-record").onclick = recordTour;
+document.getElementById("b-free").onclick = toggleFreeRecording;
+
 document.getElementById("b-hide").onclick = () => {
   document.getElementById("panel").style.display = "none";
   document.getElementById("toggle").style.display = "block";
@@ -307,6 +456,8 @@ document.getElementById("toggle").onclick = () => {
 const canvas = renderer.domElement;
 let drag = null;
 canvas.addEventListener("pointerdown", (e) => {
+  if (recMode === "tour") return;
+  stopTour();
   drag = { x: e.clientX, y: e.clientY, look: e.shiftKey, pose: { ...pose } };
   canvas.setPointerCapture(e.pointerId);
   canvas.classList.add("dragging");
@@ -335,6 +486,9 @@ canvas.addEventListener("wheel", (e) => {
 const keys = new Set();
 addEventListener("keydown", (e) => {
   const k = e.key.toLowerCase();
+  if (k === "p") { toggleFreeRecording(); return; }
+  if (recMode === "tour") return;
+  if (k === "t") { tour ? stopTour() : startTour(); return; }
   if (k === "f") actions.fill();
   else if (k === "v") actions.diffusion();
   else if (k === "c") actions.patch();
@@ -356,6 +510,7 @@ function stepKeys(dt) {
 
 // ---- layout & loop ------------------------------------------------------------
 function resize() {
+  if (recording) return;
   const st = document.getElementById("stage");
   const s = Math.min(st.clientWidth / W, st.clientHeight / H);
   renderer.setSize(Math.floor(W * s), Math.floor(H * s));
@@ -363,10 +518,12 @@ function resize() {
 addEventListener("resize", resize);
 resize();
 setButtons();
+if (params.get("tour") === "1") startTour();
 
 let prev = performance.now();
 renderer.setAnimationLoop((now) => {
-  stepKeys(Math.min(0.05, (now - prev) / 1000));
+  if (tour) stepTour(now);
+  else stepKeys(Math.min(0.05, (now - prev) / 1000));
   prev = now;
   applyPose();
   renderer.render(scene, camera);

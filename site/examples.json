@@ -72,6 +72,1099 @@
   ]
  },
  {
+  "id": "st_augustine_completion",
+  "title": "Saint Augustine, holes filled",
+  "medium": "Vittore Carpaccio, c. 1502",
+  "kind": "Painting",
+  "annotated": "Holes filled \u00b7 press V for diffusion, C for patch copy, F for simple fill",
+  "blurb": "The same painting with the hidden parts of five room surfaces filled: Stable Diffusion inpainting and patch copying, compared with the simple fill. Every original pixel is kept; only the holes are filled.",
+  "width": 1200,
+  "height": 793,
+  "input": "../scenes/st_augustine_completion/input.jpg",
+  "thumb": "thumbs/st_augustine_completion.jpg",
+  "annotation": null,
+  "views": [],
+  "sweep": null,
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Pipes",
+    "1"
+   ],
+   [
+    "Depth",
+    "12.0 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "9.7 \u00d7 6.0 m"
+   ]
+  ]
+ },
+ {
+  "id": "de_hooch_linen_completion",
+  "title": "de Hooch, holes filled",
+  "medium": "Pieter de Hooch, 1663",
+  "kind": "Painting",
+  "annotated": "Holes filled \u00b7 press V for diffusion, C for patch copy, F for simple fill",
+  "blurb": "Back wall and foreground objects fixed by hand, then the hidden parts of the room filled by diffusion and patch copying.",
+  "width": 1200,
+  "height": 1115,
+  "input": "../scenes/de_hooch_linen_completion/input.jpg",
+  "thumb": "thumbs/de_hooch_linen_completion.jpg",
+  "annotation": null,
+  "views": [],
+  "sweep": null,
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Depth",
+    "5.4 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "4.7 \u00d7 4.3 m"
+   ]
+  ]
+ },
+ {
+  "id": "hoogstraten_corridor_completion",
+  "title": "Hoogstraten, holes filled",
+  "medium": "Samuel van Hoogstraten, 1662",
+  "kind": "Painting",
+  "annotated": "Holes filled \u00b7 press V for diffusion, C for patch copy, F for simple fill",
+  "blurb": "Back wall and foreground objects fixed by hand, then the hidden parts of the corridor filled by diffusion and patch copying.",
+  "width": 580,
+  "height": 1200,
+  "input": "../scenes/hoogstraten_corridor_completion/input.jpg",
+  "thumb": "thumbs/hoogstraten_corridor_completion.jpg",
+  "annotation": null,
+  "views": [],
+  "sweep": null,
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "3"
+   ],
+   [
+    "Depth",
+    "34.7 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "3.3 \u00d7 6.2 m"
+   ]
+  ]
+ },
+ {
+  "id": "vermeer_music_lesson_completion",
+  "title": "The Music Lesson, holes filled",
+  "medium": "Johannes Vermeer, c. 1662\u201365",
+  "kind": "Painting",
+  "annotated": "Holes filled \u00b7 press V for diffusion, C for patch copy, F for simple fill",
+  "blurb": "Floor and walls filled by diffusion; the ceiling keeps the simple fill (the safety checker flagged it).",
+  "width": 1043,
+  "height": 1200,
+  "input": "../scenes/vermeer_music_lesson_completion/input.jpg",
+  "thumb": "thumbs/vermeer_music_lesson_completion.jpg",
+  "annotation": null,
+  "views": [],
+  "sweep": null,
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Depth",
+    "6.8 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "2.9 \u00d7 3.4 m"
+   ]
+  ]
+ },
+ {
+  "id": "night_cafe_completion",
+  "title": "The Night Caf\u00e9, holes filled",
+  "medium": "Vincent van Gogh, 1888",
+  "kind": "Painting",
+  "annotated": "Holes filled \u00b7 press V for diffusion, C for patch copy, F for simple fill",
+  "blurb": "Room set by hand (Gautam's branch), objects re-cut with SAM box prompts, then floor, ceiling and side walls filled by diffusion.",
+  "width": 1280,
+  "height": 1010,
+  "input": "../scenes/night_cafe_completion/input.jpg",
+  "thumb": "thumbs/night_cafe_completion.jpg",
+  "annotation": null,
+  "views": [],
+  "sweep": null,
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Depth",
+    "25.9 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "23.5 \u00d7 9.8 m"
+   ]
+  ]
+ },
+ {
+  "id": "van_gogh_bedroom_completion",
+  "title": "The Bedroom, holes filled",
+  "medium": "Vincent van Gogh, 1888\u201389",
+  "kind": "Painting",
+  "annotated": "Holes filled \u00b7 press V for diffusion, C for patch copy, F for simple fill",
+  "blurb": "Room set by hand (Gautam's branch), the bed cut out as one piece, walls filled by diffusion; the floor keeps the simple fill.",
+  "width": 1280,
+  "height": 1016,
+  "input": "../scenes/van_gogh_bedroom_completion/input.jpg",
+  "thumb": "thumbs/van_gogh_bedroom_completion.jpg",
+  "annotation": null,
+  "views": [],
+  "sweep": null,
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Depth",
+    "11.0 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "6.7 \u00d7 5.9 m"
+   ]
+  ]
+ },
+ {
+  "id": "de_hooch_linen",
+  "title": "Interior with Women beside a Linen Chest",
+  "medium": "Pieter de Hooch, 1663",
+  "kind": "Painting",
+  "annotated": "Automatic",
+  "blurb": "Found with no hand input: the two women, the basket and the child stand up as cutouts, and the doorway at the right opens onto the street.",
+  "width": 1200,
+  "height": 1115,
+  "input": "../scenes/de_hooch_linen/input.jpg",
+  "thumb": "thumbs/de_hooch_linen.jpg",
+  "annotation": "../outputs/de_hooch_linen/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/de_hooch_linen/original_holes.jpg",
+    "filled": "../outputs/de_hooch_linen/original_filled.jpg"
+   },
+   {
+    "label": "0.3 m left",
+    "holes": "../outputs/de_hooch_linen/left_0.3m_holes.jpg",
+    "filled": "../outputs/de_hooch_linen/left_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m right",
+    "holes": "../outputs/de_hooch_linen/right_0.3m_holes.jpg",
+    "filled": "../outputs/de_hooch_linen/right_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m up",
+    "holes": "../outputs/de_hooch_linen/up_0.3m_holes.jpg",
+    "filled": "../outputs/de_hooch_linen/up_0.3m_filled.jpg"
+   },
+   {
+    "label": "1.5 m forward",
+    "holes": "../outputs/de_hooch_linen/forward_1.5m_holes.jpg",
+    "filled": "../outputs/de_hooch_linen/forward_1.5m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/de_hooch_linen/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Cutouts",
+    "7"
+   ],
+   [
+    "Depth",
+    "5.4 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "4.7 \u00d7 4.3 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "durer_st_jerome",
+  "title": "Saint Jerome in His Study",
+  "medium": "Albrecht D\u00fcrer, 1514 \u00b7 engraving",
+  "kind": "Painting",
+  "annotated": "Automatic",
+  "blurb": "Found with no hand input. The vanishing point sits far to the right of center, and the engraving's fine hatching doesn't throw off the line search.",
+  "width": 919,
+  "height": 1200,
+  "input": "../scenes/durer_st_jerome/input.jpg",
+  "thumb": "thumbs/durer_st_jerome.jpg",
+  "annotation": "../outputs/durer_st_jerome/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/durer_st_jerome/original_holes.jpg",
+    "filled": "../outputs/durer_st_jerome/original_filled.jpg"
+   },
+   {
+    "label": "0.3 m left",
+    "holes": "../outputs/durer_st_jerome/left_0.3m_holes.jpg",
+    "filled": "../outputs/durer_st_jerome/left_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m right",
+    "holes": "../outputs/durer_st_jerome/right_0.3m_holes.jpg",
+    "filled": "../outputs/durer_st_jerome/right_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m up",
+    "holes": "../outputs/durer_st_jerome/up_0.3m_holes.jpg",
+    "filled": "../outputs/durer_st_jerome/up_0.3m_filled.jpg"
+   },
+   {
+    "label": "1.5 m forward",
+    "holes": "../outputs/durer_st_jerome/forward_1.5m_holes.jpg",
+    "filled": "../outputs/durer_st_jerome/forward_1.5m_filled.jpg"
+   },
+   {
+    "label": "9 m forward",
+    "holes": "../outputs/durer_st_jerome/through_door_9m_holes.jpg",
+    "filled": "../outputs/durer_st_jerome/through_door_9m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/durer_st_jerome/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "4"
+   ],
+   [
+    "Pipes",
+    "2"
+   ],
+   [
+    "Cutouts",
+    "6"
+   ],
+   [
+    "Depth",
+    "30.1 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "8.6 \u00d7 10.9 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "annunciation_crivelli",
+  "title": "The Annunciation, with Saint Emidius",
+  "medium": "Carlo Crivelli, 1486",
+  "kind": "Painting",
+  "annotated": "Automatic",
+  "blurb": "A street rather than a room, found with no hand input: the street is the box, and its far arch is the back wall.",
+  "width": 851,
+  "height": 1200,
+  "input": "../scenes/annunciation_crivelli/input.jpg",
+  "thumb": "thumbs/annunciation_crivelli.jpg",
+  "annotation": "../outputs/annunciation_crivelli/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/annunciation_crivelli/original_holes.jpg",
+    "filled": "../outputs/annunciation_crivelli/original_filled.jpg"
+   },
+   {
+    "label": "0.3 m left",
+    "holes": "../outputs/annunciation_crivelli/left_0.3m_holes.jpg",
+    "filled": "../outputs/annunciation_crivelli/left_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m right",
+    "holes": "../outputs/annunciation_crivelli/right_0.3m_holes.jpg",
+    "filled": "../outputs/annunciation_crivelli/right_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m up",
+    "holes": "../outputs/annunciation_crivelli/up_0.3m_holes.jpg",
+    "filled": "../outputs/annunciation_crivelli/up_0.3m_filled.jpg"
+   },
+   {
+    "label": "1.5 m forward",
+    "holes": "../outputs/annunciation_crivelli/forward_1.5m_holes.jpg",
+    "filled": "../outputs/annunciation_crivelli/forward_1.5m_filled.jpg"
+   },
+   {
+    "label": "9 m forward",
+    "holes": "../outputs/annunciation_crivelli/through_door_9m_holes.jpg",
+    "filled": "../outputs/annunciation_crivelli/through_door_9m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/annunciation_crivelli/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "4"
+   ],
+   [
+    "Round solids",
+    "2"
+   ],
+   [
+    "Pipes",
+    "2"
+   ],
+   [
+    "Cutouts",
+    "5"
+   ],
+   [
+    "Depth",
+    "37.6 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "2.9 \u00d7 6.8 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "flagellation",
+  "title": "The Flagellation of Christ",
+  "medium": "Piero della Francesca, c. 1455\u201360",
+  "kind": "Painting",
+  "annotated": "Automatic",
+  "blurb": "Found with no hand input. Piero's loggia is a carefully constructed perspective space, and the back wall lands around Christ at the column.",
+  "width": 1200,
+  "height": 873,
+  "input": "../scenes/flagellation/input.jpg",
+  "thumb": "thumbs/flagellation.jpg",
+  "annotation": "../outputs/flagellation/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/flagellation/original_holes.jpg",
+    "filled": "../outputs/flagellation/original_filled.jpg"
+   },
+   {
+    "label": "0.3 m left",
+    "holes": "../outputs/flagellation/left_0.3m_holes.jpg",
+    "filled": "../outputs/flagellation/left_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m right",
+    "holes": "../outputs/flagellation/right_0.3m_holes.jpg",
+    "filled": "../outputs/flagellation/right_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m up",
+    "holes": "../outputs/flagellation/up_0.3m_holes.jpg",
+    "filled": "../outputs/flagellation/up_0.3m_filled.jpg"
+   },
+   {
+    "label": "1.5 m forward",
+    "holes": "../outputs/flagellation/forward_1.5m_holes.jpg",
+    "filled": "../outputs/flagellation/forward_1.5m_filled.jpg"
+   },
+   {
+    "label": "9 m forward",
+    "holes": "../outputs/flagellation/through_door_9m_holes.jpg",
+    "filled": "../outputs/flagellation/through_door_9m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/flagellation/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "3"
+   ],
+   [
+    "Round solids",
+    "3"
+   ],
+   [
+    "Wall boxes",
+    "1"
+   ],
+   [
+    "Pipes",
+    "1"
+   ],
+   [
+    "Depth",
+    "113.7 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "11.1 \u00d7 10.5 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "caillebotte_floor_scrapers",
+  "title": "The Floor Scrapers",
+  "medium": "Gustave Caillebotte, 1875",
+  "kind": "Painting",
+  "annotated": "Automatic",
+  "blurb": "Found with no hand input, despite the steep downward view: the horizon is near the top of the canvas.",
+  "width": 1200,
+  "height": 843,
+  "input": "../scenes/caillebotte_floor_scrapers/input.jpg",
+  "thumb": "thumbs/caillebotte_floor_scrapers.jpg",
+  "annotation": "../outputs/caillebotte_floor_scrapers/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/caillebotte_floor_scrapers/original_holes.jpg",
+    "filled": "../outputs/caillebotte_floor_scrapers/original_filled.jpg"
+   },
+   {
+    "label": "0.3 m left",
+    "holes": "../outputs/caillebotte_floor_scrapers/left_0.3m_holes.jpg",
+    "filled": "../outputs/caillebotte_floor_scrapers/left_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m right",
+    "holes": "../outputs/caillebotte_floor_scrapers/right_0.3m_holes.jpg",
+    "filled": "../outputs/caillebotte_floor_scrapers/right_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m up",
+    "holes": "../outputs/caillebotte_floor_scrapers/up_0.3m_holes.jpg",
+    "filled": "../outputs/caillebotte_floor_scrapers/up_0.3m_filled.jpg"
+   },
+   {
+    "label": "1.5 m forward",
+    "holes": "../outputs/caillebotte_floor_scrapers/forward_1.5m_holes.jpg",
+    "filled": "../outputs/caillebotte_floor_scrapers/forward_1.5m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/caillebotte_floor_scrapers/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Cutouts",
+    "2"
+   ],
+   [
+    "Depth",
+    "6.4 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "2.2 \u00d7 1.6 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "st_ursula",
+  "title": "The Dream of Saint Ursula",
+  "medium": "Vittore Carpaccio, 1495",
+  "kind": "Painting",
+  "annotated": "Back wall fixed by hand",
+  "blurb": "Carpaccio again, a bedroom this time. The vanishing point is near the right edge, which is why the left wall looks so large. The automatic search picked the wrong back wall here, so the vanishing point and back-wall corners were set by hand (configs/hand_fixes.json); objects and cutouts were then re-detected automatically.",
+  "width": 1164,
+  "height": 1200,
+  "input": "../scenes/st_ursula/input.jpg",
+  "thumb": "thumbs/st_ursula.jpg",
+  "annotation": "../outputs/st_ursula/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/st_ursula/original_holes.jpg",
+    "filled": "../outputs/st_ursula/original_filled.jpg"
+   },
+   {
+    "label": "0.3 m left",
+    "holes": "../outputs/st_ursula/left_0.3m_holes.jpg",
+    "filled": "../outputs/st_ursula/left_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m right",
+    "holes": "../outputs/st_ursula/right_0.3m_holes.jpg",
+    "filled": "../outputs/st_ursula/right_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m up",
+    "holes": "../outputs/st_ursula/up_0.3m_holes.jpg",
+    "filled": "../outputs/st_ursula/up_0.3m_filled.jpg"
+   },
+   {
+    "label": "1.5 m forward",
+    "holes": "../outputs/st_ursula/forward_1.5m_holes.jpg",
+    "filled": "../outputs/st_ursula/forward_1.5m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/st_ursula/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Round solids",
+    "1"
+   ],
+   [
+    "Wall boxes",
+    "1"
+   ],
+   [
+    "Cutouts",
+    "5"
+   ],
+   [
+    "Depth",
+    "3.9 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "3.4 \u00d7 3.2 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "hammershoi_open_doors",
+  "title": "Open Doors",
+  "medium": "Vilhelm Hammersh\u00f8i, 1905",
+  "kind": "Painting",
+  "annotated": "Back wall fixed by hand",
+  "blurb": "A wall seen straight on, with a deeper box through the doorway into the next room. The automatic search picked the wrong back wall here, so the vanishing point and back-wall corners were set by hand (configs/hand_fixes.json); objects and cutouts were then re-detected automatically.",
+  "width": 1200,
+  "height": 1016,
+  "input": "../scenes/hammershoi_open_doors/input.jpg",
+  "thumb": "thumbs/hammershoi_open_doors.jpg",
+  "annotation": "../outputs/hammershoi_open_doors/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/hammershoi_open_doors/original_holes.jpg",
+    "filled": "../outputs/hammershoi_open_doors/original_filled.jpg"
+   },
+   {
+    "label": "0.3 m left",
+    "holes": "../outputs/hammershoi_open_doors/left_0.3m_holes.jpg",
+    "filled": "../outputs/hammershoi_open_doors/left_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m right",
+    "holes": "../outputs/hammershoi_open_doors/right_0.3m_holes.jpg",
+    "filled": "../outputs/hammershoi_open_doors/right_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m up",
+    "holes": "../outputs/hammershoi_open_doors/up_0.3m_holes.jpg",
+    "filled": "../outputs/hammershoi_open_doors/up_0.3m_filled.jpg"
+   },
+   {
+    "label": "1.5 m forward",
+    "holes": "../outputs/hammershoi_open_doors/forward_1.5m_holes.jpg",
+    "filled": "../outputs/hammershoi_open_doors/forward_1.5m_filled.jpg"
+   },
+   {
+    "label": "9 m forward",
+    "holes": "../outputs/hammershoi_open_doors/through_door_9m_holes.jpg",
+    "filled": "../outputs/hammershoi_open_doors/through_door_9m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/hammershoi_open_doors/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "2"
+   ],
+   [
+    "Wall boxes",
+    "1"
+   ],
+   [
+    "Cutouts",
+    "3"
+   ],
+   [
+    "Depth",
+    "8.9 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "5.5 \u00d7 3.1 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "hammershoi_strandgade",
+  "title": "Interior, Strandgade 30",
+  "medium": "Vilhelm Hammersh\u00f8i, 1900",
+  "kind": "Painting",
+  "annotated": "Back wall fixed by hand",
+  "blurb": "A wall seen straight on; the reading woman stands up in front of it. The automatic search picked the wrong back wall here, so the vanishing point and back-wall corners were set by hand (configs/hand_fixes.json); objects and cutouts were then re-detected automatically.",
+  "width": 1027,
+  "height": 1200,
+  "input": "../scenes/hammershoi_strandgade/input.jpg",
+  "thumb": "thumbs/hammershoi_strandgade.jpg",
+  "annotation": "../outputs/hammershoi_strandgade/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/hammershoi_strandgade/original_holes.jpg",
+    "filled": "../outputs/hammershoi_strandgade/original_filled.jpg"
+   },
+   {
+    "label": "0.3 m left",
+    "holes": "../outputs/hammershoi_strandgade/left_0.3m_holes.jpg",
+    "filled": "../outputs/hammershoi_strandgade/left_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m right",
+    "holes": "../outputs/hammershoi_strandgade/right_0.3m_holes.jpg",
+    "filled": "../outputs/hammershoi_strandgade/right_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m up",
+    "holes": "../outputs/hammershoi_strandgade/up_0.3m_holes.jpg",
+    "filled": "../outputs/hammershoi_strandgade/up_0.3m_filled.jpg"
+   },
+   {
+    "label": "1.5 m forward",
+    "holes": "../outputs/hammershoi_strandgade/forward_1.5m_holes.jpg",
+    "filled": "../outputs/hammershoi_strandgade/forward_1.5m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/hammershoi_strandgade/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Cutouts",
+    "1"
+   ],
+   [
+    "Depth",
+    "3.1 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "3.7 \u00d7 3.2 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "antonello_st_jerome",
+  "title": "Saint Jerome in His Study",
+  "medium": "Antonello da Messina, c. 1475",
+  "kind": "Painting",
+  "annotated": "Back wall fixed by hand",
+  "blurb": "A study built inside a large hall, seen through a stone arch. The horizon is low, found from the spacing of the floor tiles. The automatic search picked the wrong back wall here, so the vanishing point and back-wall corners were set by hand (configs/hand_fixes.json); objects and cutouts were then re-detected automatically.",
+  "width": 946,
+  "height": 1200,
+  "input": "../scenes/antonello_st_jerome/input.jpg",
+  "thumb": "thumbs/antonello_st_jerome.jpg",
+  "annotation": "../outputs/antonello_st_jerome/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/antonello_st_jerome/original_holes.jpg",
+    "filled": "../outputs/antonello_st_jerome/original_filled.jpg"
+   },
+   {
+    "label": "0.3 m left",
+    "holes": "../outputs/antonello_st_jerome/left_0.3m_holes.jpg",
+    "filled": "../outputs/antonello_st_jerome/left_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m right",
+    "holes": "../outputs/antonello_st_jerome/right_0.3m_holes.jpg",
+    "filled": "../outputs/antonello_st_jerome/right_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m up",
+    "holes": "../outputs/antonello_st_jerome/up_0.3m_holes.jpg",
+    "filled": "../outputs/antonello_st_jerome/up_0.3m_filled.jpg"
+   },
+   {
+    "label": "1.5 m forward",
+    "holes": "../outputs/antonello_st_jerome/forward_1.5m_holes.jpg",
+    "filled": "../outputs/antonello_st_jerome/forward_1.5m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/antonello_st_jerome/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Cutouts",
+    "2"
+   ],
+   [
+    "Depth",
+    "34.7 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "14.4 \u00d7 24.4 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "van_gogh_bedroom",
+  "title": "The Bedroom",
+  "medium": "Vincent van Gogh, 1888\u201389",
+  "kind": "Painting",
+  "annotated": "Back wall fixed by hand",
+  "blurb": "Van Gogh's room is not rectangular and its perspective is deliberately skewed, so the box is only an approximation. The automatic search picked the wrong back wall here, so the vanishing point and back-wall corners were set by hand (configs/hand_fixes.json); objects and cutouts were then re-detected automatically.",
+  "width": 1200,
+  "height": 938,
+  "input": "../scenes/van_gogh_bedroom/input.jpg",
+  "thumb": "thumbs/van_gogh_bedroom.jpg",
+  "annotation": "../outputs/van_gogh_bedroom/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/van_gogh_bedroom/original_holes.jpg",
+    "filled": "../outputs/van_gogh_bedroom/original_filled.jpg"
+   },
+   {
+    "label": "0.3 m left",
+    "holes": "../outputs/van_gogh_bedroom/left_0.3m_holes.jpg",
+    "filled": "../outputs/van_gogh_bedroom/left_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m right",
+    "holes": "../outputs/van_gogh_bedroom/right_0.3m_holes.jpg",
+    "filled": "../outputs/van_gogh_bedroom/right_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m up",
+    "holes": "../outputs/van_gogh_bedroom/up_0.3m_holes.jpg",
+    "filled": "../outputs/van_gogh_bedroom/up_0.3m_filled.jpg"
+   },
+   {
+    "label": "1.5 m forward",
+    "holes": "../outputs/van_gogh_bedroom/forward_1.5m_holes.jpg",
+    "filled": "../outputs/van_gogh_bedroom/forward_1.5m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/van_gogh_bedroom/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Cutouts",
+    "4"
+   ],
+   [
+    "Depth",
+    "5.4 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "6.0 \u00d7 3.3 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "carpaccio_birth_virgin",
+  "title": "The Birth of the Virgin",
+  "medium": "Vittore Carpaccio, c. 1504\u201308",
+  "kind": "Painting",
+  "annotated": "Back wall fixed by hand",
+  "blurb": "The ceiling beams converge far to the left. The automatic search picked the wrong back wall here, so the vanishing point and back-wall corners were set by hand (configs/hand_fixes.json); objects and cutouts were then re-detected automatically.",
+  "width": 857,
+  "height": 860,
+  "input": "../scenes/carpaccio_birth_virgin/input.jpg",
+  "thumb": "thumbs/carpaccio_birth_virgin.jpg",
+  "annotation": "../outputs/carpaccio_birth_virgin/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/carpaccio_birth_virgin/original_holes.jpg",
+    "filled": "../outputs/carpaccio_birth_virgin/original_filled.jpg"
+   },
+   {
+    "label": "0.3 m left",
+    "holes": "../outputs/carpaccio_birth_virgin/left_0.3m_holes.jpg",
+    "filled": "../outputs/carpaccio_birth_virgin/left_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m right",
+    "holes": "../outputs/carpaccio_birth_virgin/right_0.3m_holes.jpg",
+    "filled": "../outputs/carpaccio_birth_virgin/right_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m up",
+    "holes": "../outputs/carpaccio_birth_virgin/up_0.3m_holes.jpg",
+    "filled": "../outputs/carpaccio_birth_virgin/up_0.3m_filled.jpg"
+   },
+   {
+    "label": "1.5 m forward",
+    "holes": "../outputs/carpaccio_birth_virgin/forward_1.5m_holes.jpg",
+    "filled": "../outputs/carpaccio_birth_virgin/forward_1.5m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/carpaccio_birth_virgin/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Round solids",
+    "1"
+   ],
+   [
+    "Pipes",
+    "3"
+   ],
+   [
+    "Cutouts",
+    "5"
+   ],
+   [
+    "Depth",
+    "3.7 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "5.1 \u00d7 2.7 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "vermeer_music_lesson",
+  "title": "The Music Lesson",
+  "medium": "Johannes Vermeer, c. 1662\u201365",
+  "kind": "Painting",
+  "annotated": "Back wall fixed by hand",
+  "blurb": "The vanishing point lands on the woman's sleeve, where Vermeer's pinhole has been found; the back wall was set by hand and the figures and carpeted table cut out with SAM box prompts. The automatic search picked the wrong back wall here, so the vanishing point and back-wall corners were set by hand (configs/hand_fixes.json); objects and cutouts were then re-detected automatically.",
+  "width": 1043,
+  "height": 1200,
+  "input": "../scenes/vermeer_music_lesson/input.jpg",
+  "thumb": "thumbs/vermeer_music_lesson.jpg",
+  "annotation": "../outputs/vermeer_music_lesson/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/vermeer_music_lesson/original_holes.jpg",
+    "filled": "../outputs/vermeer_music_lesson/original_filled.jpg"
+   },
+   {
+    "label": "0.3 m left",
+    "holes": "../outputs/vermeer_music_lesson/left_0.3m_holes.jpg",
+    "filled": "../outputs/vermeer_music_lesson/left_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m right",
+    "holes": "../outputs/vermeer_music_lesson/right_0.3m_holes.jpg",
+    "filled": "../outputs/vermeer_music_lesson/right_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m up",
+    "holes": "../outputs/vermeer_music_lesson/up_0.3m_holes.jpg",
+    "filled": "../outputs/vermeer_music_lesson/up_0.3m_filled.jpg"
+   },
+   {
+    "label": "1.5 m forward",
+    "holes": "../outputs/vermeer_music_lesson/forward_1.5m_holes.jpg",
+    "filled": "../outputs/vermeer_music_lesson/forward_1.5m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/vermeer_music_lesson/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Round solids",
+    "3"
+   ],
+   [
+    "Cutouts",
+    "3"
+   ],
+   [
+    "Depth",
+    "6.8 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "2.9 \u00d7 3.4 m"
+   ],
+   [
+    "Lens",
+    "41 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "hoogstraten_corridor",
+  "title": "View of a Corridor",
+  "medium": "Samuel van Hoogstraten, 1662",
+  "kind": "Painting",
+  "annotated": "Back wall fixed by hand",
+  "blurb": "A trompe-l'oeil corridor: the near room, then two deeper boxes through the doorways. The automatic search picked the wrong back wall here, so the vanishing point and back-wall corners were set by hand (configs/hand_fixes.json); objects and cutouts were then re-detected automatically.",
+  "width": 580,
+  "height": 1200,
+  "input": "../scenes/hoogstraten_corridor/input.jpg",
+  "thumb": "thumbs/hoogstraten_corridor.jpg",
+  "annotation": "../outputs/hoogstraten_corridor/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/hoogstraten_corridor/original_holes.jpg",
+    "filled": "../outputs/hoogstraten_corridor/original_filled.jpg"
+   },
+   {
+    "label": "0.3 m left",
+    "holes": "../outputs/hoogstraten_corridor/left_0.3m_holes.jpg",
+    "filled": "../outputs/hoogstraten_corridor/left_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m right",
+    "holes": "../outputs/hoogstraten_corridor/right_0.3m_holes.jpg",
+    "filled": "../outputs/hoogstraten_corridor/right_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m up",
+    "holes": "../outputs/hoogstraten_corridor/up_0.3m_holes.jpg",
+    "filled": "../outputs/hoogstraten_corridor/up_0.3m_filled.jpg"
+   },
+   {
+    "label": "1.5 m forward",
+    "holes": "../outputs/hoogstraten_corridor/forward_1.5m_holes.jpg",
+    "filled": "../outputs/hoogstraten_corridor/forward_1.5m_filled.jpg"
+   },
+   {
+    "label": "9 m forward",
+    "holes": "../outputs/hoogstraten_corridor/through_door_9m_holes.jpg",
+    "filled": "../outputs/hoogstraten_corridor/through_door_9m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/hoogstraten_corridor/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "3"
+   ],
+   [
+    "Round solids",
+    "2"
+   ],
+   [
+    "Wall boxes",
+    "2"
+   ],
+   [
+    "Cutouts",
+    "5"
+   ],
+   [
+    "Depth",
+    "34.7 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "3.3 \u00d7 6.2 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
   "id": "hallway_auto",
   "title": "Hallway",
   "medium": "iPhone photograph",
@@ -309,11 +1402,109 @@
   ]
  },
  {
+  "id": "hallway_clean_completion",
+  "title": "Hallway, holes filled",
+  "medium": "iPhone photograph",
+  "kind": "Photograph",
+  "annotated": "Holes filled \u00b7 press V for diffusion, C for patch copy, F for simple fill",
+  "blurb": "The automatic hallway with hose and tag masks cleaned up, then the first room's walls, floor and ceiling filled by diffusion and by patch copying.",
+  "width": 1200,
+  "height": 1600,
+  "input": "../scenes/hallway_clean_completion/input.jpg",
+  "thumb": "thumbs/hallway_clean_completion.jpg",
+  "annotation": null,
+  "views": [],
+  "sweep": null,
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "4"
+   ],
+   [
+    "Pipes",
+    "6"
+   ],
+   [
+    "Depth",
+    "42.3 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "2.6 \u00d7 2.7 m"
+   ]
+  ]
+ },
+ {
+  "id": "hallway_auto_completion",
+  "title": "Hallway, holes filled (raw masks)",
+  "medium": "iPhone photograph",
+  "kind": "Photograph",
+  "annotated": "Holes filled \u00b7 press V for diffusion, C for patch copy, F for simple fill",
+  "blurb": "",
+  "width": 1200,
+  "height": 1600,
+  "input": "../scenes/hallway_auto_completion/input.jpg",
+  "thumb": "thumbs/hallway_auto_completion.jpg",
+  "annotation": null,
+  "views": [],
+  "sweep": null,
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "4"
+   ],
+   [
+    "Pipes",
+    "6"
+   ],
+   [
+    "Depth",
+    "42.3 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "2.6 \u00d7 2.7 m"
+   ]
+  ]
+ },
+ {
+  "id": "hallway_diffusion",
+  "title": "Hallway by hand, diffusion fill",
+  "medium": "iPhone photograph",
+  "kind": "Photograph",
+  "annotated": "Holes filled \u00b7 press V for diffusion, C for patch copy, F for simple fill",
+  "blurb": "",
+  "width": 1200,
+  "height": 1600,
+  "input": "../scenes/hallway_diffusion/input.jpg",
+  "thumb": "thumbs/hallway_diffusion.jpg",
+  "annotation": null,
+  "views": [],
+  "sweep": null,
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "7"
+   ],
+   [
+    "Depth",
+    "48.7 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "2.6 \u00d7 2.8 m"
+   ]
+  ]
+ },
+ {
   "id": "hallway_auto_clean",
-  "title": "Hallway auto clean",
-  "medium": "",
-  "kind": "Scene",
-  "annotated": "",
+  "title": "Hallway, cleaned masks",
+  "medium": "iPhone photograph",
+  "kind": "Photograph",
+  "annotated": "Automatic + hand-traced accessory masks",
   "blurb": "",
   "width": 1200,
   "height": 1600,
@@ -359,117 +1550,45 @@
   ]
  },
  {
-  "id": "hallway_auto_completion",
-  "title": "Hallway auto completion",
-  "medium": "",
-  "kind": "Scene",
-  "annotated": "",
-  "blurb": "",
-  "width": 1200,
-  "height": 1600,
-  "input": "../scenes/hallway_auto_completion/input.jpg",
-  "thumb": "thumbs/hallway_auto_completion.jpg",
-  "annotation": null,
-  "views": [],
-  "sweep": null,
-  "figures": [],
-  "stats": [
-   [
-    "Room boxes",
-    "4"
-   ],
-   [
-    "Pipes",
-    "6"
-   ],
-   [
-    "Depth",
-    "42.3 m"
-   ],
-   [
-    "Width \u00d7 height",
-    "2.6 \u00d7 2.7 m"
-   ]
-  ]
- },
- {
-  "id": "hallway_clean_completion",
-  "title": "Hallway clean completion",
-  "medium": "",
-  "kind": "Scene",
-  "annotated": "",
-  "blurb": "",
-  "width": 1200,
-  "height": 1600,
-  "input": "../scenes/hallway_clean_completion/input.jpg",
-  "thumb": "thumbs/hallway_clean_completion.jpg",
-  "annotation": null,
-  "views": [],
-  "sweep": null,
-  "figures": [],
-  "stats": [
-   [
-    "Room boxes",
-    "4"
-   ],
-   [
-    "Pipes",
-    "6"
-   ],
-   [
-    "Depth",
-    "42.3 m"
-   ],
-   [
-    "Width \u00d7 height",
-    "2.6 \u00d7 2.7 m"
-   ]
-  ]
- },
- {
-  "id": "hallway_diffusion",
-  "title": "Hallway diffusion",
-  "medium": "",
-  "kind": "Scene",
-  "annotated": "",
-  "blurb": "",
-  "width": 1200,
-  "height": 1600,
-  "input": "../scenes/hallway_diffusion/input.jpg",
-  "thumb": "thumbs/hallway_diffusion.jpg",
-  "annotation": null,
-  "views": [],
-  "sweep": null,
-  "figures": [],
-  "stats": [
-   [
-    "Room boxes",
-    "7"
-   ],
-   [
-    "Depth",
-    "48.7 m"
-   ],
-   [
-    "Width \u00d7 height",
-    "2.6 \u00d7 2.8 m"
-   ]
-  ]
- },
- {
-  "id": "st_augustine_completion",
-  "title": "St augustine completion",
-  "medium": "",
-  "kind": "Scene",
-  "annotated": "",
-  "blurb": "",
-  "width": 1200,
-  "height": 793,
-  "input": "../scenes/st_augustine_completion/input.jpg",
-  "thumb": "thumbs/st_augustine_completion.jpg",
-  "annotation": null,
-  "views": [],
-  "sweep": null,
+  "id": "las_meninas",
+  "title": "Las Meninas",
+  "medium": "Diego Vel\u00e1zquez, 1656",
+  "kind": "Painting",
+  "annotated": "Automatic \u00b7 poor fit",
+  "blurb": "The dark room defeats the edge search. Kept as a failure case: the automatic result doesn't match the painting's space, which a single box room can't represent well.",
+  "width": 1043,
+  "height": 1200,
+  "input": "../scenes/las_meninas/input.jpg",
+  "thumb": "thumbs/las_meninas.jpg",
+  "annotation": "../outputs/las_meninas/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/las_meninas/original_holes.jpg",
+    "filled": "../outputs/las_meninas/original_filled.jpg"
+   },
+   {
+    "label": "0.3 m left",
+    "holes": "../outputs/las_meninas/left_0.3m_holes.jpg",
+    "filled": "../outputs/las_meninas/left_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m right",
+    "holes": "../outputs/las_meninas/right_0.3m_holes.jpg",
+    "filled": "../outputs/las_meninas/right_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m up",
+    "holes": "../outputs/las_meninas/up_0.3m_holes.jpg",
+    "filled": "../outputs/las_meninas/up_0.3m_filled.jpg"
+   },
+   {
+    "label": "1.5 m forward",
+    "holes": "../outputs/las_meninas/forward_1.5m_holes.jpg",
+    "filled": "../outputs/las_meninas/forward_1.5m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/las_meninas/sweep.gif",
   "figures": [],
   "stats": [
    [
@@ -477,16 +1596,359 @@
     "1"
    ],
    [
-    "Pipes",
+    "Wall boxes",
+    "1"
+   ],
+   [
+    "Cutouts",
     "1"
    ],
    [
     "Depth",
-    "12.0 m"
+    "1.8 m"
    ],
    [
     "Width \u00d7 height",
-    "9.7 \u00d7 6.0 m"
+    "0.9 \u00d7 2.0 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "school_of_athens",
+  "title": "The School of Athens",
+  "medium": "Raphael, 1509\u201311",
+  "kind": "Painting",
+  "annotated": "Automatic \u00b7 poor fit",
+  "blurb": "The fresco's painted frame and vaults pull the search to the edge. Kept as a failure case: the automatic result doesn't match the painting's space, which a single box room can't represent well.",
+  "width": 1200,
+  "height": 931,
+  "input": "../scenes/school_of_athens/input.jpg",
+  "thumb": "thumbs/school_of_athens.jpg",
+  "annotation": "../outputs/school_of_athens/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/school_of_athens/original_holes.jpg",
+    "filled": "../outputs/school_of_athens/original_filled.jpg"
+   },
+   {
+    "label": "0.3 m left",
+    "holes": "../outputs/school_of_athens/left_0.3m_holes.jpg",
+    "filled": "../outputs/school_of_athens/left_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m right",
+    "holes": "../outputs/school_of_athens/right_0.3m_holes.jpg",
+    "filled": "../outputs/school_of_athens/right_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m up",
+    "holes": "../outputs/school_of_athens/up_0.3m_holes.jpg",
+    "filled": "../outputs/school_of_athens/up_0.3m_filled.jpg"
+   },
+   {
+    "label": "1.5 m forward",
+    "holes": "../outputs/school_of_athens/forward_1.5m_holes.jpg",
+    "filled": "../outputs/school_of_athens/forward_1.5m_filled.jpg"
+   },
+   {
+    "label": "9 m forward",
+    "holes": "../outputs/school_of_athens/through_door_9m_holes.jpg",
+    "filled": "../outputs/school_of_athens/through_door_9m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/school_of_athens/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "5"
+   ],
+   [
+    "Wall boxes",
+    "2"
+   ],
+   [
+    "Depth",
+    "8.8 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "0.4 \u00d7 1.7 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "arnolfini",
+  "title": "The Arnolfini Portrait",
+  "medium": "Jan van Eyck, 1434",
+  "kind": "Painting",
+  "annotated": "Automatic \u00b7 poor fit",
+  "blurb": "The figures fill the room, and van Eyck's perspective has several vanishing points. Kept as a failure case: the automatic result doesn't match the painting's space, which a single box room can't represent well.",
+  "width": 877,
+  "height": 1200,
+  "input": "../scenes/arnolfini/input.jpg",
+  "thumb": "thumbs/arnolfini.jpg",
+  "annotation": "../outputs/arnolfini/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/arnolfini/original_holes.jpg",
+    "filled": "../outputs/arnolfini/original_filled.jpg"
+   },
+   {
+    "label": "0.3 m left",
+    "holes": "../outputs/arnolfini/left_0.3m_holes.jpg",
+    "filled": "../outputs/arnolfini/left_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m right",
+    "holes": "../outputs/arnolfini/right_0.3m_holes.jpg",
+    "filled": "../outputs/arnolfini/right_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m up",
+    "holes": "../outputs/arnolfini/up_0.3m_holes.jpg",
+    "filled": "../outputs/arnolfini/up_0.3m_filled.jpg"
+   },
+   {
+    "label": "1.5 m forward",
+    "holes": "../outputs/arnolfini/forward_1.5m_holes.jpg",
+    "filled": "../outputs/arnolfini/forward_1.5m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/arnolfini/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Round solids",
+    "1"
+   ],
+   [
+    "Wall boxes",
+    "1"
+   ],
+   [
+    "Depth",
+    "26.8 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "16.8 \u00d7 27.1 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "van_gogh_night_cafe",
+  "title": "The Night Caf\u00e9",
+  "medium": "Vincent van Gogh, 1888",
+  "kind": "Painting",
+  "annotated": "Automatic \u00b7 poor fit",
+  "blurb": "Strong brushwork misleads the line search. Kept as a failure case: the automatic result doesn't match the painting's space, which a single box room can't represent well.",
+  "width": 1200,
+  "height": 948,
+  "input": "../scenes/van_gogh_night_cafe/input.jpg",
+  "thumb": "thumbs/van_gogh_night_cafe.jpg",
+  "annotation": "../outputs/van_gogh_night_cafe/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/van_gogh_night_cafe/original_holes.jpg",
+    "filled": "../outputs/van_gogh_night_cafe/original_filled.jpg"
+   },
+   {
+    "label": "0.3 m left",
+    "holes": "../outputs/van_gogh_night_cafe/left_0.3m_holes.jpg",
+    "filled": "../outputs/van_gogh_night_cafe/left_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m right",
+    "holes": "../outputs/van_gogh_night_cafe/right_0.3m_holes.jpg",
+    "filled": "../outputs/van_gogh_night_cafe/right_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m up",
+    "holes": "../outputs/van_gogh_night_cafe/up_0.3m_holes.jpg",
+    "filled": "../outputs/van_gogh_night_cafe/up_0.3m_filled.jpg"
+   },
+   {
+    "label": "1.5 m forward",
+    "holes": "../outputs/van_gogh_night_cafe/forward_1.5m_holes.jpg",
+    "filled": "../outputs/van_gogh_night_cafe/forward_1.5m_filled.jpg"
+   },
+   {
+    "label": "9 m forward",
+    "holes": "../outputs/van_gogh_night_cafe/through_door_9m_holes.jpg",
+    "filled": "../outputs/van_gogh_night_cafe/through_door_9m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/van_gogh_night_cafe/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "3"
+   ],
+   [
+    "Cutouts",
+    "3"
+   ],
+   [
+    "Depth",
+    "26.6 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "1.2 \u00d7 2.7 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "saenredam_bavo",
+  "title": "Interior of St Bavo, Haarlem",
+  "medium": "Pieter Saenredam",
+  "kind": "Painting",
+  "annotated": "Automatic \u00b7 poor fit",
+  "blurb": "A church nave with arcades is far from a box. Kept as a failure case: the automatic result doesn't match the painting's space, which a single box room can't represent well.",
+  "width": 1200,
+  "height": 966,
+  "input": "../scenes/saenredam_bavo/input.jpg",
+  "thumb": "thumbs/saenredam_bavo.jpg",
+  "annotation": "../outputs/saenredam_bavo/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/saenredam_bavo/original_holes.jpg",
+    "filled": "../outputs/saenredam_bavo/original_filled.jpg"
+   },
+   {
+    "label": "0.3 m left",
+    "holes": "../outputs/saenredam_bavo/left_0.3m_holes.jpg",
+    "filled": "../outputs/saenredam_bavo/left_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m right",
+    "holes": "../outputs/saenredam_bavo/right_0.3m_holes.jpg",
+    "filled": "../outputs/saenredam_bavo/right_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m up",
+    "holes": "../outputs/saenredam_bavo/up_0.3m_holes.jpg",
+    "filled": "../outputs/saenredam_bavo/up_0.3m_filled.jpg"
+   },
+   {
+    "label": "1.5 m forward",
+    "holes": "../outputs/saenredam_bavo/forward_1.5m_holes.jpg",
+    "filled": "../outputs/saenredam_bavo/forward_1.5m_filled.jpg"
+   },
+   {
+    "label": "9 m forward",
+    "holes": "../outputs/saenredam_bavo/through_door_9m_holes.jpg",
+    "filled": "../outputs/saenredam_bavo/through_door_9m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/saenredam_bavo/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "3"
+   ],
+   [
+    "Cutouts",
+    "1"
+   ],
+   [
+    "Depth",
+    "100.5 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "22.9 \u00d7 37.8 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
+   ]
+  ]
+ },
+ {
+  "id": "ideal_city_urbino",
+  "title": "The Ideal City",
+  "medium": "Anonymous, c. 1480\u201390, Urbino",
+  "kind": "Painting",
+  "annotated": "Automatic \u00b7 poor fit",
+  "blurb": "The vanishing point is right, but the piazza is open space, so the box is just a flat street front. Kept as a failure case: the automatic result doesn't match the painting's space, which a single box room can't represent well.",
+  "width": 1200,
+  "height": 356,
+  "input": "../scenes/ideal_city_urbino/input.jpg",
+  "thumb": "thumbs/ideal_city_urbino.jpg",
+  "annotation": "../outputs/ideal_city_urbino/annotation.jpg",
+  "views": [
+   {
+    "label": "Original camera",
+    "holes": "../outputs/ideal_city_urbino/original_holes.jpg",
+    "filled": "../outputs/ideal_city_urbino/original_filled.jpg"
+   },
+   {
+    "label": "0.3 m left",
+    "holes": "../outputs/ideal_city_urbino/left_0.3m_holes.jpg",
+    "filled": "../outputs/ideal_city_urbino/left_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m right",
+    "holes": "../outputs/ideal_city_urbino/right_0.3m_holes.jpg",
+    "filled": "../outputs/ideal_city_urbino/right_0.3m_filled.jpg"
+   },
+   {
+    "label": "0.3 m up",
+    "holes": "../outputs/ideal_city_urbino/up_0.3m_holes.jpg",
+    "filled": "../outputs/ideal_city_urbino/up_0.3m_filled.jpg"
+   },
+   {
+    "label": "1.5 m forward",
+    "holes": "../outputs/ideal_city_urbino/forward_1.5m_holes.jpg",
+    "filled": "../outputs/ideal_city_urbino/forward_1.5m_filled.jpg"
+   }
+  ],
+  "sweep": "../outputs/ideal_city_urbino/sweep.gif",
+  "figures": [],
+  "stats": [
+   [
+    "Room boxes",
+    "1"
+   ],
+   [
+    "Depth",
+    "20.8 m"
+   ],
+   [
+    "Width \u00d7 height",
+    "17.9 \u00d7 7.9 m"
+   ],
+   [
+    "Lens",
+    "26 mm equiv."
    ]
   ]
  }

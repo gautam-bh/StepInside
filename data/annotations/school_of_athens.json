@@ -1,0 +1,69 @@
+{
+  "image": "data/images/school_of_athens.jpg",
+  "vanishing_point": [
+    131.4,
+    153.3
+  ],
+  "back_wall": [
+    52.5,
+    108.5,
+    194.5,
+    674.5
+  ],
+  "focal_35mm": 26.0,
+  "camera_height": 1.6,
+  "segments": [
+    [
+      70.5,
+      114.5,
+      178.5,
+      646.5
+    ],
+    [
+      78.5,
+      122.5,
+      170.5,
+      582.5
+    ],
+    [
+      98.5,
+      130.5,
+      162.5,
+      542.5
+    ],
+    [
+      118.5,
+      138.5,
+      146.5,
+      310.5
+    ]
+  ],
+  "objects": [],
+  "solids": [],
+  "reliefs": [
+    {
+      "name": "relief1",
+      "wall": "right",
+      "contact": 687.0,
+      "front": 576.4,
+      "far": 545.0,
+      "span": [
+        292.5,
+        437.1
+      ]
+    },
+    {
+      "name": "relief2",
+      "wall": "right",
+      "contact": 1013.0,
+      "front": 1006.0,
+      "far": 963.0,
+      "span": [
+        433.7,
+        544.5
+      ]
+    }
+  ],
+  "tubes": [],
+  "foreground": []
+}

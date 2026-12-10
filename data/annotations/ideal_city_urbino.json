@@ -1,0 +1,21 @@
+{
+  "image": "data/images/ideal_city_urbino.jpg",
+  "vanishing_point": [
+    580.5,
+    273.7
+  ],
+  "back_wall": [
+    260.5,
+    12.5,
+    1008.5,
+    340.5
+  ],
+  "focal_35mm": 26.0,
+  "camera_height": 1.6,
+  "segments": [],
+  "objects": [],
+  "solids": [],
+  "reliefs": [],
+  "tubes": [],
+  "foreground": []
+}

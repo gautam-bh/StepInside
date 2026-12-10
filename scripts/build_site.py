@@ -88,6 +88,120 @@ EXAMPLES = {
     ),
 }
 
+# More paintings (images from Wikimedia Commons, see data/images/paintings_sources.json).
+# How each was annotated: "Automatic" (no hand input), "Back wall fixed by hand"
+# (VP and back-wall corners from configs/hand_fixes.json, everything else
+# re-detected automatically), or a failed automatic run kept for the record.
+AUTO = "Automatic"
+HAND = "Back wall fixed by hand"
+FAIL = "Automatic · poor fit"
+HAND_NOTE = (" The automatic search picked the wrong back wall here, so the vanishing point and back-wall corners "
+             "were set by hand (configs/hand_fixes.json); objects and cutouts were then re-detected automatically.")
+FAIL_NOTE = (" Kept as a failure case: the automatic result doesn't match the painting's space, which a single "
+             "box room can't represent well.")
+PAINTINGS = {
+    # name: (title, artist and date, annotated, blurb)
+    "de_hooch_linen": ("Interior with Women beside a Linen Chest", "Pieter de Hooch, 1663", AUTO,
+                       "Found with no hand input: the two women, the basket and the child stand up as cutouts, "
+                       "and the doorway at the right opens onto the street."),
+    "durer_st_jerome": ("Saint Jerome in His Study", "Albrecht Dürer, 1514 · engraving", AUTO,
+                        "Found with no hand input. The vanishing point sits far to the right of center, "
+                        "and the engraving's fine hatching doesn't throw off the line search."),
+    "annunciation_crivelli": ("The Annunciation, with Saint Emidius", "Carlo Crivelli, 1486", AUTO,
+                              "A street rather than a room, found with no hand input: the street is the box, "
+                              "and its far arch is the back wall."),
+    "flagellation": ("The Flagellation of Christ", "Piero della Francesca, c. 1455–60", AUTO,
+                     "Found with no hand input. Piero's loggia is a carefully constructed perspective space, "
+                     "and the back wall lands around Christ at the column."),
+    "caillebotte_floor_scrapers": ("The Floor Scrapers", "Gustave Caillebotte, 1875", AUTO,
+                                   "Found with no hand input, despite the steep downward view: the horizon is near "
+                                   "the top of the canvas."),
+    "st_ursula": ("The Dream of Saint Ursula", "Vittore Carpaccio, 1495", HAND,
+                  "Carpaccio again, a bedroom this time. The vanishing point is near the right edge, which is "
+                  "why the left wall looks so large." + HAND_NOTE),
+    "hammershoi_open_doors": ("Open Doors", "Vilhelm Hammershøi, 1905", HAND,
+                              "A wall seen straight on, with a deeper box through the doorway into the next room." + HAND_NOTE),
+    "hammershoi_strandgade": ("Interior, Strandgade 30", "Vilhelm Hammershøi, 1900", HAND,
+                              "A wall seen straight on; the reading woman stands up in front of it." + HAND_NOTE),
+    "antonello_st_jerome": ("Saint Jerome in His Study", "Antonello da Messina, c. 1475", HAND,
+                            "A study built inside a large hall, seen through a stone arch. The horizon is low, "
+                            "found from the spacing of the floor tiles." + HAND_NOTE),
+    "van_gogh_bedroom": ("The Bedroom", "Vincent van Gogh, 1888–89", HAND,
+                         "Van Gogh's room is not rectangular and its perspective is deliberately skewed, so the "
+                         "box is only an approximation." + HAND_NOTE),
+    "carpaccio_birth_virgin": ("The Birth of the Virgin", "Vittore Carpaccio, c. 1504–08", HAND,
+                               "The ceiling beams converge far to the left." + HAND_NOTE),
+    "vermeer_music_lesson": ("The Music Lesson", "Johannes Vermeer, c. 1662–65", HAND,
+                             "The vanishing point lands on the woman's sleeve, where Vermeer's pinhole has been "
+                             "found; the back wall was set by hand and the figures and carpeted table cut out "
+                             "with SAM box prompts." + HAND_NOTE),
+    "hoogstraten_corridor": ("View of a Corridor", "Samuel van Hoogstraten, 1662", HAND,
+                             "A trompe-l'oeil corridor: the near room, then two deeper boxes through the doorways." + HAND_NOTE),
+    "las_meninas": ("Las Meninas", "Diego Velázquez, 1656", FAIL, "The dark room defeats the edge search." + FAIL_NOTE),
+    "school_of_athens": ("The School of Athens", "Raphael, 1509–11", FAIL,
+                         "The fresco's painted frame and vaults pull the search to the edge." + FAIL_NOTE),
+    "arnolfini": ("The Arnolfini Portrait", "Jan van Eyck, 1434", FAIL,
+                  "The figures fill the room, and van Eyck's perspective has several vanishing points." + FAIL_NOTE),
+    "van_gogh_night_cafe": ("The Night Café", "Vincent van Gogh, 1888", FAIL, "Strong brushwork misleads the line search." + FAIL_NOTE),
+    "saenredam_bavo": ("Interior of St Bavo, Haarlem", "Pieter Saenredam", FAIL,
+                       "A church nave with arcades is far from a box." + FAIL_NOTE),
+    "ideal_city_urbino": ("The Ideal City", "Anonymous, c. 1480–90, Urbino", FAIL,
+                          "The vanishing point is right, but the piazza is open space, so the box is just a "
+                          "flat street front." + FAIL_NOTE),
+}
+_good = {k: v for k, v in PAINTINGS.items() if v[2] != FAIL}
+_fail = {k: v for k, v in PAINTINGS.items() if v[2] == FAIL}
+_entry = lambda t, m, a, b: dict(title=t, medium=m, kind="Painting", annotated=a, blurb=b)  # noqa: E731
+_fill = "Holes filled · press V for diffusion, C for patch copy, F for simple fill"
+COMPLETIONS = {
+    "st_augustine_completion": dict(title="Saint Augustine, holes filled", medium="Vittore Carpaccio, c. 1502",
+                                    kind="Painting", annotated=_fill,
+                                    blurb="The same painting with the hidden parts of five room surfaces filled: "
+                                          "Stable Diffusion inpainting and patch copying, compared with the simple fill. "
+                                          "Every original pixel is kept; only the holes are filled."),
+    "de_hooch_linen_completion": dict(title="de Hooch, holes filled", medium="Pieter de Hooch, 1663",
+                                      kind="Painting", annotated=_fill,
+                                      blurb="Back wall and foreground objects fixed by hand, then the hidden parts of "
+                                            "the room filled by diffusion and patch copying."),
+    "hoogstraten_corridor_completion": dict(title="Hoogstraten, holes filled", medium="Samuel van Hoogstraten, 1662",
+                                            kind="Painting", annotated=_fill,
+                                            blurb="Back wall and foreground objects fixed by hand, then the hidden "
+                                                  "parts of the corridor filled by diffusion and patch copying."),
+    "vermeer_music_lesson_completion": dict(title="The Music Lesson, holes filled", medium="Johannes Vermeer, c. 1662–65",
+                                           kind="Painting", annotated=_fill,
+                                           blurb="Floor and walls filled by diffusion; the ceiling keeps the simple "
+                                                 "fill (the safety checker flagged it)."),
+    "night_cafe_completion": dict(title="The Night Café, holes filled", medium="Vincent van Gogh, 1888",
+                                  kind="Painting", annotated=_fill,
+                                  blurb="Room set by hand (Gautam's branch), objects re-cut with SAM box prompts, "
+                                        "then floor, ceiling and side walls filled by diffusion."),
+    "van_gogh_bedroom_completion": dict(title="The Bedroom, holes filled", medium="Vincent van Gogh, 1888–89",
+                                        kind="Painting", annotated=_fill,
+                                        blurb="Room set by hand (Gautam's branch), the bed cut out as one piece, "
+                                              "walls filled by diffusion; the floor keeps the simple fill."),
+    "hallway_clean_completion": dict(title="Hallway, holes filled", medium="iPhone photograph", kind="Photograph",
+                                     annotated=_fill,
+                                     blurb="The automatic hallway with hose and tag masks cleaned up, then the first "
+                                           "room's walls, floor and ceiling filled by diffusion and by patch copying."),
+    "hallway_auto_completion": dict(title="Hallway, holes filled (raw masks)", medium="iPhone photograph",
+                                    kind="Photograph", annotated=_fill),
+    "hallway_diffusion": dict(title="Hallway by hand, diffusion fill", medium="iPhone photograph",
+                              kind="Photograph", annotated=_fill),
+    "hallway_auto_clean": dict(title="Hallway, cleaned masks", medium="iPhone photograph", kind="Photograph",
+                               annotated="Automatic + hand-traced accessory masks"),
+}
+EXAMPLES = ({"st_augustine": EXAMPLES["st_augustine"],
+             "st_augustine_completion": COMPLETIONS.pop("st_augustine_completion"),
+             "de_hooch_linen_completion": COMPLETIONS.pop("de_hooch_linen_completion"),
+             "hoogstraten_corridor_completion": COMPLETIONS.pop("hoogstraten_corridor_completion"),
+             "vermeer_music_lesson_completion": COMPLETIONS.pop("vermeer_music_lesson_completion"),
+             "night_cafe_completion": COMPLETIONS.pop("night_cafe_completion"),
+             "van_gogh_bedroom_completion": COMPLETIONS.pop("van_gogh_bedroom_completion")}
+            | {k: _entry(*v) for k, v in _good.items()}
+            | {k: v for k, v in EXAMPLES.items() if k != "st_augustine"}
+            | COMPLETIONS
+            | {k: _entry(*v) for k, v in _fail.items()})
+
 VIEWS = [  # (file stem, label) as written by scripts/render_views.py
     ("original", "Original camera"),
     ("left_0.3m", "0.3 m left"),

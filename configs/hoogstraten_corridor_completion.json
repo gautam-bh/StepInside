@@ -1,0 +1,23 @@
+{
+  "negative_prompt": "photograph, modern furniture, people, human figures, animals, text, watermark, distorted architecture, blurry",
+  "prompts": {
+    "s0_floor": "A flat overhead texture of a Dutch Golden Age painted floor, large black and white marble tiles in a checkerboard pattern, aged oil paint, continue the existing tile grid and straight lines.",
+    "s0_ceiling": "A flat rectified texture of a carved vaulted archway ceiling in a Dutch Golden Age painting, warm brown and gold plaster, aged oil paint.",
+    "s0_left": "A flat straight-on texture of a plain warm grey plastered wall in a Dutch Golden Age painting, empty uniform wall, aged oil paint, no objects.",
+    "s0_right": "A flat straight-on texture of a plain dark brown wooden paneled wall in a Dutch Golden Age painting, simple vertical boards, uniform, aged oil paint, no objects.",
+    "s1_left": "A flat straight-on texture of a dark wooden door frame and paneled wall in a Dutch Golden Age painting, aged oil paint.",
+    "s2_left": "A flat straight-on texture of a warm beige plastered wall with wooden trim in a distant Dutch Golden Age room, aged oil paint.",
+    "s2_right": "A flat straight-on texture of a warm beige plastered wall with wooden trim in a distant Dutch Golden Age room, aged oil paint."
+  },
+  "_note": "Surfaces in _skipped_prompts keep the push-pull fill: SD 1.5's safety checker flagged their output.",
+  "_skipped_prompts": {
+    "s0_back_right": "A flat straight-on texture of dark wooden paneling and a leaded glass window in a Dutch Golden Age painting, empty, aged oil paint.",
+    "s2_floor": "A flat overhead texture of red and white floor tiles in a distant Dutch Golden Age room, aged oil paint.",
+    "s2_ceiling": "A flat rectified texture of a plain warm plaster ceiling in a Dutch Golden Age painting, aged oil paint."
+  },
+  "negative_prompts": {
+    "s0_left": "photograph, modern furniture, people, human figures, animals, text, watermark, door, doorway, window, corridor, hallway, perspective, frame, furniture, blurry",
+    "s0_right": "photograph, modern furniture, people, human figures, animals, text, watermark, door, doorway, window, corridor, hallway, perspective, frame, furniture, blurry"
+  },
+  "_note_unseen_walls": "s0_left, s0_right: over 80% hidden in the painting; SD 1.5 invented windows/doors/scenery on every try, so the diffusion view uses the push-pull fill there."
+}

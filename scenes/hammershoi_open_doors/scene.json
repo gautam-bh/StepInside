@@ -1,0 +1,639 @@
+{
+  "image": "hammershoi_open_doors.jpg",
+  "width": 1200,
+  "height": 1016,
+  "focal": 866.6666666666666,
+  "principal": [
+    450,
+    340
+  ],
+  "boxes": [
+    {
+      "x": [
+        -2.0434285714285716,
+        3.4148571428571435
+      ],
+      "y": [
+        -1.6,
+        1.5405714285714287
+      ],
+      "z": [
+        -2.0512820512820515,
+        -3.961904761904762
+      ]
+    },
+    {
+      "x": [
+        -0.6193548387096776,
+        0.598709677419355
+      ],
+      "y": [
+        -1.6,
+        1.1251612903225807
+      ],
+      "z": [
+        -3.961904761904762,
+        -8.946236559139786
+      ]
+    }
+  ],
+  "planes": [
+    {
+      "name": "s0_floor",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_floor.png",
+      "hole_fraction": 0.378,
+      "corners": [
+        [
+          -2.04343,
+          -1.6,
+          -3.9619
+        ],
+        [
+          3.41486,
+          -1.6,
+          -3.9619
+        ],
+        [
+          3.41486,
+          -1.6,
+          -2.05128
+        ],
+        [
+          -2.04343,
+          -1.6,
+          -2.05128
+        ]
+      ],
+      "texture_filled": "s0_floor_filled.jpg"
+    },
+    {
+      "name": "s0_ceiling",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_ceiling.png",
+      "hole_fraction": 0.9796,
+      "corners": [
+        [
+          -2.04343,
+          1.54057,
+          -2.05128
+        ],
+        [
+          3.41486,
+          1.54057,
+          -2.05128
+        ],
+        [
+          3.41486,
+          1.54057,
+          -3.9619
+        ],
+        [
+          -2.04343,
+          1.54057,
+          -3.9619
+        ]
+      ],
+      "texture_filled": "s0_ceiling_filled.jpg"
+    },
+    {
+      "name": "s0_left",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_left.png",
+      "hole_fraction": 0.9855,
+      "corners": [
+        [
+          -2.04343,
+          1.54057,
+          -2.05128
+        ],
+        [
+          -2.04343,
+          1.54057,
+          -3.9619
+        ],
+        [
+          -2.04343,
+          -1.6,
+          -3.9619
+        ],
+        [
+          -2.04343,
+          -1.6,
+          -2.05128
+        ]
+      ],
+      "texture_filled": "s0_left_filled.jpg"
+    },
+    {
+      "name": "s0_right",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_right.png",
+      "hole_fraction": 0.9989,
+      "corners": [
+        [
+          3.41486,
+          1.54057,
+          -3.9619
+        ],
+        [
+          3.41486,
+          1.54057,
+          -2.05128
+        ],
+        [
+          3.41486,
+          -1.6,
+          -2.05128
+        ],
+        [
+          3.41486,
+          -1.6,
+          -3.9619
+        ]
+      ],
+      "texture_filled": "s0_right_filled.jpg"
+    },
+    {
+      "name": "s0_back_top",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_back_top.png",
+      "hole_fraction": 0.1027,
+      "corners": [
+        [
+          -2.04343,
+          1.54057,
+          -3.9619
+        ],
+        [
+          3.41486,
+          1.54057,
+          -3.9619
+        ],
+        [
+          3.41486,
+          1.12516,
+          -3.9619
+        ],
+        [
+          -2.04343,
+          1.12516,
+          -3.9619
+        ]
+      ],
+      "texture_filled": "s0_back_top_filled.jpg"
+    },
+    {
+      "name": "s0_back_left",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_back_left.png",
+      "hole_fraction": 0.0,
+      "corners": [
+        [
+          -2.04343,
+          1.12516,
+          -3.9619
+        ],
+        [
+          -0.61935,
+          1.12516,
+          -3.9619
+        ],
+        [
+          -0.61935,
+          -1.6,
+          -3.9619
+        ],
+        [
+          -2.04343,
+          -1.6,
+          -3.9619
+        ]
+      ],
+      "texture_filled": "s0_back_left_filled.jpg"
+    },
+    {
+      "name": "s0_back_right",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_back_right.png",
+      "hole_fraction": 0.6428,
+      "corners": [
+        [
+          0.59871,
+          1.12516,
+          -3.9619
+        ],
+        [
+          3.41486,
+          1.12516,
+          -3.9619
+        ],
+        [
+          3.41486,
+          -1.6,
+          -3.9619
+        ],
+        [
+          0.59871,
+          -1.6,
+          -3.9619
+        ]
+      ],
+      "texture_filled": "s0_back_right_filled.jpg"
+    },
+    {
+      "name": "s1_floor",
+      "kind": "box",
+      "segment": 1,
+      "texture": "s1_floor.png",
+      "hole_fraction": 0.0,
+      "corners": [
+        [
+          -0.61935,
+          -1.6,
+          -8.94624
+        ],
+        [
+          0.59871,
+          -1.6,
+          -8.94624
+        ],
+        [
+          0.59871,
+          -1.6,
+          -3.9619
+        ],
+        [
+          -0.61935,
+          -1.6,
+          -3.9619
+        ]
+      ],
+      "texture_filled": "s1_floor_filled.jpg"
+    },
+    {
+      "name": "s1_ceiling",
+      "kind": "box",
+      "segment": 1,
+      "texture": "s1_ceiling.png",
+      "hole_fraction": 0.0,
+      "corners": [
+        [
+          -0.61935,
+          1.12516,
+          -3.9619
+        ],
+        [
+          0.59871,
+          1.12516,
+          -3.9619
+        ],
+        [
+          0.59871,
+          1.12516,
+          -8.94624
+        ],
+        [
+          -0.61935,
+          1.12516,
+          -8.94624
+        ]
+      ],
+      "texture_filled": "s1_ceiling_filled.jpg"
+    },
+    {
+      "name": "s1_left",
+      "kind": "box",
+      "segment": 1,
+      "texture": "s1_left.png",
+      "hole_fraction": 0.0041,
+      "corners": [
+        [
+          -0.61935,
+          1.12516,
+          -3.9619
+        ],
+        [
+          -0.61935,
+          1.12516,
+          -8.94624
+        ],
+        [
+          -0.61935,
+          -1.6,
+          -8.94624
+        ],
+        [
+          -0.61935,
+          -1.6,
+          -3.9619
+        ]
+      ],
+      "texture_filled": "s1_left_filled.jpg"
+    },
+    {
+      "name": "s1_right",
+      "kind": "box",
+      "segment": 1,
+      "texture": "s1_right.png",
+      "hole_fraction": 0.0,
+      "corners": [
+        [
+          0.59871,
+          1.12516,
+          -8.94624
+        ],
+        [
+          0.59871,
+          1.12516,
+          -3.9619
+        ],
+        [
+          0.59871,
+          -1.6,
+          -3.9619
+        ],
+        [
+          0.59871,
+          -1.6,
+          -8.94624
+        ]
+      ],
+      "texture_filled": "s1_right_filled.jpg"
+    },
+    {
+      "name": "s1_back",
+      "kind": "box",
+      "segment": 1,
+      "texture": "s1_back.png",
+      "hole_fraction": 0.0,
+      "corners": [
+        [
+          -0.61935,
+          1.12516,
+          -8.94624
+        ],
+        [
+          0.59871,
+          1.12516,
+          -8.94624
+        ],
+        [
+          0.59871,
+          -1.6,
+          -8.94624
+        ],
+        [
+          -0.61935,
+          -1.6,
+          -8.94624
+        ]
+      ],
+      "texture_filled": "s1_back_filled.jpg"
+    },
+    {
+      "name": "w_relief1_right",
+      "kind": "box",
+      "segment": 1,
+      "texture": "w_relief1_right.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          -0.55513,
+          0.50007,
+          -3.97611
+        ],
+        [
+          -0.55513,
+          0.50007,
+          -3.98611
+        ],
+        [
+          -0.55513,
+          0.38079,
+          -3.98611
+        ],
+        [
+          -0.55513,
+          0.38079,
+          -3.97611
+        ]
+      ],
+      "texture_filled": "w_relief1_right_filled.jpg"
+    },
+    {
+      "name": "w_relief1_bottom",
+      "kind": "box",
+      "segment": 1,
+      "texture": "w_relief1_bottom.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          -0.61935,
+          0.38079,
+          -3.97611
+        ],
+        [
+          -0.55513,
+          0.38079,
+          -3.97611
+        ],
+        [
+          -0.55513,
+          0.38079,
+          -3.98611
+        ],
+        [
+          -0.61935,
+          0.38079,
+          -3.98611
+        ]
+      ],
+      "texture_filled": "w_relief1_bottom_filled.jpg"
+    },
+    {
+      "name": "w_relief1_top",
+      "kind": "box",
+      "segment": 1,
+      "texture": "w_relief1_top.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          -0.61935,
+          0.50007,
+          -3.98611
+        ],
+        [
+          -0.55513,
+          0.50007,
+          -3.98611
+        ],
+        [
+          -0.55513,
+          0.50007,
+          -3.97611
+        ],
+        [
+          -0.61935,
+          0.50007,
+          -3.97611
+        ]
+      ],
+      "texture_filled": "w_relief1_top_filled.jpg"
+    },
+    {
+      "name": "w_relief1_front",
+      "kind": "box",
+      "segment": 1,
+      "texture": "w_relief1_front.png",
+      "hole_fraction": 0.0,
+      "corners": [
+        [
+          -0.61935,
+          0.50007,
+          -3.97611
+        ],
+        [
+          -0.55513,
+          0.50007,
+          -3.97611
+        ],
+        [
+          -0.55513,
+          0.38079,
+          -3.97611
+        ],
+        [
+          -0.61935,
+          0.38079,
+          -3.97611
+        ]
+      ],
+      "texture_filled": "w_relief1_front_filled.jpg"
+    },
+    {
+      "name": "w_relief1_back",
+      "kind": "box",
+      "segment": 1,
+      "texture": "w_relief1_back.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          -0.55513,
+          0.50007,
+          -3.98611
+        ],
+        [
+          -0.61935,
+          0.50007,
+          -3.98611
+        ],
+        [
+          -0.61935,
+          0.38079,
+          -3.98611
+        ],
+        [
+          -0.55513,
+          0.38079,
+          -3.98611
+        ]
+      ],
+      "texture_filled": "w_relief1_back_filled.jpg"
+    },
+    {
+      "name": "fg_cutout1",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_cutout1.png",
+      "hole_fraction": 0.0303,
+      "corners": [
+        [
+          1.16605,
+          0.90766,
+          -2.87095
+        ],
+        [
+          2.35197,
+          0.90766,
+          -2.87095
+        ],
+        [
+          2.35197,
+          -1.6,
+          -2.87095
+        ],
+        [
+          1.16605,
+          -1.6,
+          -2.87095
+        ]
+      ]
+    },
+    {
+      "name": "fg_cutout2",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_cutout2.png",
+      "hole_fraction": 0.0484,
+      "corners": [
+        [
+          2.31808,
+          0.94466,
+          -3.02106
+        ],
+        [
+          2.47843,
+          0.94466,
+          -3.02106
+        ],
+        [
+          2.47843,
+          -1.6,
+          -3.02106
+        ],
+        [
+          2.31808,
+          -1.6,
+          -3.02106
+        ]
+      ]
+    },
+    {
+      "name": "fg_cutout3",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_cutout3.png",
+      "hole_fraction": 0.0621,
+      "corners": [
+        [
+          3.33138,
+          1.28563,
+          -4.06647
+        ],
+        [
+          3.51437,
+          1.28563,
+          -4.06647
+        ],
+        [
+          3.51437,
+          -1.6,
+          -4.06647
+        ],
+        [
+          3.33138,
+          -1.6,
+          -4.06647
+        ]
+      ]
+    }
+  ]
+}

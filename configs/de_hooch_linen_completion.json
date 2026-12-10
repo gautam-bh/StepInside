@@ -1,0 +1,14 @@
+{
+  "negative_prompt": "photograph, modern furniture, people, human figures, animals, text, watermark, distorted architecture, blurry",
+  "prompts": {
+    "s0_floor": "A flat overhead texture of a Dutch Golden Age painted floor, checkered red and grey-white square stone tiles, aged oil paint, continue the existing tile pattern and straight grout lines.",
+    "s0_ceiling": "A flat rectified texture of a dark brown wooden beamed ceiling in a Dutch Golden Age painting, parallel timber beams, warm aged oil paint.",
+    "s0_left": "A flat straight-on texture of a plain dim grey-brown plastered wall in a Dutch Golden Age painting, empty wall in deep shadow, uniform aged oil paint, no objects.",
+    "s0_right": "A flat straight-on texture of a Dutch Golden Age interior wall, brown wooden staircase and wood paneling, warm shadows, aged oil paint.",
+    "s0_back": "A flat straight-on texture of a grey-brown plastered back wall in a Dutch Golden Age painting, dark wooden window frame and paneling, empty room without people, aged oil paint."
+  },
+  "negative_prompts": {
+    "s0_left": "photograph, modern furniture, people, human figures, animals, text, watermark, door, doorway, window, corridor, hallway, perspective, frame, furniture, blurry"
+  },
+  "_note_unseen_walls": "s0_left: over 80% hidden in the painting; SD 1.5 invented windows/doors/scenery on every try, so the diffusion view uses the push-pull fill there."
+}

@@ -35,7 +35,13 @@ def main():
     subprocess.run([sys.executable, str(ROOT / "scripts" / "build_site.py")], check=True)
     port = free_port(a.port)
     url = f"http://localhost:{port}/site/"
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
+    class NoCache(http.server.SimpleHTTPRequestHandler):
+        # Scenes get rebuilt in place; never let the browser reuse an old copy.
+        def end_headers(self):
+            self.send_header("Cache-Control", "no-store")
+            super().end_headers()
+
+    handler = functools.partial(NoCache, directory=str(ROOT))
     handler.log_message = lambda *args: None  # quiet
     with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as httpd:
         print(f"StepInside gallery at {url}  (Ctrl+C to stop)")

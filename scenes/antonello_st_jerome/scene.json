@@ -1,0 +1,236 @@
+{
+  "image": "antonello_st_jerome.jpg",
+  "width": 946,
+  "height": 1200,
+  "focal": 866.6666666666666,
+  "principal": [
+    460,
+    800
+  ],
+  "boxes": [
+    {
+      "x": [
+        -6.400000000000001,
+        8.000000000000002
+      ],
+      "y": [
+        -1.6000000000000003,
+        22.800000000000004
+      ],
+      "z": [
+        -3.4666666666666672,
+        -34.66666666666667
+      ]
+    }
+  ],
+  "planes": [
+    {
+      "name": "s0_floor",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_floor.png",
+      "hole_fraction": 0.4349,
+      "corners": [
+        [
+          -6.4,
+          -1.6,
+          -34.66667
+        ],
+        [
+          8.0,
+          -1.6,
+          -34.66667
+        ],
+        [
+          8.0,
+          -1.6,
+          -3.46667
+        ],
+        [
+          -6.4,
+          -1.6,
+          -3.46667
+        ]
+      ],
+      "texture_filled": "s0_floor_filled.jpg"
+    },
+    {
+      "name": "s0_ceiling",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_ceiling.png",
+      "hole_fraction": 0.68,
+      "corners": [
+        [
+          -6.4,
+          22.8,
+          -3.46667
+        ],
+        [
+          8.0,
+          22.8,
+          -3.46667
+        ],
+        [
+          8.0,
+          22.8,
+          -34.66667
+        ],
+        [
+          -6.4,
+          22.8,
+          -34.66667
+        ]
+      ],
+      "texture_filled": "s0_ceiling_filled.jpg"
+    },
+    {
+      "name": "s0_left",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_left.png",
+      "hole_fraction": 0.3799,
+      "corners": [
+        [
+          -6.4,
+          22.8,
+          -3.46667
+        ],
+        [
+          -6.4,
+          22.8,
+          -34.66667
+        ],
+        [
+          -6.4,
+          -1.6,
+          -34.66667
+        ],
+        [
+          -6.4,
+          -1.6,
+          -3.46667
+        ]
+      ],
+      "texture_filled": "s0_left_filled.jpg"
+    },
+    {
+      "name": "s0_right",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_right.png",
+      "hole_fraction": 0.4233,
+      "corners": [
+        [
+          8.0,
+          22.8,
+          -34.66667
+        ],
+        [
+          8.0,
+          22.8,
+          -3.46667
+        ],
+        [
+          8.0,
+          -1.6,
+          -3.46667
+        ],
+        [
+          8.0,
+          -1.6,
+          -34.66667
+        ]
+      ],
+      "texture_filled": "s0_right_filled.jpg"
+    },
+    {
+      "name": "s0_back",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_back.png",
+      "hole_fraction": 0.0,
+      "corners": [
+        [
+          -6.4,
+          22.8,
+          -34.66667
+        ],
+        [
+          8.0,
+          22.8,
+          -34.66667
+        ],
+        [
+          8.0,
+          -1.6,
+          -34.66667
+        ],
+        [
+          -6.4,
+          -1.6,
+          -34.66667
+        ]
+      ],
+      "texture_filled": "s0_back_filled.jpg"
+    },
+    {
+      "name": "fg_cutout1",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_cutout1.png",
+      "hole_fraction": 0.5561,
+      "corners": [
+        [
+          -1.96041,
+          0.1256,
+          -4.73265
+        ],
+        [
+          2.06416,
+          0.1256,
+          -4.73265
+        ],
+        [
+          2.06416,
+          -1.6,
+          -4.73265
+        ],
+        [
+          -1.96041,
+          -1.6,
+          -4.73265
+        ]
+      ]
+    },
+    {
+      "name": "fg_cutout2",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_cutout2.png",
+      "hole_fraction": 0.4146,
+      "corners": [
+        [
+          -2.104,
+          -0.36,
+          -6.93333
+        ],
+        [
+          2.36,
+          -0.36,
+          -6.93333
+        ],
+        [
+          2.36,
+          -1.6,
+          -6.93333
+        ],
+        [
+          -2.104,
+          -1.6,
+          -6.93333
+        ]
+      ]
+    }
+  ]
+}

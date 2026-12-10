@@ -1,5 +1,7 @@
 # StepInside
 
+> **Recording demos?** See [DEMOS.md](DEMOS.md): setup, the four demo links, keyboard controls (P records, V toggles the AI fill, R resets) and tips.
+
 CS180 final project: turn a single interior photograph into a scene you can step into, moving a little sideways or forward and seeing objects shift against the walls behind them.
 
 The starting point is **Tour Into the Picture** (TIP; Horry, Anjyo & Arai, SIGGRAPH 1997). The room is a textured box (back wall, floor, ceiling, left and right walls), and foreground objects are flat cutouts standing at their estimated depth. When the camera moves, it reveals regions the photo never saw. The project's research question is how to fill those: the first diffusion demo now fills rectified wall, floor and ceiling textures. A controlled comparison against inpainting the original photo directly remains to be implemented.
@@ -270,6 +272,16 @@ outputs/<name>/ rendered figures
 tests/          test_tip.py (geometry/rendering) · test_annotation_tools.py (detection on synthetic rooms,
                 corridors, furnished rooms + hallway; editor)
 ```
+
+## More paintings
+
+Eighteen more public-domain paintings were run through the same pipeline (images from Wikimedia Commons; sources in `data/images/paintings_sources.json`). How each one was annotated:
+
+- **Automatic, no hand input (5):** de Hooch, *Interior with Women beside a Linen Chest*; Dürer, *Saint Jerome in His Study*; Crivelli, *The Annunciation, with Saint Emidius*; Piero della Francesca, *The Flagellation*; Caillebotte, *The Floor Scrapers*.
+- **Back wall fixed by hand (7):** Carpaccio, *The Dream of Saint Ursula* and *The Birth of the Virgin*; Hammershøi, *Open Doors* and *Interior, Strandgade 30*; Antonello da Messina, *Saint Jerome in His Study*; Van Gogh, *The Bedroom*; Hoogstraten, *View of a Corridor*. The automatic search picked the wrong back-wall rectangle, so the vanishing point and back-wall corners (and corridor boxes) were set by hand in [`configs/hand_fixes.json`](configs/hand_fixes.json). Objects, solids and standing cutouts were then re-detected automatically inside the corrected room: `python scripts/apply_hand_fixes.py`.
+- **Poor fit, kept as failure cases (6):** *Las Meninas*, *The School of Athens*, *The Arnolfini Portrait*, *The Night Café*, Saenredam's *St Bavo*, and *The Ideal City*.
+
+The gallery labels each painting with how it was annotated.
 
 ## Known limitations
 

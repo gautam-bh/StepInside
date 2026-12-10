@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "surfaces": {
+    "s0_floor": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 11,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, modern furniture, furniture, chair, table, instrument, lute, viola, cushion, fabric, rug, carpet, people, human figures, animals, objects, text, watermark, door, window, perspective, blurry",
+      "mask_rectangles": false,
+      "prompt": "A flat overhead texture of an empty floor of black and white marble tiles in a strict checkerboard grid, Vermeer painting, soft daylight, aged oil paint, nothing on the floor.",
+      "actual_seed": 678298817,
+      "device": "mps",
+      "seconds": 7.3,
+      "fingerprint": "2b21647919d5af3d4e015db723547516aa8785f05b21a756a447399a4d690a90",
+      "output": "s0_floor_diffusion.png",
+      "inference_size": [
+        400,
+        512
+      ],
+      "content_size": [
+        393,
+        512
+      ]
+    },
+    "s0_left": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, modern furniture, people, human figures, animals, text, watermark, door, doorway, window, corridor, perspective, distorted architecture, blurry",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a plain grey-white plastered wall in a Vermeer interior, soft daylight, uniform aged oil paint, no objects.",
+      "actual_seed": 1216355991,
+      "device": "mps",
+      "seconds": 7.86,
+      "fingerprint": "87ba9e3f38fb10e2315b4b07ca412329a5ceb797ad74e46074b9ba179c2e97c6",
+      "output": "s0_left_diffusion.png",
+      "inference_size": [
+        512,
+        456
+      ],
+      "content_size": [
+        512,
+        449
+      ]
+    },
+    "s0_right": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 11,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, modern furniture, furniture, chair, table, instrument, lute, viola, cushion, fabric, rug, carpet, people, human figures, animals, objects, text, watermark, door, window, perspective, blurry",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a plain empty dark grey-brown plastered wall in shadow in a Vermeer painting, uniform aged oil paint, nothing in front of it.",
+      "actual_seed": 69265359,
+      "device": "mps",
+      "seconds": 14.4,
+      "fingerprint": "0356f64673a6f7847481df0182706059756fc14fcfabad4b7c9f29bd9a66fa94",
+      "output": "s0_right_diffusion.png",
+      "inference_size": [
+        512,
+        456
+      ],
+      "content_size": [
+        512,
+        449
+      ]
+    },
+    "s0_back": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 11,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, modern furniture, furniture, chair, table, instrument, lute, viola, cushion, fabric, rug, carpet, people, human figures, animals, objects, text, watermark, door, window, perspective, blurry",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a plain empty off-white plastered wall with a dark baseboard in a Vermeer painting, soft daylight, aged oil paint, nothing in front of it.",
+      "actual_seed": 920185421,
+      "device": "mps",
+      "seconds": 7.53,
+      "fingerprint": "5425342deb73e41be61d10591b0d479c0642d5c96db0470a17428a6d746b6e94",
+      "output": "s0_back_diffusion.png",
+      "inference_size": [
+        448,
+        512
+      ],
+      "content_size": [
+        448,
+        512
+      ]
+    }
+  },
+  "source_scene": "vermeer_music_lesson",
+  "source_hash": "e113937c4f059bf0183a7846c6826c9525f7fa2c5a17cd20bb9beecbc57357d0"
+}

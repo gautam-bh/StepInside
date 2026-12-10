@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "surfaces": {
+    "s0_floor": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, modern furniture, people, human figures, animals, text, watermark, distorted architecture, blurry",
+      "mask_rectangles": false,
+      "prompt": "A flat overhead texture of a Dutch Golden Age painted floor, large black and white marble tiles in a checkerboard pattern, aged oil paint, continue the existing tile grid and straight lines.",
+      "actual_seed": 678298986,
+      "device": "mps",
+      "seconds": 9.93,
+      "fingerprint": "50191ca9a8d88bf110ecfe1e3de3c7bee23148c1b8a51e562375cd3d71a727a2",
+      "output": "s0_floor_diffusion.png",
+      "inference_size": [
+        400,
+        512
+      ],
+      "content_size": [
+        398,
+        512
+      ]
+    },
+    "s0_ceiling": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, modern furniture, people, human figures, animals, text, watermark, distorted architecture, blurry",
+      "mask_rectangles": false,
+      "prompt": "A flat rectified texture of a carved vaulted archway ceiling in a Dutch Golden Age painting, warm brown and gold plaster, aged oil paint.",
+      "actual_seed": 1760961359,
+      "device": "mps",
+      "seconds": 6.68,
+      "fingerprint": "23c3466a01ff67a5cbf6ae0fa0f9eb507c8425cfb88d06c7e788fbd6a2b116df",
+      "output": "s0_ceiling_diffusion.png",
+      "inference_size": [
+        400,
+        512
+      ],
+      "content_size": [
+        398,
+        512
+      ]
+    },
+    "s0_left": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 7,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, modern furniture, people, human figures, animals, text, watermark, door, doorway, window, corridor, hallway, perspective, frame, furniture, blurry",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a plain warm grey plastered wall in a Dutch Golden Age painting, empty uniform wall, aged oil paint, no objects.",
+      "actual_seed": 1216355818,
+      "device": "mps",
+      "seconds": 6.24,
+      "fingerprint": "3f21f7fd007f727580599f44d8066f9990156d3a37c5d325968c93a2a4bcab26",
+      "output": "s0_left_diffusion.png",
+      "inference_size": [
+        352,
+        512
+      ],
+      "content_size": [
+        345,
+        512
+      ]
+    },
+    "s0_right": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 7,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, modern furniture, people, human figures, animals, text, watermark, door, doorway, window, corridor, hallway, perspective, frame, furniture, blurry",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a plain dark brown wooden paneled wall in a Dutch Golden Age painting, simple vertical boards, uniform, aged oil paint, no objects.",
+      "actual_seed": 69265355,
+      "device": "mps",
+      "seconds": 5.95,
+      "fingerprint": "a7315fab8252c7abdec337a936cf2d72192d8d2a120aede6d92246c79b4a0672",
+      "output": "s0_right_diffusion.png",
+      "inference_size": [
+        352,
+        512
+      ],
+      "content_size": [
+        345,
+        512
+      ]
+    },
+    "s1_left": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, modern furniture, people, human figures, animals, text, watermark, distorted architecture, blurry",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a dark wooden door frame and paneled wall in a Dutch Golden Age painting, aged oil paint.",
+      "actual_seed": 1521478783,
+      "device": "mps",
+      "seconds": 6.46,
+      "fingerprint": "d2202785c055d2f1b828ef36eb68c007ad4f40c1e04ba599fd325710965dfa2b",
+      "output": "s1_left_diffusion.png",
+      "inference_size": [
+        512,
+        168
+      ],
+      "content_size": [
+        512,
+        168
+      ]
+    },
+    "s2_left": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, modern furniture, people, human figures, animals, text, watermark, distorted architecture, blurry",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a warm beige plastered wall with wooden trim in a distant Dutch Golden Age room, aged oil paint.",
+      "actual_seed": 531193353,
+      "device": "mps",
+      "seconds": 5.82,
+      "fingerprint": "6042132e5b1e00d62246a6dd79e8c992ceb0b2e3fc98b2394f7993fd6d8d24c6",
+      "output": "s2_left_diffusion.png",
+      "inference_size": [
+        512,
+        208
+      ],
+      "content_size": [
+        512,
+        207
+      ]
+    },
+    "s2_right": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, modern furniture, people, human figures, animals, text, watermark, distorted architecture, blurry",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a warm beige plastered wall with wooden trim in a distant Dutch Golden Age room, aged oil paint.",
+      "actual_seed": 1679100266,
+      "device": "mps",
+      "seconds": 4.24,
+      "fingerprint": "f525e1ab94aad900d6d23a1be194d1fa0b3245a8b0a44f206caacf7845bb4278",
+      "output": "s2_right_diffusion.png",
+      "inference_size": [
+        512,
+        208
+      ],
+      "content_size": [
+        512,
+        207
+      ]
+    }
+  },
+  "source_scene": "hoogstraten_corridor",
+  "source_hash": "efee45c3cac58792ccba63a279e45545307dbe4c6969ef09dad5d7573cf4c851"
+}

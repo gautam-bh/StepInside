@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "surfaces": {
+    "s0_floor": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, photorealistic, people, human figures, text, signature, watermark, smooth gradient, blurry, modern furniture",
+      "mask_rectangles": false,
+      "prompt": "A flat overhead texture of a wooden plank floor in Van Gogh's Night Cafe style, yellow-ochre and orange boards running in straight parallel lines, thick visible brushstrokes, continue the existing floor pattern, empty floor.",
+      "actual_seed": 678298986,
+      "device": "cpu",
+      "seconds": 60.84,
+      "fingerprint": "3aae3a5c0fead63882a146632d58fe12916bcfbe90f6fead7d6b3040cd9507f1",
+      "output": "s0_floor_diffusion.png",
+      "inference_size": [
+        504,
+        512
+      ],
+      "content_size": [
+        503,
+        512
+      ]
+    },
+    "s0_ceiling": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, photorealistic, people, human figures, text, signature, watermark, smooth gradient, blurry, modern furniture",
+      "mask_rectangles": false,
+      "prompt": "A flat rectified texture of a dark green painted ceiling in Van Gogh's Night Cafe style, thick visible brushstrokes.",
+      "actual_seed": 1760961359,
+      "device": "cpu",
+      "seconds": 59.12,
+      "fingerprint": "b03fc8e88a178d86cc29c2a5a816221bfa105428510f6ef4f136669830d871c6",
+      "output": "s0_ceiling_diffusion.png",
+      "inference_size": [
+        504,
+        512
+      ],
+      "content_size": [
+        503,
+        512
+      ]
+    },
+    "s0_left": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, photorealistic, people, human figures, text, signature, watermark, smooth gradient, blurry, modern furniture",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a deep red painted cafe wall in Van Gogh's style with a yellow-green wainscot along the bottom, thick visible brushstrokes, continue the existing colours, no objects.",
+      "actual_seed": 1216355991,
+      "device": "cpu",
+      "seconds": 25.44,
+      "fingerprint": "f1ce872386e931caea3366862ccd99284fe741c2c14854f57bc2d4b0825a1191",
+      "output": "s0_left_diffusion.png",
+      "inference_size": [
+        512,
+        216
+      ],
+      "content_size": [
+        512,
+        209
+      ]
+    },
+    "s0_right": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, photorealistic, people, human figures, text, signature, watermark, smooth gradient, blurry, modern furniture",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a deep red painted cafe wall in Van Gogh's style with a yellow-green wainscot along the bottom, thick visible brushstrokes, continue the existing colours, no objects.",
+      "actual_seed": 69265528,
+      "device": "cpu",
+      "seconds": 24.42,
+      "fingerprint": "58459e8a20a727a82e8e2b574163a092d252f9643a3a36ef9429416889378da5",
+      "output": "s0_right_diffusion.png",
+      "inference_size": [
+        512,
+        216
+      ],
+      "content_size": [
+        512,
+        209
+      ]
+    }
+  },
+  "source_scene": "night_cafe",
+  "source_hash": "097541bf556fdc7add3ac092cfef1d9c4770fd45254797c547aad18dc6874f57"
+}

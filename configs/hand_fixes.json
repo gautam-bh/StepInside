@@ -1,0 +1,40 @@
+{
+  "_note": "Paintings where the automatic back-wall search picked the wrong rectangle. The vanishing point and back-wall corners (and, for corridors, the far ends of the deeper boxes) were set by hand in full-resolution image pixels, [x_left, y_top, x_right, y_bottom]. Everything else (room-aligned objects, solids, wall boxes, standing cutouts) is re-detected automatically inside the corrected room by scripts/apply_hand_fixes.py. Paintings not listed here use the fully automatic annotation.",
+  "st_ursula": {
+    "vanishing_point": [980, 470],
+    "back_wall": [275, 120, 1045, 830],
+    "why": "Auto picked a narrow strip at the right; the true back wall spans the room. The VP sits near the right edge, which is why the left wall looks so large."
+  },
+  "hammershoi_open_doors": {
+    "vanishing_point": [450, 340],
+    "back_wall": [3, 3, 1197, 690],
+    "segments": [[390, 231, 508, 495]],
+    "why": "Auto picked the left door. The near wall fills the frame; one deeper box runs through the doorway to the far room's floor line. Horizon from the left door's top and bottom edges."
+  },
+  "hammershoi_strandgade": {
+    "vanishing_point": [390, 440],
+    "back_wall": [3, 3, 1024, 885],
+    "why": "Auto picked the window (the curtains form a triangle that fools the line vote). The wall is seen straight on and fills the frame; the floor meets it at the baseboard."
+  },
+  "antonello_st_jerome": {
+    "vanishing_point": [460, 800],
+    "back_wall": [300, 230, 660, 840],
+    "why": "Auto picked a sliver of the stone arch at the top. Horizon from the spacing of the floor tile rows; back wall is the far wall of the hall behind the study."
+  },
+  "van_gogh_bedroom": {
+    "vanishing_point": [534, 281],
+    "back_wall": [150, 8, 1120, 540],
+    "why": "Auto made the back wall too large. Van Gogh's room is not rectangular, so the box is an approximation."
+  },
+  "carpaccio_birth_virgin": {
+    "vanishing_point": [86, 357],
+    "back_wall": [3, 170, 854, 625],
+    "why": "Auto picked part of the doorway. The ceiling beams converge far left; the back wall spans the width below the beams."
+  },
+  "hoogstraten_corridor": {
+    "vanishing_point": [200, 620],
+    "back_wall": [100, 10, 530, 830],
+    "segments": [[150, 500, 250, 690], [160, 510, 245, 660]],
+    "why": "Auto picked a tall narrow strip. Near wall with the doorway, then the corridor to the inner doorway and the far room."
+  }
+}
