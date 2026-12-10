@@ -1,0 +1,37 @@
+{
+  "note": "Extra prompts for scripts/extend_room.py, keyed by the scene being extended. prompts fills in surfaces the completion config has no prompt for; front_prompt is the generated wall behind the original camera. Prompts describe the style, not the painting by name, since SD 1.5 repaints famous paintings from memory when named.",
+  "st_augustine_completion": {
+    "front_prompt": "A flat straight-on texture of a Renaissance painted study wall, pale warm ochre plaster with a plain wooden door and horizontal wooden shelves with old books, aged paint, empty of people."
+  },
+  "last_supper_completion": {
+    "front_prompt": "A flat straight-on texture of a wall in a faded Italian Renaissance fresco, pale grey plaster with dark tapestry panels between pilasters, tempera on plaster, empty wall."
+  },
+  "school_of_athens_completion": {
+    "front_prompt": "A flat straight-on texture of a classical hall wall in an Italian Renaissance fresco, a large pale stone arch with pilasters and coffered trim, empty."
+  },
+  "van_gogh_bedroom_completion": {
+    "prompts": {
+      "s0_floor": "A flat overhead texture of a wooden plank floor painted in Van Gogh's style, ochre and pale green-grey boards in straight parallel lines, thick visible brushstrokes, empty floor.",
+      "s0_ceiling": "A flat rectified texture of a pale whitish blue ceiling painted in Van Gogh's style, thick visible brushstrokes, empty."
+    },
+    "front_prompt": "A flat straight-on texture of a pale blue-violet bedroom wall painted in Van Gogh's style with a plain wooden door, thick visible brushstrokes, empty wall."
+  },
+  "night_cafe_completion": {
+    "front_prompt": "A flat straight-on texture of a blood red wall painted in Van Gogh's style, a dark green band along the bottom and a dark doorway, thick visible brushstrokes, empty wall."
+  },
+  "las_meninas_completion": {
+    "prompts": {
+      "s0_left": "A flat straight-on texture of a tall dim palace wall in a seventeenth century Spanish oil painting, dark brown plaster with large dark framed paintings in rows, empty wall."
+    },
+    "front_prompt": "A flat straight-on texture of a tall dim palace wall in a seventeenth century Spanish oil painting, dark brown plaster with a tall dark wooden door and framed paintings, empty wall."
+  },
+  "vermeer_music_lesson_completion": {
+    "prompts": {
+      "s0_ceiling": "A flat rectified texture of a ceiling in a seventeenth century Dutch interior painting, dark wooden beams in straight parallel lines over pale boards, soft daylight."
+    },
+    "front_prompt": "A flat straight-on texture of a plain grey-white plastered wall in a seventeenth century Dutch interior painting with a dark baseboard, soft daylight, nothing in front of it."
+  },
+  "arnolfini_completion": {
+    "front_prompt": "A flat straight-on texture of a fifteenth century Flemish painted chamber wall, muted grey plaster with a dark wooden door, oil paint, empty wall."
+  }
+}

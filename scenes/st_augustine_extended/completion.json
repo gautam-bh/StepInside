@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "surfaces": {
+    "s0_floor": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, modern furniture, people, human figures, text, watermark, distorted architecture, blurry",
+      "mask_rectangles": false,
+      "prompt": "A flat overhead texture of a Renaissance painted interior floor, warm reddish ochre stone, subtle brushwork and aged paint, continue the existing floor pattern and straight borders in the same painting style.",
+      "actual_seed": 678298986,
+      "device": "cpu",
+      "seconds": 86.88,
+      "fingerprint": "9fb53f19adc0e3eec770adef091b6549996c57b069482fea6a0219225184fd8d",
+      "output": "s0_floor_diffusion.png",
+      "inference_size": [
+        512,
+        440
+      ],
+      "content_size": [
+        512,
+        436
+      ]
+    },
+    "s0_ceiling": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, modern furniture, people, human figures, text, watermark, distorted architecture, blurry",
+      "mask_rectangles": false,
+      "prompt": "A flat rectified texture of a Renaissance painted wooden ceiling, dark brown timber with repeating straight beams and rectangular coffers, warm aged pigment, continue the existing painted architectural pattern.",
+      "actual_seed": 1760961359,
+      "device": "cpu",
+      "seconds": 79.57,
+      "fingerprint": "04a58662b0a00852455394316464f04e30c39e23daa5c63aaf32a957aa0e295e",
+      "output": "s0_ceiling_diffusion.png",
+      "inference_size": [
+        512,
+        440
+      ],
+      "content_size": [
+        512,
+        436
+      ]
+    },
+    "s0_left": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, modern furniture, people, human figures, text, watermark, distorted architecture, blurry",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a Renaissance painted study wall, pale warm ochre plaster, horizontal wooden shelves with old books, same shelf heights and architectural lines, matching the existing aged painting style.",
+      "actual_seed": 1216355991,
+      "device": "cpu",
+      "seconds": 72.55,
+      "fingerprint": "c8dc0b7dbd4e83fd55ecbae91845ecd96312a7ef052981780d92e7d9edd3c863",
+      "output": "s0_left_diffusion.png",
+      "inference_size": [
+        512,
+        376
+      ],
+      "content_size": [
+        512,
+        371
+      ]
+    },
+    "s0_right": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, modern furniture, people, human figures, text, watermark, distorted architecture, blurry",
+      "mask_rectangles": false,
+      "prompt": "A flat rectified texture of a Renaissance painted study wall, dark green gray wall with tall narrow pale architectural panels and horizontal wooden shelves, matching existing brushwork, lighting and colors.",
+      "actual_seed": 69265528,
+      "device": "cpu",
+      "seconds": 69.59,
+      "fingerprint": "32c3d41006510641fa4ca2092173da64d883da373c7afb73b6ab45804991801f",
+      "output": "s0_right_diffusion.png",
+      "inference_size": [
+        512,
+        376
+      ],
+      "content_size": [
+        512,
+        371
+      ]
+    },
+    "s0_back": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, modern furniture, people, human figures, text, watermark, distorted architecture, blurry",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a Renaissance painted study wall, warm red and brown wooden paneling, cupboards and architectural trim, continue existing straight edges and aged painted textures, empty room without people.",
+      "actual_seed": 920185590,
+      "device": "cpu",
+      "seconds": 70.36,
+      "fingerprint": "d1aa981956a36b521d27f6aea7dcff739663567633eb71158bf3679165933b61",
+      "output": "s0_back_diffusion.png",
+      "inference_size": [
+        512,
+        320
+      ],
+      "content_size": [
+        512,
+        316
+      ]
+    }
+  },
+  "source_scene": "st_augustine",
+  "source_hash": "41ba8dcd09aed5169a277b4844667d6bdd948126ea2fca86d351b2b7e7647d58"
+}

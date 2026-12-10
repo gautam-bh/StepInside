@@ -1,0 +1,680 @@
+{
+ "image": "st_augustine.jpg",
+ "width": 1200,
+ "height": 793,
+ "focal": 866.6666666666666,
+ "principal": [
+  803.1,
+  418.9
+ ],
+ "boxes": [
+  {
+   "x": [
+    -7.952941176470588,
+    1.791003460207612
+   ],
+   "y": [
+    -1.6,
+    4.406920415224913
+   ],
+   "z": [
+    2.5,
+    -11.995386389850056
+   ]
+  }
+ ],
+ "planes": [
+  {
+   "name": "s0_floor",
+   "kind": "box",
+   "segment": 0,
+   "texture": "s0_floor.png",
+   "hole_fraction": 0.6274,
+   "corners": [
+    [
+     -7.95294,
+     -1.6,
+     -11.99539
+    ],
+    [
+     1.791,
+     -1.6,
+     -11.99539
+    ],
+    [
+     1.791,
+     -1.6,
+     2.5
+    ],
+    [
+     -7.95294,
+     -1.6,
+     2.5
+    ]
+   ],
+   "texture_filled": "s0_floor_filled.jpg",
+   "texture_diffusion": "s0_floor_diffusion.jpg"
+  },
+  {
+   "name": "s0_ceiling",
+   "kind": "box",
+   "segment": 0,
+   "texture": "s0_ceiling.png",
+   "hole_fraction": 0.8035,
+   "corners": [
+    [
+     -7.95294,
+     4.40692,
+     2.5
+    ],
+    [
+     1.791,
+     4.40692,
+     2.5
+    ],
+    [
+     1.791,
+     4.40692,
+     -11.99539
+    ],
+    [
+     -7.95294,
+     4.40692,
+     -11.99539
+    ]
+   ],
+   "texture_filled": "s0_ceiling_filled.jpg",
+   "texture_diffusion": "s0_ceiling_diffusion.jpg"
+  },
+  {
+   "name": "s0_left",
+   "kind": "box",
+   "segment": 0,
+   "texture": "s0_left.png",
+   "hole_fraction": 0.7905,
+   "corners": [
+    [
+     -7.95294,
+     4.40692,
+     2.5
+    ],
+    [
+     -7.95294,
+     4.40692,
+     -11.99539
+    ],
+    [
+     -7.95294,
+     -1.6,
+     -11.99539
+    ],
+    [
+     -7.95294,
+     -1.6,
+     2.5
+    ]
+   ],
+   "texture_filled": "s0_left_filled.jpg",
+   "texture_diffusion": "s0_left_diffusion.jpg"
+  },
+  {
+   "name": "s0_right",
+   "kind": "box",
+   "segment": 0,
+   "texture": "s0_right.png",
+   "hole_fraction": 0.5339,
+   "corners": [
+    [
+     1.791,
+     4.40692,
+     -11.99539
+    ],
+    [
+     1.791,
+     4.40692,
+     2.5
+    ],
+    [
+     1.791,
+     -1.6,
+     2.5
+    ],
+    [
+     1.791,
+     -1.6,
+     -11.99539
+    ]
+   ],
+   "texture_filled": "s0_right_filled.jpg",
+   "texture_diffusion": "s0_right_diffusion.jpg"
+  },
+  {
+   "name": "s0_back",
+   "kind": "box",
+   "segment": 0,
+   "texture": "s0_back.png",
+   "hole_fraction": 0.14,
+   "corners": [
+    [
+     -7.95294,
+     4.40692,
+     -11.99539
+    ],
+    [
+     1.791,
+     4.40692,
+     -11.99539
+    ],
+    [
+     1.791,
+     -1.6,
+     -11.99539
+    ],
+    [
+     -7.95294,
+     -1.6,
+     -11.99539
+    ]
+   ],
+   "texture_filled": "s0_back_filled.jpg",
+   "texture_diffusion": "s0_back_diffusion.png",
+   "texture_patch": "s0_back_patch.png"
+  },
+  {
+   "name": "r_solid2",
+   "kind": "lathe",
+   "segment": 0,
+   "texture": "r_solid2.png",
+   "hole_fraction": 0.1051,
+   "axis": [
+    0.46119,
+    -3.75724
+   ],
+   "profile": [
+    [
+     0.0,
+     -1.6
+    ],
+    [
+     0.02582,
+     -1.6
+    ],
+    [
+     0.02582,
+     -1.59133
+    ],
+    [
+     0.03442,
+     -1.5826
+    ],
+    [
+     0.04303,
+     -1.57386
+    ],
+    [
+     0.05163,
+     -1.5651
+    ],
+    [
+     0.05163,
+     -1.55643
+    ],
+    [
+     0.06023,
+     -1.54766
+    ],
+    [
+     0.06023,
+     -1.53899
+    ],
+    [
+     0.06884,
+     -1.5302
+    ],
+    [
+     0.06884,
+     -1.52153
+    ],
+    [
+     0.06884,
+     -1.51287
+    ],
+    [
+     0.06884,
+     -1.5042
+    ],
+    [
+     0.06884,
+     -1.49553
+    ],
+    [
+     0.06884,
+     -1.48686
+    ],
+    [
+     0.06884,
+     -1.47819
+    ],
+    [
+     0.06884,
+     -1.46953
+    ],
+    [
+     0.06023,
+     -1.46097
+    ],
+    [
+     0.05163,
+     -1.4524
+    ],
+    [
+     0.05163,
+     -1.44373
+    ],
+    [
+     0.05163,
+     -1.43507
+    ],
+    [
+     0.04303,
+     -1.42648
+    ],
+    [
+     0.03442,
+     -1.41788
+    ],
+    [
+     0.02582,
+     -1.40926
+    ],
+    [
+     0.01721,
+     -1.40062
+    ],
+    [
+     0.0,
+     -1.40062
+    ]
+   ],
+   "texture_filled": "r_solid2_filled.jpg"
+  },
+  {
+   "name": "r_solid3",
+   "kind": "lathe",
+   "segment": 0,
+   "texture": "r_solid3.png",
+   "hole_fraction": 0.1071,
+   "axis": [
+    1.26891,
+    -5.66264
+   ],
+   "profile": [
+    [
+     0.0,
+     -1.6
+    ],
+    [
+     0.06375,
+     -1.6
+    ],
+    [
+     0.17843,
+     -1.58561
+    ],
+    [
+     0.17843,
+     -1.57256
+    ],
+    [
+     0.17843,
+     -1.5595
+    ],
+    [
+     0.17843,
+     -1.54644
+    ],
+    [
+     0.17843,
+     -1.53339
+    ],
+    [
+     0.19116,
+     -1.52012
+    ],
+    [
+     0.19116,
+     -1.50707
+    ],
+    [
+     0.19116,
+     -1.49401
+    ],
+    [
+     0.19116,
+     -1.48096
+    ],
+    [
+     0.19116,
+     -1.46791
+    ],
+    [
+     0.19116,
+     -1.45485
+    ],
+    [
+     0.19116,
+     -1.4418
+    ],
+    [
+     0.17843,
+     -1.42895
+    ],
+    [
+     0.17843,
+     -1.41589
+    ],
+    [
+     0.17843,
+     -1.40284
+    ],
+    [
+     0.17843,
+     -1.38978
+    ],
+    [
+     0.17843,
+     -1.37673
+    ],
+    [
+     0.17843,
+     -1.36367
+    ],
+    [
+     0.17843,
+     -1.35062
+    ],
+    [
+     0.17843,
+     -1.33756
+    ],
+    [
+     0.10199,
+     -1.32536
+    ],
+    [
+     0.0,
+     -1.32536
+    ]
+   ],
+   "texture_filled": "r_solid3_filled.jpg"
+  },
+  {
+   "name": "r_solid4",
+   "kind": "lathe",
+   "segment": 0,
+   "texture": "r_solid4.png",
+   "hole_fraction": 0.1077,
+   "axis": [
+    1.65624,
+    -7.05814
+   ],
+   "profile": [
+    [
+     0.0,
+     -0.79485
+    ],
+    [
+     0.02379,
+     -0.79485
+    ],
+    [
+     0.03964,
+     -0.77854
+    ],
+    [
+     0.10306,
+     -0.76213
+    ],
+    [
+     0.13476,
+     -0.74573
+    ],
+    [
+     0.13476,
+     -0.72945
+    ],
+    [
+     0.13476,
+     -0.71317
+    ],
+    [
+     0.13476,
+     -0.69689
+    ],
+    [
+     0.10306,
+     -0.6807
+    ],
+    [
+     0.08721,
+     -0.66446
+    ],
+    [
+     0.08721,
+     -0.64817
+    ],
+    [
+     0.08721,
+     -0.63188
+    ],
+    [
+     0.0555,
+     -0.61565
+    ],
+    [
+     0.03964,
+     -0.59938
+    ],
+    [
+     0.0,
+     -0.59938
+    ]
+   ],
+   "texture_filled": "r_solid4_filled.jpg"
+  },
+  {
+   "name": "t_tube1",
+   "kind": "tube",
+   "segment": 0,
+   "texture": "t_tube1.png",
+   "hole_fraction": 0.4945,
+   "tube": {
+    "center": [
+     -5.18765,
+     4.31582
+    ],
+    "radius": 0.0911,
+    "z": [
+     -8.94186,
+     -10.18841
+    ]
+   },
+   "texture_filled": "t_tube1_filled.jpg"
+  },
+  {
+   "name": "fg_cutout1",
+   "kind": "foreground",
+   "segment": 0,
+   "texture": "fg_cutout1.png",
+   "hole_fraction": 0.3388,
+   "corners": [
+    [
+     -0.37731,
+     1.04917,
+     -5.35186
+    ],
+    [
+     1.05535,
+     1.04917,
+     -5.35186
+    ],
+    [
+     1.05535,
+     -1.6,
+     -5.35186
+    ],
+    [
+     -0.37731,
+     -1.6,
+     -5.35186
+    ]
+   ]
+  },
+  {
+   "name": "fg_cutout2",
+   "kind": "foreground",
+   "segment": 0,
+   "texture": "fg_cutout2.png",
+   "hole_fraction": 0.6232,
+   "corners": [
+    [
+     -8.61811,
+     1.10423,
+     -9.30025
+    ],
+    [
+     -7.4055,
+     1.10423,
+     -9.30025
+    ],
+    [
+     -7.4055,
+     -1.6,
+     -9.30025
+    ],
+    [
+     -8.61811,
+     -1.6,
+     -9.30025
+    ]
+   ]
+  },
+  {
+   "name": "fg_cutout3",
+   "kind": "foreground",
+   "segment": 0,
+   "texture": "fg_cutout3.png",
+   "hole_fraction": 0.3396,
+   "corners": [
+    [
+     -3.52699,
+     -1.00498,
+     -4.73104
+    ],
+    [
+     -3.04115,
+     -1.00498,
+     -4.73104
+    ],
+    [
+     -3.04115,
+     -1.6,
+     -4.73104
+    ],
+    [
+     -3.52699,
+     -1.6,
+     -4.73104
+    ]
+   ]
+  },
+  {
+   "name": "fg_cutout4",
+   "kind": "foreground",
+   "segment": 0,
+   "texture": "fg_cutout4.png",
+   "hole_fraction": 0.6395,
+   "corners": [
+    [
+     -6.60999,
+     -0.07568,
+     -9.23829
+    ],
+    [
+     -5.54404,
+     -0.07568,
+     -9.23829
+    ],
+    [
+     -5.54404,
+     -1.6,
+     -9.23829
+    ],
+    [
+     -6.60999,
+     -1.6,
+     -9.23829
+    ]
+   ]
+  },
+  {
+   "name": "s0_front",
+   "kind": "box",
+   "segment": 0,
+   "texture": "s0_front.png",
+   "texture_filled": "s0_front_filled.jpg",
+   "hole_fraction": 1.0,
+   "corners": [
+    [
+     1.791003460207612,
+     4.406920415224913,
+     2.5
+    ],
+    [
+     -7.952941176470588,
+     4.406920415224913,
+     2.5
+    ],
+    [
+     -7.952941176470588,
+     -1.6,
+     2.5
+    ],
+    [
+     1.791003460207612,
+     -1.6,
+     2.5
+    ]
+   ],
+   "texture_diffusion": "s0_front_diffusion.jpg"
+  }
+ ],
+ "completion": {
+  "method": "diffusion",
+  "manifest": "completion.json",
+  "surfaces": [
+   "s0_back",
+   "s0_ceiling",
+   "s0_floor",
+   "s0_left",
+   "s0_right"
+  ],
+  "fallback": "push-pull for surfaces without texture_diffusion"
+ },
+ "patch_completion": {
+  "manifest": "patch_completion.json",
+  "surfaces": [
+   "s0_back",
+   "s0_ceiling",
+   "s0_floor",
+   "s0_left",
+   "s0_right"
+  ],
+  "fallback": "push-pull for surfaces without texture_patch"
+ },
+ "extension": {
+  "manifest": "extension.json",
+  "behind_m": 2.5,
+  "note": "room extended past the painting; everything added is generated"
+ }
+}
