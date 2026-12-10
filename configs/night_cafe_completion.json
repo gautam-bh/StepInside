@@ -1,0 +1,9 @@
+{
+  "negative_prompt": "photograph, photorealistic, people, human figures, text, signature, watermark, smooth gradient, blurry, modern furniture",
+  "prompts": {
+    "s0_floor": "A flat overhead texture of a wooden plank floor in Van Gogh's Night Cafe style, yellow-ochre and orange boards running in straight parallel lines, thick visible brushstrokes, continue the existing floor pattern, empty floor.",
+    "s0_ceiling": "A flat rectified texture of a dark green painted ceiling in Van Gogh's Night Cafe style, thick visible brushstrokes.",
+    "s0_left": "A flat straight-on texture of a deep red painted cafe wall in Van Gogh's style with a yellow-green wainscot along the bottom, thick visible brushstrokes, continue the existing colours, no objects.",
+    "s0_right": "A flat straight-on texture of a deep red painted cafe wall in Van Gogh's style with a yellow-green wainscot along the bottom, thick visible brushstrokes, continue the existing colours, no objects."
+  }
+}
