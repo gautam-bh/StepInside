@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "surfaces": {
+    "s0_floor": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, person, human figures, face, hands, animals, text, watermark, signature, photograph, modern, furniture, window",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat overhead texture of a floor of red and dark grey square tiles laid diagonally as a checkerboard of diamonds, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight, in shadow.",
+      "actual_seed": 678298986,
+      "device": "mps",
+      "seconds": 16.91,
+      "fingerprint": "333e8f3c94f506cd2141c8ad4736caa24b4a25235f86c015b83782e85dd71db2",
+      "output": "s0_floor_diffusion.png",
+      "inference_size": [
+        512,
+        408
+      ],
+      "content_size": [
+        512,
+        406
+      ]
+    },
+    "s0_back_right": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, person, human figures, face, hands, animals, text, watermark, signature, photograph, modern, furniture, window",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a plain grey plastered wall with a low skirting of small blue and white tiles at the bottom, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight, empty wall.",
+      "actual_seed": 239619350,
+      "device": "mps",
+      "seconds": 8.41,
+      "fingerprint": "27c2a19207d4b94c287919693dff3558ee07c31359b05fc909db942e8e5df81c",
+      "output": "s0_back_right_diffusion.png",
+      "inference_size": [
+        232,
+        512
+      ],
+      "content_size": [
+        228,
+        512
+      ]
+    },
+    "s2_floor": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, person, human figures, face, hands, animals, text, watermark, signature, photograph, modern, furniture, window",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat overhead texture of a floor of black and white marble square tiles laid diagonally as a checkerboard of diamonds, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight.",
+      "actual_seed": 1000268250,
+      "device": "mps",
+      "seconds": 17.37,
+      "fingerprint": "18f64b05e9d57907a015256f1fd584de2e085f561537b901a40ce0c748dad7bd",
+      "output": "s2_floor_diffusion.png",
+      "inference_size": [
+        424,
+        512
+      ],
+      "content_size": [
+        418,
+        512
+      ]
+    },
+    "s2_back": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, person, human figures, face, hands, animals, text, watermark, signature, photograph, modern, furniture, window",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a plain white plastered wall in soft daylight, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight, empty wall.",
+      "actual_seed": 564513455,
+      "device": "mps",
+      "seconds": 14.9,
+      "fingerprint": "a08d60efa0e8e0c17219e0616a44947e3c53bddd165571b03b6b2525dd4c6d44",
+      "output": "s2_back_diffusion.png",
+      "inference_size": [
+        512,
+        408
+      ],
+      "content_size": [
+        512,
+        406
+      ]
+    }
+  },
+  "source_scene": "hoogstraten_slippers",
+  "source_hash": "176cde1aae269529f7dd7c7458359001c9dcb2b224e29a0ae0511e71af971efa"
+}

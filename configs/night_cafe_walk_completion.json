@@ -1,0 +1,14 @@
+{
+  "note": "Walk mode version of the Night Cafe fill: same prompts as night_cafe_completion.json, for the walk annotation with the chairs and side tables cut out. Walk mode fills for Van Gogh's Night Cafe. The back wall has no holes. The left wall and ceiling are almost entirely outside the painting, so those fills are mostly invented. Prompts describe the style, not the painting by name: naming a famous painting made SD 1.5 repaint it from memory, figures included. Naming Van Gogh's style pulled the mostly unseen walls toward his blue and striped palettes, so these prompts name the colours instead.",
+  "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, smooth gradient, billiard table, chairs, tables, lamps, blue, cyan, stripes, white, window, door",
+  "rectangular_masks": [
+    "s0_floor",
+    "s0_right"
+  ],
+  "prompts": {
+    "s0_floor": "A flat overhead texture of a warm yellow ochre wooden plank floor, boards in straight parallel lines, thick impasto oil paint brushstrokes, warm yellow and light brown, empty floor.",
+    "s0_ceiling": "A flat rectified texture of a deep olive green painted ceiling, thick impasto oil paint brushstrokes, dark green, empty.",
+    "s0_left": "A flat straight-on texture of a plain blood red painted wall, thick impasto oil paint brushstrokes, deep red with a dark green band along the top, empty wall.",
+    "s0_right": "A flat straight-on texture of a plain blood red painted wall, thick impasto oil paint brushstrokes, deep red, continue the existing colours, empty wall."
+  }
+}

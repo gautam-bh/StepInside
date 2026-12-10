@@ -1,0 +1,15 @@
+{
+  "note": "Walk mode fills for Hammershoi's White Doors, Open Doors (1905). Prompts describe the style, not the painting. Both SD and patch copy are run; the walk uses patch copy for the plank floors.",
+  "negative_prompt": "people, person, human figures, face, furniture, chair, table, sink, mirror, window, lamp, picture frame, painting, text, watermark, signature, photograph, modern",
+  "prompts": {
+    "s0_floor": "A flat overhead texture of a bare dark brown wooden plank floor in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, long boards in straight parallel lines, empty floor.",
+    "s2_floor": "A flat overhead texture of a bare dark brown wooden plank floor in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, long boards in straight parallel lines, empty floor.",
+    "s0_right": "A flat straight-on texture of a plain pale grey plastered wall with a low grey skirting board in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+    "s0_back_top": "A flat straight-on texture of a plain pale grey plastered wall with a low grey skirting board in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+    "s0_back_left": "A flat straight-on texture of a plain pale grey plastered wall with a low grey skirting board in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+    "s0_back_right": "A flat straight-on texture of a plain pale grey plastered wall with a low grey skirting board in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+    "s1_left": "A flat straight-on texture of a white painted wooden door frame with simple mouldings in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight.",
+    "s2_right": "A flat straight-on texture of a plain pale grey plastered wall with a low grey skirting board in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+    "s2_back": "A flat straight-on texture of a plain pale grey plastered wall with a low grey skirting board in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall."
+  }
+}

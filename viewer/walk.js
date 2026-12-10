@@ -177,9 +177,51 @@ export async function setupWalk(v) {
       .forEach((mesh, i) => (mesh.renderOrder = 10 + i));
   }
 
+  // A painting with a long lens (the Slippers is about 120 mm) is like walking with
+  // binoculars, so walk_fov (degrees) eases the lens out once you leave the original
+  // camera and back in when you return to it.
+  const fov0 = camera.fov;
+  let lastFrame = performance.now();
+  function easeFov(now) {
+    const dt = Math.min(0.1, (now - lastFrame) / 1000);
+    lastFrame = now;
+    if (!cfg.walk_fov) return;
+    const away = walk.active && Math.hypot(camera.position.x, camera.position.z) > 0.2;
+    const target = away ? cfg.walk_fov : fov0;
+    if (Math.abs(camera.fov - target) < 0.01) return;
+    camera.fov += (target - camera.fov) * Math.min(1, 3 * dt);
+    camera.updateProjectionMatrix();
+  }
+
+  // Painted reflections (and things painted on the floor) only look right from the
+  // original camera. A scene can list cleaned copies of surfaces under fade in
+  // configs/walk_mode.json; they fade in over the first 1.5 m you walk.
+  const fades = [];
+  for (const [name, file] of Object.entries(cfg.fade || {})) {
+    const mesh = boxMeshes.find((b) => b.name === name);
+    if (!mesh) continue;
+    const tex = await new THREE.TextureLoader().loadAsync(`../scenes/${sceneName}/${file}`);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const over = new THREE.Mesh(mesh.geometry, new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide,
+      transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
+    over.visible = false;
+    scene.add(over);
+    fades.push({ mesh, over });
+  }
+  function updateFades() {
+    const k = Math.min(1, Math.max(0, (Math.hypot(camera.position.x, camera.position.z) - 0.2) / 1.5));
+    for (const { mesh, over } of fades) {
+      over.visible = walk.active && k > 0 && mesh.material.map !== mesh.userData.raw;
+      over.material.opacity = k;
+    }
+  }
+
   let frames = 0, last = performance.now();
   function frame(now) {
     frames++;
+    easeFov(now);
+    updateFades();
     if (walk.active) sortCutouts();
     if (!walk.active || now - last < 250) return;
     const fps = (1000 * frames) / (now - last);

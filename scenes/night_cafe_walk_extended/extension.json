@@ -1,0 +1,76 @@
+{
+  "behind_m": 2.5,
+  "front_z_before": -2.0629164729583143,
+  "steps": 25,
+  "guidance": 6.0,
+  "seed": 180,
+  "dtype": "float32",
+  "surfaces": {
+    "s0_left": {
+      "edge": "left",
+      "added_px": 72,
+      "added_m": 4.563,
+      "prompt": "A flat straight-on texture of a plain blood red painted wall, thick impasto oil paint brushstrokes, deep red with a dark green band along the top, empty wall.",
+      "whole_surface_generated": false,
+      "calls": 1,
+      "seconds": 18.8,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.35,
+          "detail_ratio": 0.99
+        }
+      ]
+    },
+    "s0_floor": {
+      "edge": "bottom",
+      "added_px": 293,
+      "added_m": 4.563,
+      "prompt": "A flat overhead texture of a warm yellow ochre wooden plank floor, boards in straight parallel lines, thick impasto oil paint brushstrokes, warm yellow and light brown, empty floor.",
+      "whole_surface_generated": false,
+      "calls": 0,
+      "seconds": 0.0,
+      "drift": []
+    },
+    "s0_ceiling": {
+      "edge": "top",
+      "added_px": 18,
+      "added_m": 4.563,
+      "prompt": "A flat rectified texture of a deep olive green painted ceiling, thick impasto oil paint brushstrokes, dark green, empty.",
+      "whole_surface_generated": false,
+      "calls": 3,
+      "seconds": 71.3,
+      "drift": [],
+      "note": "every seed was flagged by the safety checker; the added part uses the simple fill"
+    },
+    "s0_right": {
+      "edge": "right",
+      "added_px": 293,
+      "added_m": 4.563,
+      "prompt": "A flat straight-on texture of a plain blood red painted wall, thick impasto oil paint brushstrokes, deep red, continue the existing colours, empty wall.",
+      "whole_surface_generated": false,
+      "calls": 1,
+      "seconds": 18.5,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.4,
+          "detail_ratio": 1.542
+        }
+      ]
+    }
+  },
+  "base_fill": "diffusion",
+  "front": {
+    "prompt": "A flat straight-on texture of a blood red painted wall with a dark green band along the top, thick impasto oil paint brushstrokes, warm yellow gaslight, empty wall.",
+    "copied_from": null,
+    "size": [
+      843,
+      351
+    ],
+    "seconds": 15.2
+  },
+  "sd_calls": 7,
+  "sd_seconds": 113.2,
+  "flagged": 4
+}

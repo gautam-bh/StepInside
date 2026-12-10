@@ -1,0 +1,12 @@
+{
+  "note": "Walk mode fills for Samuel van Hoogstraten's View of an Interior (The Slippers). Prompts describe the style, not the painting. The two diamond tile floors also get a patch copy fill, which the walk uses.",
+  "negative_prompt": "people, person, human figures, face, hands, animals, text, watermark, signature, photograph, modern, furniture, window",
+  "prompts": {
+    "s0_floor": "A flat overhead texture of a floor of red and dark grey square tiles laid diagonally as a checkerboard of diamonds, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight, in shadow.",
+    "s0_back_top": "A flat straight-on texture of a plain grey plastered wall in shadow, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight, empty wall.",
+    "s0_back_left": "A flat straight-on texture of a plain grey plastered wall with a low skirting of small blue and white tiles at the bottom, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight, empty wall.",
+    "s0_back_right": "A flat straight-on texture of a plain grey plastered wall with a low skirting of small blue and white tiles at the bottom, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight, empty wall.",
+    "s2_floor": "A flat overhead texture of a floor of black and white marble square tiles laid diagonally as a checkerboard of diamonds, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight.",
+    "s2_back": "A flat straight-on texture of a plain white plastered wall in soft daylight, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight, empty wall."
+  }
+}

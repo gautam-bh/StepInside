@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "surfaces": {
+    "s0_floor": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, smooth gradient, billiard table, chairs, tables, lamps, blue, cyan, stripes, white, window, door",
+      "dtype": "float32",
+      "mask_rectangles": true,
+      "prompt": "A flat overhead texture of a warm yellow ochre wooden plank floor, boards in straight parallel lines, thick impasto oil paint brushstrokes, warm yellow and light brown, empty floor.",
+      "actual_seed": 678298986,
+      "device": "mps",
+      "seconds": 20.15,
+      "fingerprint": "f3b4d4b4d209d597addd18f79324b01467e8f291b0092f86fba8b2b3c7b61f0b",
+      "output": "s0_floor_diffusion.png",
+      "inference_size": [
+        504,
+        512
+      ],
+      "content_size": [
+        503,
+        512
+      ]
+    },
+    "s0_ceiling": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, smooth gradient, billiard table, chairs, tables, lamps, blue, cyan, stripes, white, window, door",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat rectified texture of a deep olive green painted ceiling, thick impasto oil paint brushstrokes, dark green, empty.",
+      "actual_seed": 1760961359,
+      "device": "mps",
+      "seconds": 18.57,
+      "fingerprint": "7ce4a41bf1abfe37681c8ddb6aa896fe2135542f8a85198f3193230f297a01f8",
+      "output": "s0_ceiling_diffusion.png",
+      "inference_size": [
+        504,
+        512
+      ],
+      "content_size": [
+        503,
+        512
+      ]
+    },
+    "s0_left": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, smooth gradient, billiard table, chairs, tables, lamps, blue, cyan, stripes, white, window, door",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a plain blood red painted wall, thick impasto oil paint brushstrokes, deep red with a dark green band along the top, empty wall.",
+      "actual_seed": 1216355991,
+      "device": "mps",
+      "seconds": 7.95,
+      "fingerprint": "7801f9a60ad00f1b660ca9d53651e69dc960530a6637742222e716cac72c8ea6",
+      "output": "s0_left_diffusion.png",
+      "inference_size": [
+        512,
+        216
+      ],
+      "content_size": [
+        512,
+        209
+      ]
+    },
+    "s0_right": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, smooth gradient, billiard table, chairs, tables, lamps, blue, cyan, stripes, white, window, door",
+      "dtype": "float32",
+      "mask_rectangles": true,
+      "prompt": "A flat straight-on texture of a plain blood red painted wall, thick impasto oil paint brushstrokes, deep red, continue the existing colours, empty wall.",
+      "actual_seed": 69265528,
+      "device": "mps",
+      "seconds": 8.75,
+      "fingerprint": "aa76d9673dd653add54bdfa32bb9c4b4436bdb4a511c22899dbb0ea090cbd412",
+      "output": "s0_right_diffusion.png",
+      "inference_size": [
+        512,
+        216
+      ],
+      "content_size": [
+        512,
+        209
+      ]
+    }
+  },
+  "source_scene": "night_cafe_walk",
+  "source_hash": "04453ad253b76ef39a439e493234c8ad11192bf6173dc8e244144e3aec86705b"
+}

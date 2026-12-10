@@ -212,6 +212,7 @@ await Promise.all(meta.planes.map(async (p) => {
         "#include <map_fragment>\n if (diffuseColor.a < 0.5) diffuseColor = vec4(1.0, 0.0, 1.0, 1.0);\n diffuseColor.a = 1.0;");
     };
     const mesh = new THREE.Mesh(geo, mat);
+    mesh.name = p.name;
     mesh.userData = { raw, filled, completed, patched };
     boxMeshes.push(mesh);
     scene.add(mesh);

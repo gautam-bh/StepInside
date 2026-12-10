@@ -1,0 +1,715 @@
+{
+  "image": "hoogstraten_slippers.jpg",
+  "width": 1280,
+  "height": 1904,
+  "focal": 6500.044444444445,
+  "principal": [
+    656.0,
+    420.0
+  ],
+  "boxes": [
+    {
+      "x": [
+        -1.337062937062937,
+        1.2923076923076924
+      ],
+      "y": [
+        -1.6,
+        1.426573426573427
+      ],
+      "z": [
+        -7.0081341719077574,
+        -9.090971250971252
+      ]
+    },
+    {
+      "x": [
+        -0.45375661375661375,
+        0.3623280423280424
+      ],
+      "y": [
+        -1.6,
+        0.49100529100529106
+      ],
+      "z": [
+        -9.090971250971252,
+        -11.005366255144034
+      ]
+    },
+    {
+      "x": [
+        -1.9598784194528878,
+        1.9550151975683892
+      ],
+      "y": [
+        -1.6,
+        1.507598784194529
+      ],
+      "z": [
+        -11.005366255144034,
+        -15.805579196217495
+      ]
+    }
+  ],
+  "planes": [
+    {
+      "name": "s0_floor",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_floor.png",
+      "hole_fraction": 0.3982,
+      "corners": [
+        [
+          -1.33706,
+          -1.6,
+          -9.09097
+        ],
+        [
+          1.29231,
+          -1.6,
+          -9.09097
+        ],
+        [
+          1.29231,
+          -1.6,
+          -7.00813
+        ],
+        [
+          -1.33706,
+          -1.6,
+          -7.00813
+        ]
+      ],
+      "texture_filled": "s0_floor_filled.jpg"
+    },
+    {
+      "name": "s0_ceiling",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_ceiling.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          -1.33706,
+          1.42657,
+          -7.00813
+        ],
+        [
+          1.29231,
+          1.42657,
+          -7.00813
+        ],
+        [
+          1.29231,
+          1.42657,
+          -9.09097
+        ],
+        [
+          -1.33706,
+          1.42657,
+          -9.09097
+        ]
+      ],
+      "texture_filled": "s0_ceiling_filled.jpg"
+    },
+    {
+      "name": "s0_left",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_left.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          -1.33706,
+          1.42657,
+          -7.00813
+        ],
+        [
+          -1.33706,
+          1.42657,
+          -9.09097
+        ],
+        [
+          -1.33706,
+          -1.6,
+          -9.09097
+        ],
+        [
+          -1.33706,
+          -1.6,
+          -7.00813
+        ]
+      ],
+      "texture_filled": "s0_left_filled.jpg"
+    },
+    {
+      "name": "s0_right",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_right.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          1.29231,
+          1.42657,
+          -9.09097
+        ],
+        [
+          1.29231,
+          1.42657,
+          -7.00813
+        ],
+        [
+          1.29231,
+          -1.6,
+          -7.00813
+        ],
+        [
+          1.29231,
+          -1.6,
+          -9.09097
+        ]
+      ],
+      "texture_filled": "s0_right_filled.jpg"
+    },
+    {
+      "name": "s0_back_top",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_back_top.png",
+      "hole_fraction": 0.9298,
+      "corners": [
+        [
+          -1.33706,
+          1.42657,
+          -9.09097
+        ],
+        [
+          1.29231,
+          1.42657,
+          -9.09097
+        ],
+        [
+          1.29231,
+          0.49101,
+          -9.09097
+        ],
+        [
+          -1.33706,
+          0.49101,
+          -9.09097
+        ]
+      ],
+      "texture_filled": "s0_back_top_filled.jpg"
+    },
+    {
+      "name": "s0_back_left",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_back_left.png",
+      "hole_fraction": 0.4747,
+      "corners": [
+        [
+          -1.33706,
+          0.49101,
+          -9.09097
+        ],
+        [
+          -0.45376,
+          0.49101,
+          -9.09097
+        ],
+        [
+          -0.45376,
+          -1.6,
+          -9.09097
+        ],
+        [
+          -1.33706,
+          -1.6,
+          -9.09097
+        ]
+      ],
+      "texture_filled": "s0_back_left_filled.jpg"
+    },
+    {
+      "name": "s0_back_right",
+      "kind": "box",
+      "segment": 0,
+      "texture": "s0_back_right.png",
+      "hole_fraction": 0.4526,
+      "corners": [
+        [
+          0.36233,
+          0.49101,
+          -9.09097
+        ],
+        [
+          1.29231,
+          0.49101,
+          -9.09097
+        ],
+        [
+          1.29231,
+          -1.6,
+          -9.09097
+        ],
+        [
+          0.36233,
+          -1.6,
+          -9.09097
+        ]
+      ],
+      "texture_filled": "s0_back_right_filled.jpg"
+    },
+    {
+      "name": "s1_floor",
+      "kind": "box",
+      "segment": 1,
+      "texture": "s1_floor.png",
+      "hole_fraction": 0.0,
+      "corners": [
+        [
+          -0.45376,
+          -1.6,
+          -11.00537
+        ],
+        [
+          0.36233,
+          -1.6,
+          -11.00537
+        ],
+        [
+          0.36233,
+          -1.6,
+          -9.09097
+        ],
+        [
+          -0.45376,
+          -1.6,
+          -9.09097
+        ]
+      ],
+      "texture_filled": "s1_floor_filled.jpg"
+    },
+    {
+      "name": "s1_ceiling",
+      "kind": "box",
+      "segment": 1,
+      "texture": "s1_ceiling.png",
+      "hole_fraction": 0.0,
+      "corners": [
+        [
+          -0.45376,
+          0.49101,
+          -9.09097
+        ],
+        [
+          0.36233,
+          0.49101,
+          -9.09097
+        ],
+        [
+          0.36233,
+          0.49101,
+          -11.00537
+        ],
+        [
+          -0.45376,
+          0.49101,
+          -11.00537
+        ]
+      ],
+      "texture_filled": "s1_ceiling_filled.jpg"
+    },
+    {
+      "name": "s1_left",
+      "kind": "box",
+      "segment": 1,
+      "texture": "s1_left.png",
+      "hole_fraction": 0.0,
+      "corners": [
+        [
+          -0.45376,
+          0.49101,
+          -9.09097
+        ],
+        [
+          -0.45376,
+          0.49101,
+          -11.00537
+        ],
+        [
+          -0.45376,
+          -1.6,
+          -11.00537
+        ],
+        [
+          -0.45376,
+          -1.6,
+          -9.09097
+        ]
+      ],
+      "texture_filled": "s1_left_filled.jpg"
+    },
+    {
+      "name": "s1_right",
+      "kind": "box",
+      "segment": 1,
+      "texture": "s1_right.png",
+      "hole_fraction": 0.0334,
+      "corners": [
+        [
+          0.36233,
+          0.49101,
+          -11.00537
+        ],
+        [
+          0.36233,
+          0.49101,
+          -9.09097
+        ],
+        [
+          0.36233,
+          -1.6,
+          -9.09097
+        ],
+        [
+          0.36233,
+          -1.6,
+          -11.00537
+        ]
+      ],
+      "texture_filled": "s1_right_filled.jpg"
+    },
+    {
+      "name": "s2_floor",
+      "kind": "box",
+      "segment": 2,
+      "texture": "s2_floor.png",
+      "hole_fraction": 0.7595,
+      "corners": [
+        [
+          -1.95988,
+          -1.6,
+          -15.80558
+        ],
+        [
+          1.95502,
+          -1.6,
+          -15.80558
+        ],
+        [
+          1.95502,
+          -1.6,
+          -11.00537
+        ],
+        [
+          -1.95988,
+          -1.6,
+          -11.00537
+        ]
+      ],
+      "texture_filled": "s2_floor_filled.jpg"
+    },
+    {
+      "name": "s2_ceiling",
+      "kind": "box",
+      "segment": 2,
+      "texture": "s2_ceiling.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          -1.95988,
+          1.5076,
+          -11.00537
+        ],
+        [
+          1.95502,
+          1.5076,
+          -11.00537
+        ],
+        [
+          1.95502,
+          1.5076,
+          -15.80558
+        ],
+        [
+          -1.95988,
+          1.5076,
+          -15.80558
+        ]
+      ],
+      "texture_filled": "s2_ceiling_filled.jpg"
+    },
+    {
+      "name": "s2_left",
+      "kind": "box",
+      "segment": 2,
+      "texture": "s2_left.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          -1.95988,
+          1.5076,
+          -11.00537
+        ],
+        [
+          -1.95988,
+          1.5076,
+          -15.80558
+        ],
+        [
+          -1.95988,
+          -1.6,
+          -15.80558
+        ],
+        [
+          -1.95988,
+          -1.6,
+          -11.00537
+        ]
+      ],
+      "texture_filled": "s2_left_filled.jpg"
+    },
+    {
+      "name": "s2_right",
+      "kind": "box",
+      "segment": 2,
+      "texture": "s2_right.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          1.95502,
+          1.5076,
+          -15.80558
+        ],
+        [
+          1.95502,
+          1.5076,
+          -11.00537
+        ],
+        [
+          1.95502,
+          -1.6,
+          -11.00537
+        ],
+        [
+          1.95502,
+          -1.6,
+          -15.80558
+        ]
+      ],
+      "texture_filled": "s2_right_filled.jpg"
+    },
+    {
+      "name": "s2_back",
+      "kind": "box",
+      "segment": 2,
+      "texture": "s2_back.png",
+      "hole_fraction": 0.8559,
+      "corners": [
+        [
+          -1.95988,
+          1.5076,
+          -15.80558
+        ],
+        [
+          1.95502,
+          1.5076,
+          -15.80558
+        ],
+        [
+          1.95502,
+          -1.6,
+          -15.80558
+        ],
+        [
+          -1.95988,
+          -1.6,
+          -15.80558
+        ]
+      ],
+      "texture_filled": "s2_back_filled.jpg"
+    },
+    {
+      "name": "o_table_front",
+      "kind": "box",
+      "segment": 2,
+      "texture": "o_table_front.png",
+      "hole_fraction": 0.0,
+      "corners": [
+        [
+          -0.63526,
+          -0.64,
+          -15.40751
+        ],
+        [
+          0.03319,
+          -0.64,
+          -15.40751
+        ],
+        [
+          0.03319,
+          -1.6,
+          -15.40751
+        ],
+        [
+          -0.63526,
+          -1.6,
+          -15.40751
+        ]
+      ],
+      "texture_filled": "o_table_front_filled.jpg"
+    },
+    {
+      "name": "o_table_left",
+      "kind": "box",
+      "segment": 2,
+      "texture": "o_table_left.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          -0.63526,
+          -0.64,
+          -15.80558
+        ],
+        [
+          -0.63526,
+          -0.64,
+          -15.40751
+        ],
+        [
+          -0.63526,
+          -1.6,
+          -15.40751
+        ],
+        [
+          -0.63526,
+          -1.6,
+          -15.80558
+        ]
+      ],
+      "texture_filled": "o_table_left_filled.jpg"
+    },
+    {
+      "name": "o_table_right",
+      "kind": "box",
+      "segment": 2,
+      "texture": "o_table_right.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          0.03319,
+          -0.64,
+          -15.40751
+        ],
+        [
+          0.03319,
+          -0.64,
+          -15.80558
+        ],
+        [
+          0.03319,
+          -1.6,
+          -15.80558
+        ],
+        [
+          0.03319,
+          -1.6,
+          -15.40751
+        ]
+      ],
+      "texture_filled": "o_table_right_filled.jpg"
+    },
+    {
+      "name": "o_table_top",
+      "kind": "box",
+      "segment": 2,
+      "texture": "o_table_top.png",
+      "hole_fraction": 0.0,
+      "corners": [
+        [
+          -0.63526,
+          -0.64,
+          -15.80558
+        ],
+        [
+          0.03319,
+          -0.64,
+          -15.80558
+        ],
+        [
+          0.03319,
+          -0.64,
+          -15.40751
+        ],
+        [
+          -0.63526,
+          -0.64,
+          -15.40751
+        ]
+      ],
+      "texture_filled": "o_table_top_filled.jpg"
+    },
+    {
+      "name": "o_table_back",
+      "kind": "box",
+      "segment": 2,
+      "texture": "o_table_back.png",
+      "hole_fraction": 1.0,
+      "corners": [
+        [
+          0.03319,
+          -0.64,
+          -15.80558
+        ],
+        [
+          -0.63526,
+          -0.64,
+          -15.80558
+        ],
+        [
+          -0.63526,
+          -1.6,
+          -15.80558
+        ],
+        [
+          0.03319,
+          -1.6,
+          -15.80558
+        ]
+      ],
+      "texture_filled": "o_table_back_filled.jpg"
+    },
+    {
+      "name": "fg_chair",
+      "kind": "foreground",
+      "segment": 0,
+      "texture": "fg_chair.png",
+      "hole_fraction": 0.1278,
+      "corners": [
+        [
+          0.18638,
+          -0.54463,
+          -15.73384
+        ],
+        [
+          0.52284,
+          -0.54463,
+          -15.73384
+        ],
+        [
+          0.52284,
+          -1.49349,
+          -15.73384
+        ],
+        [
+          0.18638,
+          -1.49349,
+          -15.73384
+        ]
+      ]
+    }
+  ]
+}

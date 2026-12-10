@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "surfaces": {
+    "s0_floor": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 181,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, woman, person, face, hands, chair, furniture, text, signature, watermark, photograph, blurry, bright colors",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat overhead texture of a bare wooden plank floor in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, long grey-brown boards in straight parallel lines, empty floor.",
+      "actual_seed": 678298987,
+      "device": "mps",
+      "seconds": 22.77,
+      "fingerprint": "094419c5910b81f2ee3be381f9a190202f1082adc5100bf571ca994c24466065",
+      "output": "s0_floor_diffusion.png",
+      "inference_size": [
+        512,
+        224
+      ],
+      "content_size": [
+        512,
+        224
+      ]
+    },
+    "s0_right": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, woman, person, face, hands, chair, furniture, text, signature, watermark, photograph, blurry, bright colors",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a plain dark grey-brown wall in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, simple panelling, empty wall.",
+      "actual_seed": 69265528,
+      "device": "mps",
+      "seconds": 11.54,
+      "fingerprint": "05775cd61cba678f5de636ef4c097e2221a7c191fdb57046adcee31146683b23",
+      "output": "s0_right_diffusion.png",
+      "inference_size": [
+        256,
+        512
+      ],
+      "content_size": [
+        256,
+        512
+      ]
+    },
+    "s0_back_top": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, woman, person, face, hands, chair, furniture, text, signature, watermark, photograph, blurry, bright colors",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a plain grey plastered wall with a white cornice and panel mouldings in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+      "actual_seed": 592413402,
+      "device": "mps",
+      "seconds": 7.98,
+      "fingerprint": "d85283c96456eee4ee55cc083789dac2d3c5d2adfbf9ab820c921517aaeeb1fd",
+      "output": "s0_back_top_diffusion.png",
+      "inference_size": [
+        512,
+        184
+      ],
+      "content_size": [
+        512,
+        179
+      ]
+    },
+    "s0_back_left": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, woman, person, face, hands, chair, furniture, text, signature, watermark, photograph, blurry, bright colors",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "inference_regions": [
+        [
+          0.0,
+          0.5,
+          0.56,
+          1.0
+        ]
+      ],
+      "prompt": "A flat straight-on texture of a plain grey plastered wall with white wainscot panelling below in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall with nothing in front of it.",
+      "actual_seed": 1300116997,
+      "device": "mps",
+      "seconds": 56.21,
+      "fingerprint": "7fc29ee25193f05fd22eae022a4078be48ad8ed4e669fe5dcdf070e40111a19b",
+      "output": "s0_back_left_diffusion.png",
+      "inference_size": [
+        432,
+        512
+      ],
+      "content_size": [
+        425,
+        512
+      ]
+    },
+    "s0_back_right": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 181,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, woman, person, face, hands, chair, furniture, text, signature, watermark, photograph, blurry, bright colors",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a plain grey plastered wall with white wainscot panelling below in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall with nothing in front of it.",
+      "actual_seed": 239619351,
+      "device": "mps",
+      "seconds": 14.68,
+      "fingerprint": "320316012cf916232359381d360c440e94b5ab807b7c4af4d963480d325434de",
+      "output": "s0_back_right_diffusion.png",
+      "inference_size": [
+        336,
+        512
+      ],
+      "content_size": [
+        333,
+        512
+      ]
+    },
+    "s1_left": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, woman, person, face, hands, chair, furniture, text, signature, watermark, photograph, blurry, bright colors",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a dim grey wall in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+      "actual_seed": 1521478783,
+      "device": "mps",
+      "seconds": 16.89,
+      "fingerprint": "2ed48063c8b6e7c38082c2771e200baeb23b971d8a356fc8bce1561f64ae5b6d",
+      "output": "s1_left_diffusion.png",
+      "inference_size": [
+        512,
+        432
+      ],
+      "content_size": [
+        512,
+        427
+      ]
+    },
+    "s1_right": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, woman, person, face, hands, chair, furniture, text, signature, watermark, photograph, blurry, bright colors",
+      "dtype": "float32",
+      "mask_rectangles": true,
+      "prompt": "A flat straight-on texture of a dim grey wall in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+      "actual_seed": 212128158,
+      "device": "mps",
+      "seconds": 17.02,
+      "fingerprint": "5bad11c23cdfec53c912be24894b3f2391bc01c9deac455ac880598e4b4f7520",
+      "output": "s1_right_diffusion.png",
+      "inference_size": [
+        512,
+        432
+      ],
+      "content_size": [
+        512,
+        427
+      ]
+    },
+    "s1_back": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, woman, person, face, hands, chair, furniture, text, signature, watermark, photograph, blurry, bright colors",
+      "dtype": "float32",
+      "mask_rectangles": true,
+      "prompt": "A flat straight-on texture of a dim grey wall with a white panelled door frame in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+      "actual_seed": 770265775,
+      "device": "mps",
+      "seconds": 8.68,
+      "fingerprint": "dafd30cc188df901b4fa24d00b5d0f185d0d46a58a2adfa0190d06d00a3175d3",
+      "output": "s1_back_diffusion.png",
+      "inference_size": [
+        224,
+        512
+      ],
+      "content_size": [
+        221,
+        512
+      ]
+    }
+  },
+  "source_scene": "hammershoi_strandgade",
+  "source_hash": "f4a2e694ceb900f6e0182249e3e6e70c3cce4943c3da4faacea19406f5b30b06"
+}

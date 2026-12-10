@@ -868,6 +868,108 @@ Two practical findings:
 `render_views.py` does, so the 2 m room and the 11 m one are both shown with a
 step that reveals something.
 
+## Walk mode
+
+For the CS180 final demo I added a walk mode on top of the same viewer, after
+the feedback that it should feel more like walking around inside the picture,
+the way you would in a game.
+
+```bash
+python3 scripts/demo_walk.py
+```
+
+This opens a home page with every room. Click one, click the view, then use the
+mouse to look and WASD to walk (Shift runs, Esc frees the mouse). F, C and V
+switch between the simple, patch copy and Stable Diffusion fills, and clicking
+the active fill again shows in magenta what the picture never showed. The
+readout in the corner says how much of the current view is made up. The page
+only serves files that are already in the repo, so it needs no model or GPU.
+The walls, the furniture boxes, the round solids and the cutouts are solid, so
+you can't walk through them. Cutouts that fit inside the room are depth tested
+while walking, so a wall in front of one (a doorway's side) hides it.
+
+**Extending the room past the frame.** `scripts/extend_room.py` continues the
+first box's floor, ceiling and side walls toward the original camera and
+1.5 to 2.5 m past it, then adds a front wall, so you can turn all the way
+around. It works in texture space one strip at a time: SD 1.5 inpaints each
+strip with the end of the previous one as context, and each strip is color
+matched (mean and spread in CIE Lab) to the picture's own texels at that edge,
+so the extension doesn't drift in color. The front wall is generated from the
+edges of the walls around it, unfolded onto it. A face the picture never shows
+at all can take the texture of a face it does show (the backs of the Backrooms
+pillars and its front wall) or be generated whole from a prompt (the walls of
+the Slippers' back room). SD 1.5 can't keep a regular pattern straight, so a
+tiled floor can be mirrored past the frame instead (`tile`), and a surface can
+start from the patch copy fill in both fills (`patch_planes`). Everything it
+adds stays a hole in the raw textures, so hole view and the readout still count
+it as made up. The settings for each room are in `configs/walk_extension.json`,
+and each extended scene has an `extension.json` with the prompts, timings and
+per strip drift.
+
+```bash
+.venv/bin/python scripts/extend_room.py scenes/poolrooms_completion \
+  --out scenes/poolrooms_extended --config configs/poolrooms_completion.json --behind 2.5
+```
+
+TABLE
+
+**Which rooms.** The Night Café, the Bedroom and Las Meninas walk from new
+annotations next to the original ones (`data/annotations/*_walk.json`; the
+originals are unchanged). The automatic cutouts missed most of the furniture
+and some of the figures, so those were painted on the floor and walls and
+stretched as you walked, and the Infanta's cutout started at her neckline, so
+her head stayed on the back wall. In the walk versions I cut out the café's
+chairs and side tables (one card per table group), the Bedroom's bed and table,
+and every figure in Las Meninas, each whole on one card. Where two figures
+overlap, the nearer card keeps the pixels. Van Gogh's bed doesn't follow the
+room's vanishing point, so it is a card at its footboard rather than a box.
+
+I also added rooms that a box fits well, all annotated by hand:
+
+- Samuel van Hoogstraten's *View of an Interior (The Slippers)*: a room, a
+  doorway and a second room, so three boxes. The diamond floor tiles are squares
+  turned 45 degrees, so a tile's height over its width is (y - vy) / f, which
+  gives the horizon and the focal length. At 1.6 m eye height the doorway then
+  comes out 0.83 by 2.05 m and the table 0.9 m high. The table is a box and the
+  chair a card. It's painted with a long lens (about 120 mm), so walk mode eases
+  out to a 50 degree view once you start walking (`walk_fov` in
+  `configs/walk_mode.json`).
+- Hammershøi's *White Doors, Open Doors* (1905), an empty flat with two open
+  doors and a second room. The doors set the horizon: with it at y = 244 the
+  doorway, both open leaves and the far door all come out about 2.05 m tall.
+  Nothing in it gives the depth cleanly, so the focal length is a normal 35 mm.
+- Hammershøi's *Interior, Strandgade 30*: plain walls and a doorway into a
+  second room. The vanishing point comes from the floorboards, and the eye
+  level agrees with the door's height.
+- *The Backrooms* and *The Poolrooms*, which are 3D renders by other people,
+  not paintings. The Poolrooms focal length comes from its square floor tiles.
+  Seven of its columns are round solids: three measured and four more placed on
+  the grid the measured ones stand on. The water's reflections only look right
+  from where the render was made, so as you walk away from that spot the pool
+  fades over 1.5 m to plain water tiled from its calmest patch (`fade` in
+  `configs/walk_mode.json`). The pool ladder is two cards, one per rail.
+
+I took the Mona Lisa and the Arnolfini Portrait off the walk page (shallow
+rooms with little to walk into), and the Last Supper, whose end figures are
+painted on its side walls. They still open in the normal viewer.
+
+On plain walls, carpet and tiles SD 1.5 likes to invent things: it painted a
+sink, a mirror, a window and neon stripes into the Hammershøi, Backrooms and
+Poolrooms holes, grey fuzz over the Night Café's boards, and its safety checker
+flags every Bedroom floor. Patch copy repeats what is already there, so those
+surfaces start from it (`"base": "patch"` or `patch_planes`), and the home page
+opens the Hammershøi, the Backrooms and the Poolrooms in patch mode.
+
+**Limits.** Everything past the frame is a plausible guess, not what was there.
+Cutouts are still flat cards: from the side the Las Meninas figures and the
+café's table groups are cards, and a card can't show what the figure in front
+hid (Velázquez has no legs from the side). Van Gogh's perspective isn't
+consistent, so his rooms come out big: the Night Café is about 23 by 24 m at
+1.6 m eye height. On the Poolrooms the columns past the seventh are still
+painted on the walls. SD 1.5 likes to paint new people next to painted ones:
+the Music Lesson and Las Meninas extensions needed negative prompts on each
+surface and a second run.
+
 ## Layout
 
 ```
@@ -883,8 +985,9 @@ scripts/        annotate.py · show_annotation.py · build_scene.py · render_vi
                 complete_scene.py (diffusion) · complete_patches.py (patch copy) · render_completion.py
                 evaluate_completion.py · clean_hallway_masks.py · demo_diffusion.py · serve.py · build_site.py
                 eval_back_wall.py (back-wall IoU against the saved annotations)
+                demo_walk.py · extend_room.py (walk mode home page; room extended past the frame)
 configs/        completion prompts, donor/inference regions and accessory masks, one JSON per demo
-viewer/         three.js interactive viewer (loads scenes/<name>/scene.json)
+viewer/         three.js interactive viewer (loads scenes/<name>/scene.json); walk.js is walk mode, home.html its picker
 site/           local gallery page; examples.json is generated by build_site.py
 data/images/    input photos and paintings
 data/annotations/  per-scene annotation JSON

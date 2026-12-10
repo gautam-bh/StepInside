@@ -1,0 +1,133 @@
+{
+  "behind_m": 2.5,
+  "front_z_before": -2.1751633986928103,
+  "steps": 25,
+  "guidance": 6.0,
+  "seed": 180,
+  "dtype": "float32",
+  "surfaces": {
+    "s0_left": {
+      "edge": "left",
+      "added_px": 849,
+      "added_m": 4.675,
+      "prompt": "A flat straight-on texture of pale yellow wallpaper with a faint repeating chevron pattern, evenly lit by fluorescent light, empty wall.",
+      "whole_surface_generated": false,
+      "calls": 3,
+      "seconds": 56.4,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.15,
+          "detail_ratio": 0.873
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.61,
+          "detail_ratio": 0.985
+        },
+        {
+          "strip": 2,
+          "delta_e": 0.68,
+          "detail_ratio": 1.144
+        }
+      ]
+    },
+    "s0_right": {
+      "edge": "right",
+      "added_px": 849,
+      "added_m": 4.675,
+      "prompt": "A flat straight-on texture of pale yellow wallpaper with a faint repeating chevron pattern, evenly lit by fluorescent light, empty wall.",
+      "whole_surface_generated": false,
+      "calls": 3,
+      "seconds": 56.6,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.23,
+          "detail_ratio": 1.688
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.16,
+          "detail_ratio": 2.226
+        },
+        {
+          "strip": 2,
+          "delta_e": 0.51,
+          "detail_ratio": 2.859
+        }
+      ]
+    },
+    "o_pillar_left_left": {
+      "copied_from": "o_pillar_right_left"
+    },
+    "o_pillar_left_top": {
+      "copied_from": "o_pillar_right_left"
+    },
+    "o_pillar_left_back": {
+      "copied_from": "o_pillar_right_left"
+    },
+    "o_pillar_right_front": {
+      "copied_from": "o_pillar_right_left"
+    },
+    "o_pillar_right_right": {
+      "copied_from": "o_pillar_right_left"
+    },
+    "o_pillar_right_top": {
+      "copied_from": "o_pillar_right_left"
+    },
+    "o_pillar_right_back": {
+      "copied_from": "o_pillar_right_left"
+    },
+    "s0_floor": {
+      "edge": "bottom",
+      "added_px": 1111,
+      "added_m": 4.675,
+      "prompt": "A flat overhead texture of a worn mono-yellow office carpet, uniform fine pile, dull ochre, evenly lit, empty floor.",
+      "whole_surface_generated": false,
+      "calls": 2,
+      "seconds": 52.5,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 1.99,
+          "detail_ratio": 2.091
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.15,
+          "detail_ratio": 3.178
+        }
+      ]
+    },
+    "s0_ceiling": {
+      "edge": "top",
+      "added_px": 931,
+      "added_m": 4.675,
+      "prompt": "A flat texture of a suspended office ceiling, off-white acoustic ceiling tiles in a regular grid with a few rectangular glowing fluorescent light panels.",
+      "whole_surface_generated": false,
+      "calls": 1,
+      "seconds": 19.4,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.37,
+          "detail_ratio": 1.493
+        }
+      ]
+    }
+  },
+  "base_fill": "patch",
+  "front": {
+    "prompt": null,
+    "copied_from": "o_pillar_right_left",
+    "size": [
+      1024,
+      224
+    ],
+    "seconds": 0.0
+  },
+  "sd_calls": 9,
+  "sd_seconds": 174.9,
+  "flagged": 0
+}

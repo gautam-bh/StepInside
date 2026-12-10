@@ -1,0 +1,101 @@
+{
+  "behind_m": 1.5,
+  "front_z_before": -1.8116647354190807,
+  "steps": 25,
+  "guidance": 6.0,
+  "seed": 180,
+  "dtype": "float32",
+  "surfaces": {
+    "s0_floor": {
+      "edge": "bottom",
+      "added_px": 1845,
+      "added_m": 3.312,
+      "prompt": "A flat overhead texture of a bare wooden plank floor in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, long grey-brown boards in straight parallel lines, empty floor.",
+      "whole_surface_generated": false,
+      "calls": 2,
+      "seconds": 53.0,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.15,
+          "detail_ratio": 1.131
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.28,
+          "detail_ratio": 1.399
+        }
+      ]
+    },
+    "s0_ceiling": {
+      "edge": "top",
+      "added_px": 187,
+      "added_m": 3.312,
+      "prompt": "A flat texture of a plain pale grey-white plaster ceiling in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty.",
+      "whole_surface_generated": true,
+      "calls": 2,
+      "seconds": 25.6,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 7.69,
+          "detail_ratio": 3.508
+        }
+      ]
+    },
+    "s0_left": {
+      "edge": "left",
+      "added_px": 505,
+      "added_m": 3.312,
+      "prompt": "A flat straight-on texture of a plain grey plastered wall with white wainscot panelling below and a tall white panelled door in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+      "whole_surface_generated": true,
+      "calls": 3,
+      "seconds": 52.2,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.28,
+          "detail_ratio": 0.814
+        },
+        {
+          "strip": 1,
+          "delta_e": 3.35,
+          "detail_ratio": 0.717
+        }
+      ]
+    },
+    "s0_right": {
+      "edge": "right",
+      "added_px": 1046,
+      "added_m": 3.312,
+      "prompt": "A flat straight-on texture of a plain dark grey-brown wall in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, simple panelling, empty wall.",
+      "whole_surface_generated": false,
+      "calls": 2,
+      "seconds": 40.7,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.14,
+          "detail_ratio": 1.256
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.31,
+          "detail_ratio": 1.897
+        }
+      ]
+    }
+  },
+  "base_fill": "patch",
+  "front": {
+    "prompt": "A flat straight-on texture of a plain grey plastered wall with white wainscot panelling and a tall white panelled double door in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+    "size": [
+      587,
+      512
+    ],
+    "seconds": 36.3
+  },
+  "sd_calls": 11,
+  "sd_seconds": 195.5,
+  "flagged": 1
+}

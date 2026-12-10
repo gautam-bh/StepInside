@@ -176,6 +176,20 @@ def tile_like(tex, donor, target, limit=2048):
     return np.ascontiguousarray(np.pad(src, pad, mode="symmetric")[:h, :w])
 
 
+def repeat_period(base, extra):
+    """Continue a regular pattern (a tiled floor) by repeating its last period,
+    found from the autocorrelation along the extension direction."""
+    g = cv2.cvtColor(base, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    win = g[:, -min(g.shape[1], 768):]
+    win = win - win.mean()
+    ps = np.arange(16, win.shape[1] // 2)
+    corr = np.array([(win[:, p:] * win[:, :-p]).mean() / (win[:, p:].std() * win[:, :-p].std() + 1e-6) for p in ps])
+    dips = np.flatnonzero((corr[1:-1] < corr[:-2]) & (corr[1:-1] <= corr[2:]))
+    first = dips[0] + 1 if len(dips) else 0
+    p = int(ps[first + np.argmax(corr[first:])])
+    return np.tile(base[:, -p:], (1, -(-extra // p), 1))[:, :extra], p
+
+
 def front_canvas(box, zf, samplers, w, h, border):
     """Front wall seen from inside, with the walls, floor and ceiling around it
     unfolded onto its edges. Returns the canvas and the mask of filled border."""
@@ -232,9 +246,16 @@ def main():
     use_patch = extra_cfg.get("base") == "patch"
     record["base_fill"] = "patch" if use_patch else "diffusion"
 
+    # A regular tiled floor comes out better from patch copy than from SD, so those
+    # planes start from the patch fill in both fills.
+    for name in extra_cfg.get("patch_planes", []):
+        planes[name]["texture_diffusion"] = planes[name]["texture_patch"]
+
     # Faces the painting doesn't show at all (the back of a pillar, say) can take
     # the texture of a face it does show, or be generated whole from a prompt.
     for name, donor in extra_cfg.get("copy_from", {}).items():
+        if name == "s0_front":
+            continue  # built with the front wall below
         p, d = planes[name], planes[donor]
         donor_file = d.get("texture_patch") if use_patch else None
         tex = tile_like(load_rgb(out / (donor_file or d.get("texture_diffusion", d["texture_filled"]))), d, p)
@@ -303,10 +324,20 @@ def main():
                        plane_seed(a.seed, name + "_whole"), negative)
             if made is not None:
                 base = cv2.resize(made, (w, h), interpolation=cv2.INTER_CUBIC)
-        tail, old, drift = extend_canon(gen, np.ascontiguousarray(base), extra, prompt, plane_seed(a.seed, name),
-                                        negative=negative)
+        if name in extra_cfg.get("repeat", []):
+            # A strictly regular floor (diamond tiles) repeats its own period, so the
+            # shadows further in aren't mirrored along with it.
+            (tail, period), old, drift = repeat_period(np.ascontiguousarray(base), extra), 0, []
+        elif name in extra_cfg.get("tile", []):
+            # Mirror the floor the painting shows instead of asking SD to continue a checkerboard.
+            tail, old, drift = np.pad(base, ((0, 0), (0, extra), (0, 0)), mode="symmetric")[:, -extra:], 0, []
+        else:
+            tail, old, drift = extend_canon(gen, np.ascontiguousarray(base), extra, prompt, plane_seed(a.seed, name),
+                                            negative=negative)
         info = {"edge": edge, "added_px": extra, "added_m": round(zf - z0, 3), "prompt": prompt, "whole_surface_generated": bool(whole),
                 "calls": gen.calls - calls, "seconds": round(time.monotonic() - start, 1), "drift": drift}
+        if name in extra_cfg.get("repeat", []):
+            info["repeat_period_px"] = period
         if tail is None:
             # Every seed was flagged: keep the simple fill on the new part.
             old = 0
@@ -354,13 +385,28 @@ def main():
     mask = cv2.resize((~known).astype(np.uint8) * 255, (sw, sh), interpolation=cv2.INTER_NEAREST)
     prompt = extra_cfg.get("front_prompt", prompts.get("s0_back", prompts.get("s0_left", "")))
     start = time.monotonic()
-    gen_front = gen(small, mask, prompt, plane_seed(a.seed, "s0_front"), negatives.get("s0_front"))
-    front = {"prompt": prompt, "size": [w, h], "seconds": round(time.monotonic() - start, 1)}
     x0, x1 = box["x"]
     y0, y1 = box["y"]
     entry = {"name": "s0_front", "kind": "box", "segment": 0, "texture": "s0_front.png",
              "texture_filled": "s0_front_filled.jpg", "hole_fraction": 1.0,
              "corners": [[x1, y1, zf], [x0, y1, zf], [x0, y0, zf], [x1, y0, zf]]}
+    donor = extra_cfg.get("copy_from", {}).get("s0_front")
+    if donor:
+        # A wide, low front wall leaves the model a thin strip to work in, so a room
+        # with a plain repeating wall can tile a wall it shows instead.
+        d = planes[donor]
+        donor_file = d.get("texture_patch") if use_patch else None
+        big = cv2.resize(tile_like(load_rgb(out / (donor_file or d.get("texture_diffusion", d["texture_filled"]))), d, entry),
+                         (w, h), interpolation=cv2.INTER_AREA)
+        gen_front, prompt = big, None
+    elif extra_cfg.get("front_whole"):
+        # The floor can push its own shapes up into the wall (the Poolrooms' pool edge),
+        # so make it from the prompt alone; the edges are still blended in below.
+        gen_front = gen(np.full_like(small, 128), np.full_like(mask, 255), prompt, plane_seed(a.seed, "s0_front"),
+                        negatives.get("s0_front"))
+    else:
+        gen_front = gen(small, mask, prompt, plane_seed(a.seed, "s0_front"), negatives.get("s0_front"))
+    front = {"prompt": prompt, "copied_from": donor, "size": [w, h], "seconds": round(time.monotonic() - start, 1)}
     if gen_front is not None:
         big = cv2.resize(gen_front, (w, h), interpolation=cv2.INTER_CUBIC)
         soft = cv2.GaussianBlur(known.astype(np.float32), (0, 0), 3)[..., None]

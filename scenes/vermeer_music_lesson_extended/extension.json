@@ -1,0 +1,110 @@
+{
+  "behind_m": 2.5,
+  "front_z_before": -2.991834709252493,
+  "steps": 25,
+  "guidance": 6.0,
+  "seed": 180,
+  "dtype": "float32",
+  "surfaces": {
+    "s0_floor": {
+      "edge": "bottom",
+      "added_px": 1822,
+      "added_m": 5.492,
+      "prompt": "A flat overhead texture of an empty floor of black and white marble tiles in a strict checkerboard grid, Vermeer painting, soft daylight, aged oil paint, nothing on the floor.",
+      "whole_surface_generated": false,
+      "calls": 3,
+      "seconds": 244.6,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.99,
+          "detail_ratio": 1.235
+        },
+        {
+          "strip": 1,
+          "delta_e": 1.65,
+          "detail_ratio": 1.19
+        },
+        {
+          "strip": 2,
+          "delta_e": 7.29,
+          "detail_ratio": 1.213
+        }
+      ]
+    },
+    "s0_ceiling": {
+      "edge": "top",
+      "added_px": 703,
+      "added_m": 5.492,
+      "prompt": "A flat rectified texture of a ceiling in a seventeenth century Dutch interior painting, dark wooden beams in straight parallel lines over pale boards, soft daylight.",
+      "whole_surface_generated": false,
+      "calls": 2,
+      "seconds": 249.6,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.74,
+          "detail_ratio": 6.392
+        },
+        {
+          "strip": 1,
+          "delta_e": 1.72,
+          "detail_ratio": 8.578
+        }
+      ]
+    },
+    "s0_left": {
+      "edge": "left",
+      "added_px": 1364,
+      "added_m": 5.492,
+      "prompt": "A flat straight-on texture of a plain grey-white plastered wall in a Vermeer interior, soft daylight, uniform aged oil paint, no objects.",
+      "whole_surface_generated": false,
+      "calls": 2,
+      "seconds": 39.4,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 2.57,
+          "detail_ratio": 0.81
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.24,
+          "detail_ratio": 0.807
+        }
+      ]
+    },
+    "s0_right": {
+      "edge": "right",
+      "added_px": 759,
+      "added_m": 5.492,
+      "prompt": "A flat straight-on texture of a plain empty dark grey-brown plastered wall in shadow in a Vermeer painting, uniform aged oil paint, nothing in front of it.",
+      "whole_surface_generated": false,
+      "calls": 2,
+      "seconds": 42.8,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.24,
+          "detail_ratio": 1.072
+        },
+        {
+          "strip": 1,
+          "delta_e": 5.89,
+          "detail_ratio": 2.093
+        }
+      ]
+    }
+  },
+  "front": {
+    "prompt": "A flat straight-on texture of a plain grey-white plastered wall in a seventeenth century Dutch interior painting with a dark baseboard, soft daylight, nothing in front of it.",
+    "size": [
+      896,
+      1024
+    ],
+    "seconds": 20.1
+  },
+  "sd_calls": 10,
+  "sd_seconds": 573.5,
+  "flagged": 0
+}

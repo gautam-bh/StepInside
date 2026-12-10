@@ -1,5 +1,5 @@
 {
-  "note": "Viewer walk mode (?walk=1). Meters and degrees. max_distance is how far the camera may go from the original camera; auto means 60% of the distance to the farthest back wall, at least 1.5 m. ?maxdist= in the URL overrides it. Per-scene values go under scenes.",
+  "note": "Viewer walk mode (?walk=1). Meters and degrees. max_distance is how far the camera may go from the original camera; auto means 60% of the distance to the farthest back wall, at least 1.5 m. ?maxdist= in the URL overrides it. Per-scene values go under scenes. walk_fov (degrees, optional) widens a long-lens painting's view once you walk away from the original camera. fade (optional) maps a surface to a cleaned copy of its texture that fades in as you walk away from the original camera.",
   "default": {
     "max_distance": "auto",
     "margin": 0.3,
@@ -10,5 +10,19 @@
     "max_pitch": 35,
     "look_speed": 0.12
   },
-  "scenes": {}
+  "scenes": {
+    "hoogstraten_slippers_extended": {
+      "max_distance": 15.5,
+      "walk_fov": 50
+    },
+    "hoogstraten_slippers_completion": {
+      "max_distance": 15.5,
+      "walk_fov": 50
+    },
+    "poolrooms_extended": {
+      "fade": {
+        "s0_floor": "s0_floor_clean.jpg"
+      }
+    }
+  }
 }

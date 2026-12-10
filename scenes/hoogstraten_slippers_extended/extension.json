@@ -1,0 +1,178 @@
+{
+  "behind_m": 1.5,
+  "front_z_before": -7.0081341719077574,
+  "steps": 25,
+  "guidance": 6.0,
+  "seed": 180,
+  "dtype": "float32",
+  "surfaces": {
+    "s2_ceiling": {
+      "whole_surface_generated": true,
+      "prompt": "A flat texture of a ceiling of dark brown wooden beams and boards, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight.",
+      "seconds": 26.8
+    },
+    "s2_left": {
+      "whole_surface_generated": true,
+      "prompt": "A flat straight-on texture of a plain white plastered wall with a low skirting of small blue and white tiles, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight, empty wall.",
+      "seconds": 25.3,
+      "regenerated": true
+    },
+    "s2_right": {
+      "whole_surface_generated": true,
+      "prompt": "A flat straight-on texture of a plain white plastered wall with a low skirting of small blue and white tiles, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight, empty wall.",
+      "seconds": 11.7,
+      "regenerated": true
+    },
+    "o_table_left": {
+      "whole_surface_generated": true,
+      "prompt": "A flat straight-on texture of a golden yellow silk tablecloth hanging in soft folds with a fringe at the bottom, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight.",
+      "seconds": 8.6
+    },
+    "o_table_right": {
+      "whole_surface_generated": true,
+      "prompt": "A flat straight-on texture of a golden yellow silk tablecloth hanging in soft folds with a fringe at the bottom, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight.",
+      "seconds": 7.6
+    },
+    "o_table_back": {
+      "whole_surface_generated": true,
+      "prompt": "A flat straight-on texture of a golden yellow silk tablecloth hanging in soft folds with a fringe at the bottom, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight.",
+      "seconds": 15.2
+    },
+    "s0_floor": {
+      "edge": "bottom",
+      "added_px": 1948,
+      "added_m": 8.508,
+      "prompt": "A flat overhead texture of a floor of red and dark grey square tiles laid diagonally as a checkerboard of diamonds, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight, in shadow.",
+      "whole_surface_generated": false,
+      "calls": 0,
+      "seconds": 0.0,
+      "drift": []
+    },
+    "s0_ceiling": {
+      "edge": "top",
+      "added_px": 1658,
+      "added_m": 8.508,
+      "prompt": "A flat texture of a ceiling of dark brown wooden beams and boards, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight, in shadow.",
+      "whole_surface_generated": true,
+      "calls": 7,
+      "seconds": 475.4,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.13,
+          "detail_ratio": 0.943
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.11,
+          "detail_ratio": 0.95
+        },
+        {
+          "strip": 2,
+          "delta_e": 0.1,
+          "detail_ratio": 1.064
+        },
+        {
+          "strip": 3,
+          "delta_e": 0.1,
+          "detail_ratio": 0.974
+        },
+        {
+          "strip": 4,
+          "delta_e": 0.11,
+          "detail_ratio": 0.947
+        },
+        {
+          "strip": 5,
+          "delta_e": 0.09,
+          "detail_ratio": 1.036
+        }
+      ]
+    },
+    "s0_left": {
+      "edge": "left",
+      "added_px": 1438,
+      "added_m": 8.508,
+      "prompt": "A flat straight-on texture of a plain grey plastered wall with a low skirting of small blue and white tiles at the bottom, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight, empty wall.",
+      "whole_surface_generated": true,
+      "calls": 7,
+      "seconds": 267.7,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.03,
+          "detail_ratio": 1.05
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.09,
+          "detail_ratio": 0.794
+        },
+        {
+          "strip": 2,
+          "delta_e": 0.04,
+          "detail_ratio": 0.763
+        },
+        {
+          "strip": 3,
+          "delta_e": 0.07,
+          "detail_ratio": 0.719
+        },
+        {
+          "strip": 4,
+          "delta_e": 0.07,
+          "detail_ratio": 0.668
+        }
+      ]
+    },
+    "s0_right": {
+      "edge": "right",
+      "added_px": 1438,
+      "added_m": 8.508,
+      "prompt": "A flat straight-on texture of a plain grey plastered wall with a low skirting of small blue and white tiles at the bottom, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight, empty wall.",
+      "whole_surface_generated": true,
+      "calls": 6,
+      "seconds": 211.8,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.24,
+          "detail_ratio": 1.146
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.26,
+          "detail_ratio": 1.161
+        },
+        {
+          "strip": 2,
+          "delta_e": 0.38,
+          "detail_ratio": 1.159
+        },
+        {
+          "strip": 3,
+          "delta_e": 0.16,
+          "detail_ratio": 1.293
+        },
+        {
+          "strip": 4,
+          "delta_e": 0.25,
+          "detail_ratio": 1.486
+        }
+      ]
+    }
+  },
+  "base_fill": "diffusion",
+  "front": {
+    "prompt": "A flat straight-on texture of a plain grey plastered wall with a closed dark wooden door and a low skirting of small blue and white tiles, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight, empty wall.",
+    "copied_from": null,
+    "size": [
+      445,
+      512
+    ],
+    "seconds": 30.2
+  },
+  "sd_calls": 27,
+  "sd_seconds": 1068.2,
+  "flagged": 1
+}

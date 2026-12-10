@@ -1,13 +1,31 @@
 {
-  "note": "Pictures on the walk mode home page (viewer/home.html), in order. scenes lists the scene folders to try, best first; the page opens the first one that exists. The paintings are public-domain scans from Wikimedia Commons; the Backrooms and Poolrooms pictures are 3D renders by other people. The Last Supper, The Bedroom and The Night Café are left off: one box room doesn't fit their depth well enough to walk in (the bed and the café chairs stretch as you move, and the Last Supper's end figures are painted on its side walls). Their scenes still open in the normal viewer.",
+  "note": "Pictures on the walk mode home page (viewer/home.html), in order. scenes lists the scene folders to try, best first; the page opens the first one that exists. The paintings are public-domain scans from Wikimedia Commons; the Backrooms and Poolrooms pictures are 3D renders by other people. The Night Café, the Bedroom and Las Meninas use walk versions of their annotations (data/annotations/*_walk.json) where the furniture and figures the automatic cutouts missed are cut out by hand, so they stand up instead of stretching across the floor. The Mona Lisa, the Arnolfini Portrait and the Last Supper are left off: the first two are shallow rooms with little to walk into, and the Last Supper's end figures are painted on its side walls. Their scenes still open in the normal viewer.",
   "paintings": [
     {
-      "title": "Mona Lisa",
-      "artist": "Leonardo da Vinci, c. 1503–1519",
+      "title": "The Night Café",
+      "artist": "Vincent van Gogh, 1888",
       "scenes": [
-        "mona_lisa_walk_extended",
-        "mona_lisa_walk_completion",
-        "mona_lisa_walk"
+        "night_cafe_walk_extended",
+        "night_cafe_walk_completion",
+        "night_cafe_walk"
+      ]
+    },
+    {
+      "title": "View of an Interior (The Slippers)",
+      "artist": "Samuel van Hoogstraten, c. 1658",
+      "scenes": [
+        "hoogstraten_slippers_extended",
+        "hoogstraten_slippers_completion",
+        "hoogstraten_slippers"
+      ]
+    },
+    {
+      "title": "White Doors, Open Doors",
+      "artist": "Vilhelm Hammershøi, 1905",
+      "scenes": [
+        "hammershoi_open_doors_extended",
+        "hammershoi_open_doors_completion",
+        "hammershoi_open_doors"
       ]
     },
     {
@@ -31,6 +49,24 @@
       "fill": "patch"
     },
     {
+      "title": "The Bedroom",
+      "artist": "Vincent van Gogh, 1888",
+      "scenes": [
+        "van_gogh_bedroom_walk_extended",
+        "van_gogh_bedroom_walk_completion",
+        "van_gogh_bedroom_walk"
+      ]
+    },
+    {
+      "title": "Las Meninas",
+      "artist": "Diego Velázquez, 1656",
+      "scenes": [
+        "las_meninas_walk_extended",
+        "las_meninas_walk_completion",
+        "las_meninas_walk"
+      ]
+    },
+    {
       "title": "Interior, Strandgade 30",
       "artist": "Vilhelm Hammershøi, 1901",
       "scenes": [
@@ -39,6 +75,14 @@
         "hammershoi_strandgade"
       ],
       "fill": "patch"
+    },
+    {
+      "title": "The Music Lesson",
+      "artist": "Johannes Vermeer, c. 1662–1665",
+      "scenes": [
+        "vermeer_music_lesson_extended",
+        "vermeer_music_lesson_completion"
+      ]
     },
     {
       "title": "The School of Athens",
@@ -56,32 +100,6 @@
         "st_augustine_extended",
         "st_augustine_completion",
         "st_augustine"
-      ]
-    },
-    {
-      "title": "The Arnolfini Portrait",
-      "artist": "Jan van Eyck, 1434",
-      "scenes": [
-        "arnolfini_extended",
-        "arnolfini_completion",
-        "arnolfini"
-      ]
-    },
-    {
-      "title": "Las Meninas",
-      "artist": "Diego Velázquez, 1656",
-      "scenes": [
-        "las_meninas_extended",
-        "las_meninas_completion",
-        "las_meninas"
-      ]
-    },
-    {
-      "title": "The Music Lesson",
-      "artist": "Johannes Vermeer, c. 1662–1665",
-      "scenes": [
-        "vermeer_music_lesson_extended",
-        "vermeer_music_lesson_completion"
       ]
     },
     {

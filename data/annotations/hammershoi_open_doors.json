@@ -1,0 +1,83 @@
+{
+  "objects": [],
+  "solids": [],
+  "reliefs": [],
+  "tubes": [],
+  "segments": [
+    [
+      345.0,
+      100.0,
+      612.0,
+      705.0
+    ],
+    [
+      116.0,
+      0.0,
+      580.0,
+      525.0
+    ]
+  ],
+  "foreground": [
+    {
+      "name": "left_leaf",
+      "contact_y": 782.0,
+      "polygon": [
+        [
+          38,
+          78
+        ],
+        [
+          338,
+          88
+        ],
+        [
+          348,
+          750
+        ],
+        [
+          44,
+          782
+        ]
+      ]
+    },
+    {
+      "name": "right_leaf",
+      "contact_y": 882.0,
+      "polygon": [
+        [
+          855,
+          68
+        ],
+        [
+          1205,
+          60
+        ],
+        [
+          1205,
+          882
+        ],
+        [
+          1188,
+          882
+        ],
+        [
+          858,
+          852
+        ]
+      ]
+    }
+  ],
+  "image": "data/images/hammershoi_open_doors.jpg",
+  "vanishing_point": [
+    450.0,
+    244.0
+  ],
+  "back_wall": [
+    -150.0,
+    -194.0,
+    1045.0,
+    745.0
+  ],
+  "focal_35mm": 35.0,
+  "camera_height": 1.6
+}
