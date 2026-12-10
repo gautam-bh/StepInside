@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "surfaces": {
+    "s0_floor": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, princess, girl, dress, dwarf, dog, painter, easel",
+      "dtype": "float32",
+      "mask_rectangles": true,
+      "prompt": "A flat overhead texture of a plain dark floor in a seventeenth century Spanish oil painting, dark brown boards in dim light, loose brushwork, empty floor.",
+      "actual_seed": 678298986,
+      "device": "mps",
+      "seconds": 29.44,
+      "fingerprint": "bcad1231961ede9815fe44ef7d2f6dcb55be1af1ce139742b3510f9bf8c50859",
+      "output": "s0_floor_diffusion.png",
+      "inference_size": [
+        512,
+        504
+      ],
+      "content_size": [
+        512,
+        503
+      ]
+    },
+    "s0_ceiling": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, princess, girl, dress, dwarf, dog, painter, easel",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat rectified texture of a dim plain ceiling in a seventeenth century Spanish oil painting, brownish grey plaster in shadow, continue the existing colour.",
+      "actual_seed": 1760961359,
+      "device": "mps",
+      "seconds": 38.1,
+      "fingerprint": "95369d70a253ce158d39e6cb05355bb40d8dbc7f218a33b7dbef52bda29f6831",
+      "output": "s0_ceiling_diffusion.png",
+      "inference_size": [
+        512,
+        504
+      ],
+      "content_size": [
+        512,
+        503
+      ]
+    },
+    "s0_right": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, princess, girl, dress, dwarf, dog, painter, easel",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a tall dim palace wall in a seventeenth century Spanish oil painting, dark brown plaster with large dark framed paintings in rows, continue the existing frames, empty wall.",
+      "actual_seed": 69265528,
+      "device": "mps",
+      "seconds": 21.09,
+      "fingerprint": "67cc15100887b756b4737fc14a4ed1c4bd355a8419289086ea240a209e4f6e11",
+      "output": "s0_right_diffusion.png",
+      "inference_size": [
+        512,
+        392
+      ],
+      "content_size": [
+        512,
+        387
+      ]
+    },
+    "s0_back": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, princess, girl, dress, dwarf, dog, painter, easel",
+      "dtype": "float32",
+      "mask_rectangles": true,
+      "inference_regions": [
+        [
+          0.0,
+          0.42,
+          1.0,
+          1.0
+        ]
+      ],
+      "prompt": "A flat straight-on texture of a dim palace back wall in a seventeenth century Spanish oil painting, dark brown plaster with dark framed paintings, continue the existing frames, empty wall.",
+      "actual_seed": 920185590,
+      "device": "mps",
+      "seconds": 16.34,
+      "fingerprint": "e7419b5cd0f00393812fda3398dbf6ba801d8b7fa8363a994f0d07cf9f213ce9",
+      "output": "s0_back_diffusion.png",
+      "inference_size": [
+        512,
+        384
+      ],
+      "content_size": [
+        512,
+        380
+      ]
+    }
+  },
+  "source_scene": "las_meninas",
+  "source_hash": "68661957bb69a95078d4b66c1579561107de0d1e346d3d14ad0e33ac84707d01"
+}

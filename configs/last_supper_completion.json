@@ -1,0 +1,18 @@
+{
+  "note": "Walk mode fills for Leonardo's Last Supper. Figure-shaped holes on the floor and back wall are hidden as rectangles during inference so the model doesn't paint new figures there. Prompts describe the style, not the painting by name: naming a famous painting made SD 1.5 repaint it from memory, figures included. The floor includes the doorway cut through the bottom of the fresco, so its negative prompt keeps SD from continuing it as a window.",
+  "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, men, robes, table, dinner, crowd, portrait, painting of people",
+  "rectangular_masks": [
+    "s0_floor",
+    "s0_back"
+  ],
+  "prompts": {
+    "s0_floor": "A flat overhead texture of a plain worn floor in a faded Italian Renaissance fresco, pale terracotta and grey stone, tempera on plaster, soft even light, empty floor.",
+    "s0_ceiling": "A flat rectified texture of a coffered ceiling in a faded Italian Renaissance fresco, dark square wooden coffers in straight rows with pale borders, continue the existing coffer pattern.",
+    "s0_left": "A flat straight-on texture of a side wall in a faded Italian Renaissance fresco, dark tapestry panels with a faded floral pattern between pale grey pilasters, tempera on plaster, continue the existing panels, empty wall.",
+    "s0_right": "A flat straight-on texture of a side wall in a faded Italian Renaissance fresco, dark tapestry panels with a faded floral pattern between pale grey pilasters, tempera on plaster, continue the existing panels, empty wall.",
+    "s0_back": "A flat straight-on texture of a plain grey plaster wall in a faded Italian Renaissance fresco, soft shadows, tempera on plaster, empty wall with nothing in front of it."
+  },
+  "negative_prompts": {
+    "s0_floor": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, men, robes, table, dinner, crowd, portrait, painting of people, window, door, doorway, opening, arch, wall"
+  }
+}

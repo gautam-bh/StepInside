@@ -84,7 +84,7 @@ def plane_seed(seed, name):
     return (seed + int(hashlib.sha256(name.encode()).hexdigest()[:8], 16)) % (2**31)
 
 
-def load_pipeline(device="auto", model=MODEL_ID, revision=MODEL_REVISION, cache_dir=None, threads=5):
+def load_pipeline(device="auto", model=MODEL_ID, revision=MODEL_REVISION, cache_dir=None, threads=5, fp32=False):
     import torch
     from diffusers import StableDiffusionInpaintPipeline, DPMSolverMultistepScheduler
 
@@ -94,7 +94,8 @@ def load_pipeline(device="auto", model=MODEL_ID, revision=MODEL_REVISION, cache_
         raise RuntimeError("Metal is unavailable in this process. Run in a normal Mac terminal or use --device cpu.")
     if device == "cpu":
         torch.set_num_threads(threads)
-    dtype = torch.float32 if device == "cpu" else torch.float16
+    # fp16 on Apple MPS can give NaN images (flagged as unsafe), so fp32 is opt-in there.
+    dtype = torch.float32 if device == "cpu" or fp32 else torch.float16
     pipe = StableDiffusionInpaintPipeline.from_pretrained(
         model, revision=revision, variant="fp16", torch_dtype=dtype,
         use_safetensors=True, cache_dir=cache_dir,

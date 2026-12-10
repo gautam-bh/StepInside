@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "surfaces": {
+    "s0_floor": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, men, robes, table, dinner, crowd, portrait, painting of people",
+      "dtype": "float32",
+      "mask_rectangles": true,
+      "prompt": "A flat overhead texture of a plain worn floor in a faded Italian Renaissance fresco, pale terracotta and grey stone, tempera on plaster, soft even light, empty floor.",
+      "actual_seed": 678298986,
+      "device": "mps",
+      "seconds": 17.09,
+      "fingerprint": "800257902050a20ce533df936254a59ba7357bf633c2803b9a6046715a3e29d7",
+      "output": "s0_floor_diffusion.png",
+      "inference_size": [
+        408,
+        512
+      ],
+      "content_size": [
+        403,
+        512
+      ]
+    },
+    "s0_ceiling": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, men, robes, table, dinner, crowd, portrait, painting of people",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat rectified texture of a coffered ceiling in a faded Italian Renaissance fresco, dark square wooden coffers in straight rows with pale borders, continue the existing coffer pattern.",
+      "actual_seed": 1760961359,
+      "device": "mps",
+      "seconds": 17.28,
+      "fingerprint": "74999142bdaa2d05715dd19f8e6a2f40f5485775b7449cfcc6be6716fd2e1194",
+      "output": "s0_ceiling_diffusion.png",
+      "inference_size": [
+        408,
+        512
+      ],
+      "content_size": [
+        403,
+        512
+      ]
+    },
+    "s0_left": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, men, robes, table, dinner, crowd, portrait, painting of people",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a side wall in a faded Italian Renaissance fresco, dark tapestry panels with a faded floral pattern between pale grey pilasters, tempera on plaster, continue the existing panels, empty wall.",
+      "actual_seed": 1216355991,
+      "device": "mps",
+      "seconds": 12.25,
+      "fingerprint": "55536e51a8d2df659826a6563b0c732bb77a4009d0bba7b5db762815d56e0d7d",
+      "output": "s0_left_diffusion.png",
+      "inference_size": [
+        512,
+        280
+      ],
+      "content_size": [
+        512,
+        278
+      ]
+    },
+    "s0_right": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, men, robes, table, dinner, crowd, portrait, painting of people",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a side wall in a faded Italian Renaissance fresco, dark tapestry panels with a faded floral pattern between pale grey pilasters, tempera on plaster, continue the existing panels, empty wall.",
+      "actual_seed": 69265528,
+      "device": "mps",
+      "seconds": 13.88,
+      "fingerprint": "ec4d8f2a1b9717c908454ec83e0eac5a2af1a36c8881ab6e175af104f2bc86aa",
+      "output": "s0_right_diffusion.png",
+      "inference_size": [
+        512,
+        280
+      ],
+      "content_size": [
+        512,
+        278
+      ]
+    },
+    "s0_back": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, men, robes, table, dinner, crowd, portrait, painting of people",
+      "dtype": "float32",
+      "mask_rectangles": true,
+      "prompt": "A flat straight-on texture of a plain grey plaster wall in a faded Italian Renaissance fresco, soft shadows, tempera on plaster, empty wall with nothing in front of it.",
+      "actual_seed": 920185590,
+      "device": "mps",
+      "seconds": 13.81,
+      "fingerprint": "a50ca5b5ae5f7751ea299c59e75812af89a88330f1a2691e67e15866ab3bad93",
+      "output": "s0_back_diffusion.png",
+      "inference_size": [
+        512,
+        352
+      ],
+      "content_size": [
+        512,
+        352
+      ]
+    }
+  },
+  "source_scene": "last_supper",
+  "source_hash": "050db18c8e5b02a867d6bdc79acb2776320a675723c2057db955515e46af328e"
+}

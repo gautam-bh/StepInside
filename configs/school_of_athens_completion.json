@@ -1,0 +1,18 @@
+{
+  "note": "Walk mode fills for Raphael's School of Athens. Surfaces with no holes are left out. Prompts describe the style, not the painting by name: naming a famous painting made SD 1.5 repaint it from memory, figures included.",
+  "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, philosophers, men, robes, crowd, statue of a person",
+  "rectangular_masks": [
+    "s0_floor",
+    "s1_floor",
+    "s1_back"
+  ],
+  "prompts": {
+    "s0_floor": "A flat overhead texture of an inlaid marble floor in an Italian Renaissance fresco, large geometric pattern of pale grey, ochre and dark red marble, continue the existing pattern, empty floor.",
+    "s0_ceiling": "A flat rectified texture of a coffered barrel vault in an Italian Renaissance fresco, pale stone coffers with gilded edges in straight rows, continue the existing coffers.",
+    "s0_left": "A flat straight-on texture of a classical hall wall in an Italian Renaissance fresco, pale stone pilasters and a tall empty niche, continue the existing architecture, empty wall.",
+    "s0_right": "A flat straight-on texture of a classical hall wall in an Italian Renaissance fresco, pale stone pilasters and a tall empty niche, continue the existing architecture, empty wall.",
+    "s1_floor": "A flat overhead texture of a distant marble floor in an Italian Renaissance fresco, pale grey and ochre stone, empty floor.",
+    "s1_right": "A flat straight-on texture of a distant pale stone wall in an Italian Renaissance fresco, continue the existing stonework.",
+    "s1_back": "A flat straight-on texture of a distant stone archway open to a pale blue sky in an Italian Renaissance fresco, empty."
+  }
+}

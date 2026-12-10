@@ -1,0 +1,24 @@
+{
+  "note": "Walk mode fills for Velazquez's Las Meninas. The left wall is entirely outside the painting, so it can't be completed this way and keeps the simple fill. Prompts describe the style, not the painting by name: naming a famous painting made SD 1.5 repaint it from memory, figures included. The lower band of the back wall is hidden during inference: with Velazquez and the nun in view SD painted new faces into the holes.",
+  "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, princess, girl, dress, dwarf, dog, painter, easel",
+  "rectangular_masks": [
+    "s0_floor",
+    "s0_back"
+  ],
+  "prompts": {
+    "s0_floor": "A flat overhead texture of a plain dark floor in a seventeenth century Spanish oil painting, dark brown boards in dim light, loose brushwork, empty floor.",
+    "s0_ceiling": "A flat rectified texture of a dim plain ceiling in a seventeenth century Spanish oil painting, brownish grey plaster in shadow, continue the existing colour.",
+    "s0_right": "A flat straight-on texture of a tall dim palace wall in a seventeenth century Spanish oil painting, dark brown plaster with large dark framed paintings in rows, continue the existing frames, empty wall.",
+    "s0_back": "A flat straight-on texture of a dim palace back wall in a seventeenth century Spanish oil painting, dark brown plaster with dark framed paintings, continue the existing frames, empty wall."
+  },
+  "inference_regions": {
+    "s0_back": [
+      [
+        0.0,
+        0.42,
+        1.0,
+        1.0
+      ]
+    ]
+  }
+}

@@ -44,6 +44,7 @@ def main():
     ap.add_argument("--seed", type=int, default=180)
     ap.add_argument("--threads", type=int, default=5)
     ap.add_argument("--cache-dir")
+    ap.add_argument("--fp32", action="store_true", help="float32 on a GPU (fp16 gives NaN images on some Macs)")
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
@@ -64,6 +65,8 @@ def main():
     base_settings = dict(model=MODEL_ID, revision=MODEL_REVISION, steps=a.steps,
                     guidance=a.guidance, max_side=a.max_side, seed=a.seed, mask_dilate=4,
                     scheduler="DPMSolverMultistepScheduler", negative_prompt=config.get("negative_prompt", ""))
+    if a.fp32:
+        base_settings["dtype"] = "float32"
     if a.dry_run:
         for name in chosen:
             raw = Image.open(src / planes[name]["texture"]).convert("RGBA")
@@ -114,7 +117,7 @@ def main():
         image.save(diag / f"{name}_input.png")
         mask.save(diag / f"{name}_mask.png")
         if pipe is None:
-            pipe, device = load_pipeline(a.device, cache_dir=a.cache_dir, threads=a.threads)
+            pipe, device = load_pipeline(a.device, cache_dir=a.cache_dir, threads=a.threads, fp32=a.fp32)
             print("Inference device:", device, flush=True)
         seed = plane_seed(a.seed, name)
         print(f"Completing {name}: {image.size}, {a.steps} steps, seed {seed}", flush=True)
