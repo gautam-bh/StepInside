@@ -996,10 +996,17 @@ the figure in front hid (Velázquez has no legs from the side). Van Gogh's
 perspective isn't consistent, so his rooms come out big: the Night Café is about
 23 by 24 m at 1.6 m eye height. The Grande Galerie's vault is flat boxes, so its
 curve is painted on the ceiling and the top of the walls, and the far boxes come
-from a few hundred pixels of the painting, so they are blurry up close. In the
-committed Slippers the floor behind the start is mirrored and the two corridor
-walls don't match; `configs/walk_extension.json` has the fix but I didn't rerun
-it (about 18 minutes of SD). On the Poolrooms the columns past the seventh are still
+from a few hundred pixels of the painting, so they are blurry up close. The first
+14 m of its left wall and 13 m of its right wall are outside the painting, and
+the fill there came out as stretched stripes, so I refilled that part by
+mirroring the nearest real bay of the wall (paintings, busts, consoles). It
+reads as more of the same gallery, but it is a mirror of Robert's bay, not what
+was really there. In the Slippers the floor behind the start now repeats its
+own diamond period instead of mirroring. The rerun with the matching gilded
+leather corridor walls was too slow while memory was full (the ceiling alone
+took about 12 minutes), so I stopped it after the floor and the ceiling and only
+swapped the floor in; the two corridor walls behind the start still don't
+match. On the Poolrooms the columns past the seventh are still
 painted on the walls. SD 1.5 likes to paint new people next to painted ones:
 the Music Lesson and Las Meninas extensions needed negative prompts on each
 surface and a second run.

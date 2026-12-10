@@ -31,6 +31,14 @@
   #crosshair { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px;
     border-radius: 50%; background: rgba(255,255,255,0.8); pointer-events: none; }
   #hud[hidden], #walk-hint[hidden], #crosshair[hidden] { display: none; }
+  /* Walk pages: smaller panel and readout so they cover less of the picture. */
+  body.walkpage #panel { padding: 8px 10px; max-width: 232px; font-size: 12px; }
+  body.walkpage #panel h1 { font-size: 12.5px; margin-bottom: 4px; }
+  body.walkpage #panel .row { gap: 4px; margin: 6px 0; }
+  body.walkpage button { padding: 3px 7px; font-size: 11.5px; }
+  body.walkpage .help { font-size: 11px; }
+  body.walkpage #hud { font-size: 10.5px; padding: 6px 8px; }
+  body.walkpage #crosshair { display: none !important; }
 
   /* Embedded in the gallery (site/): a slim toolbar along the bottom edge. */
   body.embed { --bg: #0f0d0b; --fg: #efe7da; --muted: #a89c8b; --accent: #e8b46a;
@@ -104,6 +112,7 @@ import { setupWalk } from "./walk.js";
 const params = new URLSearchParams(location.search);
 const sceneName = params.get("scene") || "hallway";
 if (params.has("embed")) document.body.classList.add("embed");
+if (params.get("walk") === "1") document.body.classList.add("walkpage");
 const base = `../scenes/${sceneName}/`;
 document.getElementById("scene-name").textContent = sceneName;
 

@@ -30,7 +30,7 @@
     },
     {
       "title": "The Poolrooms",
-      "artist": "3D render by an unknown artist",
+      "artist": "3D render",
       "scenes": [
         "poolrooms_extended",
         "poolrooms_completion",
@@ -40,7 +40,7 @@
     },
     {
       "title": "The Backrooms",
-      "artist": "3D render by an unknown artist",
+      "artist": "3D render",
       "scenes": [
         "backrooms_extended",
         "backrooms_completion",

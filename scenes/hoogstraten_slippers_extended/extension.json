@@ -45,8 +45,10 @@
       "prompt": "A flat overhead texture of a floor of red and dark grey square tiles laid diagonally as a checkerboard of diamonds, seventeenth century Dutch interior oil painting, warm muted colours, soft daylight, in shadow.",
       "whole_surface_generated": false,
       "calls": 0,
-      "seconds": 0.0,
-      "drift": []
+      "seconds": 0.3,
+      "drift": [],
+      "repeat_period_px": 68,
+      "note": "floor redone with the period repeat (68 px), not the mirror"
     },
     "s0_ceiling": {
       "edge": "top",

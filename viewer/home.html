@@ -11,19 +11,18 @@
   /* a gallery wall: pictures hung in frames with a small label under each */
   :root { --wall: #26302a; --ivory: #ece4d3; --dim: #b3ab99; --label: #f1ebdd; --ink: #24211c;
     --serif: "Cormorant Garamond", Georgia, serif; --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --row: 230px; color-scheme: dark; }
+    --row: 340px; color-scheme: dark; }
   * { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; color: var(--ivory); font: 16px/1.5 var(--serif);
     background: radial-gradient(ellipse 90% 60% at 50% -10%, rgba(255, 236, 200, .13), transparent 70%), var(--wall); }
-  header { max-width: 980px; margin: 0 auto; padding: 64px 32px 8px; text-align: center; }
+  header { max-width: 980px; margin: 0 auto; padding: 44px 32px 0; text-align: center; }
   .eyebrow { font: 500 11px/1 var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--dim); }
-  h1 { font: 500 56px/1.05 var(--serif); margin: 18px 0 14px; }
-  header p { margin: 0 auto; max-width: 62ch; font-size: 18px; color: var(--dim); }
-  .rule { width: 72px; height: 1px; background: var(--dim); margin: 30px auto 0; opacity: .5; }
-  h2 { font: 500 11px/1 var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--dim);
+  h1 { font: 500 38px/1.1 var(--serif); margin: 12px 0 8px; }
+  header p { margin: 0 auto; max-width: 70ch; font-size: 14.5px; line-height: 1.45; color: var(--dim); }
+    h2 { font: 500 11px/1 var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--dim);
     text-align: center; margin: 64px 0 0; }
-  .wall { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 64px 56px;
-    max-width: 1500px; margin: 0 auto; padding: 40px 40px 8px; }
+  .wall { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 56px 44px;
+    max-width: 1900px; margin: 0 auto; padding: 36px 28px 8px; }
   a.piece { --ar: 1.3; width: calc(var(--ar) * var(--row) + 44px); color: inherit; text-decoration: none; position: relative; }
   /* a picture light over each frame that comes on when you point at it */
   a.piece::before { content: ""; position: absolute; left: 50%; top: -22px; width: 38%; height: 6px; transform: translateX(-50%);
@@ -47,10 +46,9 @@
 </head>
 <body>
 <header>
-  <div class="eyebrow">StepInside · CS180 final project</div>
+  <div class="eyebrow">StepInside, a CS180 final project</div>
   <h1>Step inside the picture</h1>
   <p>Each room below is built from one image. Pick a picture, click the view, then look with the mouse and walk with WASD (Shift runs). F, C and V switch the fill; click the active fill again to see in magenta what the picture never showed.</p>
-  <div class="rule"></div>
 </header>
 <div class="wall" id="demo"></div>
 <h2 id="more-title" hidden>Also on view</h2>
@@ -96,7 +94,7 @@ paintings.forEach((p, i) => {
   a.querySelector(".artist").textContent = p.artist;
   const how = [fill === "patch" ? "patch copy fill" : fill === "diffusion" ? "Stable Diffusion fill" : "simple fill"];
   if (extended) how.push("room continues behind you");
-  a.querySelector(".how").textContent = "Walk in · " + how.join(" · ");
+  a.querySelector(".how").textContent = how.join(", ");
   document.getElementById(i < DEMO ? "demo" : "more").append(a);
   if (i >= DEMO) document.getElementById("more-title").hidden = false;
 });
