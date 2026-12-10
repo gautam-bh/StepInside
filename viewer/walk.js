@@ -26,6 +26,11 @@ export async function setupWalk(v) {
   const deepest = Math.max(...boxes.map((b) => -b.z[1]));
   const maxDist = cfg.max_distance === "auto" ? Math.max(1.5, 0.6 * deepest) : Number(cfg.max_distance);
   const m = cfg.margin, rad = cfg.body_radius;
+  // A room extended past the painting (scripts/extend_room.py) has a front wall,
+  // so you can turn all the way around and walk back to it.
+  const closed = meta.planes.some((p) => p.name === "s0_front");
+  if (closed) cfg.max_yaw = 180;
+  const front = closed ? boxes[0].z[0] - m : 1.0;
 
   // Objects between the floor and eye height block the camera: cutouts, furniture
   // and wall boxes as rectangles on the floor plan, round solids as circles.
@@ -44,7 +49,7 @@ export async function setupWalk(v) {
   }
 
   function inRoom(x, z) {
-    if (z > 1.0) return false;
+    if (z > front) return false;
     const b0 = boxes[0];
     if (z >= b0.z[0]) return x >= b0.x[0] + m && x <= b0.x[1] - m;
     return boxes.some((b, i) => {
@@ -114,7 +119,8 @@ export async function setupWalk(v) {
   // Dragging also turns the view, in case the browser refuses pointer lock.
   document.addEventListener("mousemove", (e) => {
     if (!walk.active || !(locked() || (e.buttons & 1))) return;
-    pose.yaw = clampAbs(pose.yaw + e.movementX * cfg.look_speed, cfg.max_yaw);
+    const yaw = pose.yaw + e.movementX * cfg.look_speed;
+    pose.yaw = cfg.max_yaw >= 180 ? ((yaw + 540) % 360) - 180 : clampAbs(yaw, cfg.max_yaw);
     pose.pitch = clampAbs(pose.pitch - e.movementY * cfg.look_speed, cfg.max_pitch);
   });
 

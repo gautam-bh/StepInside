@@ -1,0 +1,82 @@
+{
+  "note": "Paintings on the walk mode home page (viewer/home.html), in order. scenes lists the scene folders to try, best first; the page opens the first one that exists. All paintings are public-domain scans from Wikimedia Commons at 1280 px (see README).",
+  "paintings": [
+    {
+      "title": "The Last Supper",
+      "artist": "Leonardo da Vinci, 1495–1498",
+      "scenes": [
+        "last_supper_extended",
+        "last_supper_completion",
+        "last_supper"
+      ]
+    },
+    {
+      "title": "The School of Athens",
+      "artist": "Raphael, 1509–1511",
+      "scenes": [
+        "school_of_athens_extended",
+        "school_of_athens_completion",
+        "school_of_athens"
+      ]
+    },
+    {
+      "title": "The Bedroom",
+      "artist": "Vincent van Gogh, 1888",
+      "scenes": [
+        "van_gogh_bedroom_extended",
+        "van_gogh_bedroom_completion",
+        "van_gogh_bedroom"
+      ]
+    },
+    {
+      "title": "The Night Café",
+      "artist": "Vincent van Gogh, 1888",
+      "scenes": [
+        "night_cafe"
+      ]
+    },
+    {
+      "title": "Las Meninas",
+      "artist": "Diego Velázquez, 1656",
+      "scenes": [
+        "las_meninas_extended",
+        "las_meninas_completion",
+        "las_meninas"
+      ]
+    },
+    {
+      "title": "The Music Lesson",
+      "artist": "Johannes Vermeer, c. 1662–1665",
+      "scenes": [
+        "vermeer_music_lesson_extended",
+        "vermeer_music_lesson_completion"
+      ]
+    },
+    {
+      "title": "The Arnolfini Portrait",
+      "artist": "Jan van Eyck, 1434",
+      "scenes": [
+        "arnolfini_extended",
+        "arnolfini_completion",
+        "arnolfini"
+      ]
+    },
+    {
+      "title": "Saint Augustine in His Study",
+      "artist": "Vittore Carpaccio, c. 1502",
+      "scenes": [
+        "st_augustine_extended",
+        "st_augustine_completion",
+        "st_augustine"
+      ]
+    },
+    {
+      "title": "Hallway",
+      "artist": "Our own iPhone photo, the first test scene",
+      "scenes": [
+        "hallway_clean_completion",
+        "hallway"
+      ]
+    }
+  ]
+}

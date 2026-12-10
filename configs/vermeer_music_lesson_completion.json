@@ -1,0 +1,18 @@
+{
+  "negative_prompt": "photograph, modern furniture, people, human figures, animals, text, watermark, door, doorway, window, corridor, perspective, distorted architecture, blurry",
+  "prompts": {
+    "s0_floor": "A flat overhead texture of an empty floor of black and white marble tiles in a strict checkerboard grid, Vermeer painting, soft daylight, aged oil paint, nothing on the floor.",
+    "s0_left": "A flat straight-on texture of a plain grey-white plastered wall in a Vermeer interior, soft daylight, uniform aged oil paint, no objects.",
+    "s0_right": "A flat straight-on texture of a plain empty dark grey-brown plastered wall in shadow in a Vermeer painting, uniform aged oil paint, nothing in front of it.",
+    "s0_back": "A flat straight-on texture of a plain empty off-white plastered wall with a dark baseboard in a Vermeer painting, soft daylight, aged oil paint, nothing in front of it."
+  },
+  "_skipped_prompts": {
+    "s0_ceiling": "A flat rectified texture of a brown wooden beamed ceiling in a Vermeer painting, parallel timber beams, warm aged oil paint."
+  },
+  "_note": "Surfaces in _skipped_prompts keep the push-pull fill: SD 1.5's safety checker flagged their output.",
+  "negative_prompts": {
+    "s0_floor": "photograph, modern furniture, furniture, chair, table, instrument, lute, viola, cushion, fabric, rug, carpet, people, human figures, animals, objects, text, watermark, door, window, perspective, blurry",
+    "s0_back": "photograph, modern furniture, furniture, chair, table, instrument, lute, viola, cushion, fabric, rug, carpet, people, human figures, animals, objects, text, watermark, door, window, perspective, blurry",
+    "s0_right": "photograph, modern furniture, furniture, chair, table, instrument, lute, viola, cushion, fabric, rug, carpet, people, human figures, animals, objects, text, watermark, door, window, perspective, blurry"
+  }
+}
