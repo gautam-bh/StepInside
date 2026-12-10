@@ -24,6 +24,13 @@
   #err { position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
     padding: 24px; text-align: center; }
   #toggle { position: absolute; top: 12px; left: 12px; display: none; }
+  #hud { position: absolute; right: 12px; bottom: 12px; background: var(--panel); padding: 8px 10px;
+    border-radius: 8px; font: 12px/1.5 ui-monospace, Menlo, monospace; white-space: pre; pointer-events: none; }
+  #walk-hint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--panel);
+    padding: 12px 16px; border-radius: 8px; text-align: center; pointer-events: none; }
+  #crosshair { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px;
+    border-radius: 50%; background: rgba(255,255,255,0.8); pointer-events: none; }
+  #hud[hidden], #walk-hint[hidden], #crosshair[hidden] { display: none; }
 
   /* Embedded in the gallery (site/): a slim toolbar along the bottom edge. */
   body.embed { --bg: #0f0d0b; --fg: #efe7da; --muted: #a89c8b; --accent: #e8b46a;
@@ -65,6 +72,7 @@
     <button id="b-wiggle" title="Space">Wiggle</button>
     <button id="b-reset" title="R">Reset</button>
     <button id="b-hide">Hide panel</button>
+    <button id="b-walk" class="help-long" title="Click the view, then mouse to look, WASD to walk">Walk mode</button>
   </div>
   <span class="help-short">Drag to move · scroll to walk · Shift+drag to look</span>
   <p id="completion-note" class="help help-long" hidden></p>
@@ -83,10 +91,14 @@
   </p>
 </div>
 <button id="toggle">Show panel</button>
+<div id="hud" hidden></div>
+<div id="walk-hint" hidden>Click to look around<br>WASD walk · Shift run · Esc frees the mouse</div>
+<div id="crosshair" hidden></div>
 <div id="err"></div>
 
 <script type="module">
 import * as THREE from "three";
+import { setupWalk } from "./walk.js";
 
 const params = new URLSearchParams(location.search);
 const sceneName = params.get("scene") || "hallway";
@@ -306,7 +318,9 @@ document.getElementById("toggle").onclick = () => {
 
 const canvas = renderer.domElement;
 let drag = null;
+let walk = null;
 canvas.addEventListener("pointerdown", (e) => {
+  if (walk && walk.active) return;
   drag = { x: e.clientX, y: e.clientY, look: e.shiftKey, pose: { ...pose } };
   canvas.setPointerCapture(e.pointerId);
   canvas.classList.add("dragging");
@@ -329,6 +343,7 @@ canvas.addEventListener("pointerup", endDrag);
 canvas.addEventListener("pointercancel", endDrag);
 canvas.addEventListener("wheel", (e) => {
   e.preventDefault();
+  if (walk && walk.active) { walk.wheel(e); return; }
   pose.z = clamp(pose.z + e.deltaY * 0.004 * Math.max(1, -pose.z / 5), limits.z);
 }, { passive: false });
 
@@ -346,7 +361,10 @@ addEventListener("keydown", (e) => {
 });
 addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
 
+walk = await setupWalk({ renderer, scene, camera, canvas, meta, pose, state, boxMeshes, fgMeshes, sceneName, params });
+
 function stepKeys(dt) {
+  if (walk.active) { walk.step(dt, keys); return; }
   const v = 1.2 * dt * (keys.has("shift") ? 6 : 1); // m/s, Shift to run
   const d = (a, b) => (keys.has(a) ? 1 : 0) - (keys.has(b) ? 1 : 0);
   pose.x = clamp(pose.x + v * (d("d", "a") + d("arrowright", "arrowleft")), limits.x);
@@ -370,6 +388,7 @@ renderer.setAnimationLoop((now) => {
   prev = now;
   applyPose();
   renderer.render(scene, camera);
+  walk.frame(now);
 });
 </script>
 </body>
