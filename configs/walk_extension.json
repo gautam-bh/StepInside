@@ -3,35 +3,87 @@
   "st_augustine_completion": {
     "front_prompt": "A flat straight-on texture of a Renaissance painted study wall, pale warm ochre plaster with a plain wooden door and horizontal wooden shelves with old books, aged paint, empty of people."
   },
-  "last_supper_completion": {
-    "front_prompt": "A flat straight-on texture of a wall in a faded Italian Renaissance fresco, pale grey plaster with dark tapestry panels between pilasters, tempera on plaster, empty wall."
-  },
   "school_of_athens_completion": {
     "front_prompt": "A flat straight-on texture of a classical hall wall in an Italian Renaissance fresco, a large pale stone arch with pilasters and coffered trim, empty."
   },
-  "van_gogh_bedroom_completion": {
-    "prompts": {
-      "s0_floor": "A flat overhead texture of a wooden plank floor painted in Van Gogh's style, ochre and pale green-grey boards in straight parallel lines, thick visible brushstrokes, empty floor.",
-      "s0_ceiling": "A flat rectified texture of a pale whitish blue ceiling painted in Van Gogh's style, thick visible brushstrokes, empty."
-    },
-    "front_prompt": "A flat straight-on texture of a pale blue-violet bedroom wall painted in Van Gogh's style with a plain wooden door, thick visible brushstrokes, empty wall."
-  },
-  "night_cafe_completion": {
-    "front_prompt": "A flat straight-on texture of a blood red wall painted in Van Gogh's style, a dark green band along the bottom and a dark doorway, thick visible brushstrokes, empty wall."
-  },
   "las_meninas_completion": {
     "prompts": {
-      "s0_left": "A flat straight-on texture of a tall dim palace wall in a seventeenth century Spanish oil painting, dark brown plaster with large dark framed paintings in rows, empty wall."
+      "s0_left": "A flat straight-on texture of a tall dim palace wall in a seventeenth century Spanish oil painting, plain dark brown plaster in deep shadow with a few dark framed paintings, empty wall."
     },
-    "front_prompt": "A flat straight-on texture of a tall dim palace wall in a seventeenth century Spanish oil painting, dark brown plaster with a tall dark wooden door and framed paintings, empty wall."
+    "front_prompt": "A flat straight-on texture of a tall dim palace wall in a seventeenth century Spanish oil painting, dark brown plaster with a tall dark wooden door and framed paintings, empty wall.",
+    "negative_prompts": {
+      "s0_floor": "people, person, human figures, man, woman, child, crowd, heads, faces, hands, portrait, painting of a person, text, signature, watermark, photograph, dwarf, dog, gold, ornament, arabesque, pattern",
+      "s0_ceiling": "people, person, human figures, man, woman, child, crowd, heads, faces, hands, portrait, painting of a person, text, signature, watermark, photograph, dwarf, dog, gold, ornament, arabesque, pattern",
+      "s0_left": "people, person, human figures, man, woman, child, crowd, heads, faces, hands, portrait, painting of a person, text, signature, watermark, photograph, dwarf, dog, gold, ornament, arabesque, pattern",
+      "s0_right": "people, person, human figures, man, woman, child, crowd, heads, faces, hands, portrait, painting of a person, text, signature, watermark, photograph, dwarf, dog, gold, ornament, arabesque, pattern",
+      "s0_front": "people, person, human figures, man, woman, child, crowd, heads, faces, hands, portrait, painting of a person, text, signature, watermark, photograph, dwarf, dog, gold, ornament, arabesque, pattern"
+    }
   },
   "vermeer_music_lesson_completion": {
     "prompts": {
       "s0_ceiling": "A flat rectified texture of a ceiling in a seventeenth century Dutch interior painting, dark wooden beams in straight parallel lines over pale boards, soft daylight."
     },
-    "front_prompt": "A flat straight-on texture of a plain grey-white plastered wall in a seventeenth century Dutch interior painting with a dark baseboard, soft daylight, nothing in front of it."
+    "front_prompt": "A flat straight-on texture of a plain grey-white plastered wall in a seventeenth century Dutch interior painting with a dark baseboard, soft daylight, nothing in front of it.",
+    "negative_prompts": {
+      "s0_floor": "people, person, human figures, man, woman, child, crowd, heads, faces, hands, portrait, painting of a person, text, signature, watermark, photograph, framed painting",
+      "s0_ceiling": "people, person, human figures, man, woman, child, crowd, heads, faces, hands, portrait, painting of a person, text, signature, watermark, photograph, framed painting",
+      "s0_left": "people, person, human figures, man, woman, child, crowd, heads, faces, hands, portrait, painting of a person, text, signature, watermark, photograph, framed painting",
+      "s0_right": "people, person, human figures, man, woman, child, crowd, heads, faces, hands, portrait, painting of a person, text, signature, watermark, photograph, framed painting",
+      "s0_front": "people, person, human figures, man, woman, child, crowd, heads, faces, hands, portrait, painting of a person, text, signature, watermark, photograph, framed painting"
+    }
   },
   "arnolfini_completion": {
     "front_prompt": "A flat straight-on texture of a fifteenth century Flemish painted chamber wall, muted grey plaster with a dark wooden door, oil paint, empty wall."
+  },
+  "hammershoi_strandgade_completion": {
+    "base": "patch",
+    "prompts": {
+      "s0_ceiling": "A flat texture of a plain pale grey-white plaster ceiling in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty.",
+      "s0_left": "A flat straight-on texture of a plain grey plastered wall with white wainscot panelling below and a tall white panelled door in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall."
+    },
+    "front_prompt": "A flat straight-on texture of a plain grey plastered wall with white wainscot panelling and a tall white panelled double door in a late nineteenth century Danish interior oil painting, muted grey and pale ochre, soft diffuse daylight, empty wall.",
+    "note": "Starts from the patch copy fill: on these plain walls SD 1.5 painted a sink, a mirror and a window into the holes, while patch copy repeats the painted boards and panelling."
+  },
+  "backrooms_completion": {
+    "base": "patch",
+    "note": "Starts from the patch copy fill: SD 1.5 painted neon stripes, a window and large shapes into the carpet and wallpaper, while patch copy repeats them. The pillars' hidden faces and the side walls (which the render never shows) take the wallpaper of the right pillar's visible face.",
+    "copy_from": {
+      "s0_left": "o_pillar_right_left",
+      "s0_right": "o_pillar_right_left",
+      "o_pillar_left_left": "o_pillar_right_left",
+      "o_pillar_left_top": "o_pillar_right_left",
+      "o_pillar_left_back": "o_pillar_right_left",
+      "o_pillar_right_front": "o_pillar_right_left",
+      "o_pillar_right_right": "o_pillar_right_left",
+      "o_pillar_right_top": "o_pillar_right_left",
+      "o_pillar_right_back": "o_pillar_right_left"
+    },
+    "prompts": {
+      "s0_left": "A flat straight-on texture of pale yellow wallpaper with a faint repeating chevron pattern, evenly lit by fluorescent light, empty wall.",
+      "s0_right": "A flat straight-on texture of pale yellow wallpaper with a faint repeating chevron pattern, evenly lit by fluorescent light, empty wall."
+    },
+    "front_prompt": "A flat straight-on texture of pale yellow wallpaper with a faint repeating chevron pattern and an empty open doorway, evenly lit by fluorescent light, empty wall."
+  },
+  "poolrooms_completion": {
+    "base": "patch",
+    "front_prompt": "A flat straight-on texture of a wall of small square white ceramic tiles in a straight grid with grey grout, soft daylight, a wide empty opening in the middle, empty.",
+    "note": "Starts from the patch copy fill, which repeats the painted tiles."
+  },
+  "mona_lisa_walk_completion": {
+    "note": "The frame shows none of the loggia's floor, ceiling or side walls, so they are generated whole; the block under her stands for the chair and the rest of her dress.",
+    "prompts": {
+      "s0_floor": "A flat overhead texture of a loggia floor of large pale warm grey stone slabs, Italian Renaissance oil painting, sfumato, soft warm shadow, empty floor.",
+      "s0_ceiling": "A flat texture of a dark wooden beamed ceiling, warm brown, Italian Renaissance oil painting, sfumato, soft warm shadow.",
+      "s0_left": "A flat straight-on texture of a warm brown stone wall with a slim stone column, Italian Renaissance oil painting, sfumato, soft warm shadow, empty wall.",
+      "s0_right": "A flat straight-on texture of a warm brown stone wall with a slim stone column, Italian Renaissance oil painting, sfumato, soft warm shadow, empty wall."
+    },
+    "whole": {
+      "o_seat_front": "A flat straight-on texture of heavy dark brown-black cloth falling in soft vertical folds, Italian Renaissance oil painting, sfumato, soft warm shadow.",
+      "o_seat_left": "A flat straight-on texture of heavy dark brown-black cloth falling in soft vertical folds, Italian Renaissance oil painting, sfumato, soft warm shadow.",
+      "o_seat_right": "A flat straight-on texture of heavy dark brown-black cloth falling in soft vertical folds, Italian Renaissance oil painting, sfumato, soft warm shadow.",
+      "o_seat_top": "A flat straight-on texture of heavy dark brown-black cloth falling in soft vertical folds, Italian Renaissance oil painting, sfumato, soft warm shadow.",
+      "o_seat_back": "A flat straight-on texture of heavy dark brown-black cloth falling in soft vertical folds, Italian Renaissance oil painting, sfumato, soft warm shadow."
+    },
+    "front_prompt": "A flat straight-on texture of a warm brown stone wall with a dark wooden doorway, Italian Renaissance oil painting, sfumato, soft warm shadow, empty wall."
   }
 }

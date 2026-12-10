@@ -1,0 +1,120 @@
+{
+  "behind_m": 2.5,
+  "front_z_before": -1.6436862532719558,
+  "steps": 25,
+  "guidance": 6.0,
+  "seed": 180,
+  "dtype": "float32",
+  "surfaces": {
+    "s0_floor": {
+      "edge": "bottom",
+      "added_px": 3398,
+      "added_m": 4.144,
+      "prompt": "A flat overhead texture of a fifteenth century Flemish painted interior floor, wide pale wooden planks running in straight parallel lines, warm brown oil paint with fine detail, continue the existing plank pattern.",
+      "whole_surface_generated": false,
+      "calls": 4,
+      "seconds": 103.9,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 1.98,
+          "detail_ratio": 1.601
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.37,
+          "detail_ratio": 1.755
+        },
+        {
+          "strip": 2,
+          "delta_e": 0.18,
+          "detail_ratio": 2.234
+        },
+        {
+          "strip": 3,
+          "delta_e": 0.84,
+          "detail_ratio": 1.91
+        }
+      ]
+    },
+    "s0_ceiling": {
+      "edge": "top",
+      "added_px": 1076,
+      "added_m": 4.144,
+      "prompt": "A flat rectified texture of a fifteenth century Flemish painted ceiling, dark brown timber beams running in straight parallel lines over pale boards, aged oil paint, continue the existing beam spacing.",
+      "whole_surface_generated": false,
+      "calls": 2,
+      "seconds": 42.8,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 1.13,
+          "detail_ratio": 1.306
+        },
+        {
+          "strip": 1,
+          "delta_e": 1.65,
+          "detail_ratio": 1.163
+        }
+      ]
+    },
+    "s0_left": {
+      "edge": "left",
+      "added_px": 2751,
+      "added_m": 4.144,
+      "prompt": "A flat straight-on texture of a fifteenth century Flemish painted chamber wall, muted grey green plaster with a dark wooden window frame and shutters, oil paint with soft modelling, continue the existing wall colour, empty wall.",
+      "whole_surface_generated": false,
+      "calls": 3,
+      "seconds": 72.7,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 1.7,
+          "detail_ratio": 1.503
+        },
+        {
+          "strip": 1,
+          "delta_e": 1.68,
+          "detail_ratio": 1.009
+        },
+        {
+          "strip": 2,
+          "delta_e": 2.53,
+          "detail_ratio": 1.473
+        }
+      ]
+    },
+    "s0_right": {
+      "edge": "right",
+      "added_px": 1620,
+      "added_m": 4.144,
+      "prompt": "A flat straight-on texture of a fifteenth century Flemish painted chamber wall, deep red bed hangings and muted plaster, oil paint with soft folds, continue the existing colours, no people.",
+      "whole_surface_generated": false,
+      "calls": 2,
+      "seconds": 50.1,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 1.91,
+          "detail_ratio": 0.897
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.69,
+          "detail_ratio": 0.945
+        }
+      ]
+    }
+  },
+  "front": {
+    "prompt": "A flat straight-on texture of a fifteenth century Flemish painted chamber wall, muted grey plaster with a dark wooden door, oil paint, empty wall.",
+    "size": [
+      819,
+      1024
+    ],
+    "seconds": 18.5
+  },
+  "sd_calls": 12,
+  "sd_seconds": 270.0,
+  "flagged": 0
+}

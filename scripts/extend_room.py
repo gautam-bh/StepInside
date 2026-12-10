@@ -52,8 +52,13 @@ def load_rgb(path):
     return np.asarray(Image.open(path).convert("RGB"))
 
 
+def to_lab(img):
+    # Float CIE Lab (L 0..100), so differences are real delta E units.
+    return cv2.cvtColor(img.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
+
+
 def lab_stats(img):
-    lab = cv2.cvtColor(img, cv2.COLOR_RGB2LAB).reshape(-1, 3).astype(np.float32)
+    lab = to_lab(img).reshape(-1, 3)
     return lab.mean(0), lab.std(0) + 1e-3
 
 
@@ -64,10 +69,10 @@ def detail(img):
 def match_color(chunk, ref):
     # Move the chunk's Lab mean onto the reference and pull its contrast toward it.
     mu, sd = lab_stats(chunk)
-    lab = cv2.cvtColor(chunk, cv2.COLOR_RGB2LAB).astype(np.float32)
     ratio = np.clip(ref[1] / sd, 0.7, 1.4)
-    lab = (lab - mu) * ratio + ref[0]
-    return cv2.cvtColor(np.clip(lab, 0, 255).astype(np.uint8), cv2.COLOR_LAB2RGB)
+    lab = (to_lab(chunk) - mu) * ratio + ref[0]
+    rgb = cv2.cvtColor(lab.astype(np.float32), cv2.COLOR_LAB2RGB)
+    return np.round(np.clip(rgb, 0, 1) * 255).astype(np.uint8)
 
 
 class Generator:
@@ -109,7 +114,7 @@ def extend_canon(gen, canon, extra, prompt, seed, anchor=True, negative=None):
     work = cv2.resize(canon, (max(CONTEXT, round(W * s)), WORK), interpolation=cv2.INTER_AREA)
     ref_region = work[:, -2 * CONTEXT:]
     ref = lab_stats(ref_region)
-    ref_detail = detail(ref_region)
+    ref_detail = max(detail(ref_region), 1e-6)  # a flat simple fill has no detail at all
     need, start_cols, k, drift = round(extra * s), work.shape[1], 0, []
     while need > 0:
         new = min(WORK - CONTEXT, need)
@@ -153,6 +158,24 @@ def sampler(plane, tex):
     return sample
 
 
+def plane_size(p):
+    tl, tr, _, bl = (np.array(c, float) for c in p["corners"])
+    return float(np.linalg.norm(tr - tl)), float(np.linalg.norm(bl - tl))
+
+
+def tile_like(tex, donor, target, limit=2048):
+    """The donor's texture repeated (mirrored, so there are no hard seams) over
+    the target plane at the donor's texels per meter."""
+    (dw, dh), (tw, th) = plane_size(donor), plane_size(target)
+    H, W = tex.shape[:2]
+    w, h = W / dw * tw, H / dh * th
+    k = min(1.0, limit / max(w, h))
+    w, h = max(8, round(w * k)), max(8, round(h * k))
+    src = cv2.resize(tex, (max(1, round(W * k)), max(1, round(H * k))), interpolation=cv2.INTER_AREA)
+    pad = ((0, max(0, h - src.shape[0])), (0, max(0, w - src.shape[1])), (0, 0))
+    return np.ascontiguousarray(np.pad(src, pad, mode="symmetric")[:h, :w])
+
+
 def front_canvas(box, zf, samplers, w, h, border):
     """Front wall seen from inside, with the walls, floor and ceiling around it
     unfolded onto its edges. Returns the canvas and the mask of filled border."""
@@ -193,6 +216,7 @@ def main():
     # Prompts the completion config doesn't have (and the front wall's) live in walk_extension.json.
     extra_cfg = json.loads((ROOT / "configs" / "walk_extension.json").read_text()).get(src.name, {})
     prompts = {**config["prompts"], **extra_cfg.get("prompts", {})}
+    negatives = {**config.get("negative_prompts", {}), **extra_cfg.get("negative_prompts", {})}
     shutil.copytree(src, out, ignore=shutil.ignore_patterns("completion_inputs", "patch_inputs"))
     meta = json.loads((out / "scene.json").read_text())
     box = meta["boxes"][0]
@@ -203,6 +227,36 @@ def main():
     record = {"behind_m": a.behind, "front_z_before": z0, "steps": a.steps, "guidance": a.guidance,
               "seed": a.seed, "dtype": "float32", "surfaces": {}}
     samplers, filled_samplers = {}, {}
+    # Some rooms look better starting from the patch copy fill (plain walls and boards,
+    # where SD likes to add furniture). Their extended surfaces then serve both fills.
+    use_patch = extra_cfg.get("base") == "patch"
+    record["base_fill"] = "patch" if use_patch else "diffusion"
+
+    # Faces the painting doesn't show at all (the back of a pillar, say) can take
+    # the texture of a face it does show, or be generated whole from a prompt.
+    for name, donor in extra_cfg.get("copy_from", {}).items():
+        p, d = planes[name], planes[donor]
+        donor_file = d.get("texture_patch") if use_patch else None
+        tex = tile_like(load_rgb(out / (donor_file or d.get("texture_diffusion", d["texture_filled"]))), d, p)
+        p["texture_diffusion"] = f"{name}_diffusion.jpg"
+        Image.fromarray(tex).save(out / p["texture_diffusion"], quality=92)
+        if use_patch:
+            p["texture_patch"] = p["texture_diffusion"]
+        record["surfaces"][name] = {"copied_from": donor}
+    for name, prompt in extra_cfg.get("whole", {}).items():
+        p = planes[name]
+        k = WORK / max(plane_size(p))
+        sw, sh = (max(8, round(v * k / 8) * 8) for v in plane_size(p))
+        start = time.monotonic()
+        made = gen(np.full((sh, sw, 3), 128, np.uint8), np.full((sh, sw), 255, np.uint8), prompt,
+                   plane_seed(a.seed, name + "_whole"), negatives.get(name))
+        if made is not None:
+            p["texture_diffusion"] = f"{name}_diffusion.jpg"
+            Image.fromarray(made).save(out / p["texture_diffusion"], quality=92)
+            if use_patch:
+                p["texture_patch"] = p["texture_diffusion"]
+        record["surfaces"][name] = {"whole_surface_generated": made is not None, "prompt": prompt,
+                                    "seconds": round(time.monotonic() - start, 1)}
 
     for name in SIDES:
         p = planes.get(name)
@@ -211,6 +265,13 @@ def main():
         edge = near_edge(p["corners"], z0)
         raw = np.asarray(Image.open(out / p["texture"]).convert("RGBA"))
         canon_raw = TO_CANON[edge](raw)
+        # A surface the painting barely shows can have a tiny texture; bring it up to
+        # the model's height first so the added part isn't stretched from a few texels.
+        if canon_raw.shape[0] < WORK / 1.5:
+            i, j = EDGES[edge]
+            near_len = float(np.linalg.norm(np.subtract(p["corners"][i], p["corners"][j])))
+            size = (max(8, round(depth * WORK / near_len)), WORK)  # same texels per meter both ways
+            canon_raw = cv2.resize(np.ascontiguousarray(canon_raw), size, interpolation=cv2.INTER_NEAREST)
         extra = round((zf - z0) * canon_raw.shape[1] / depth)
         canon_new = np.concatenate([canon_raw, np.zeros((canon_raw.shape[0], extra, 4), np.uint8)], axis=1)
         new_raw = np.ascontiguousarray(FROM_CANON[edge](canon_new))
@@ -223,9 +284,13 @@ def main():
         Image.fromarray(filled).save(out / p["texture_filled"], quality=92)
 
         base_file = p.get("texture_diffusion", p["texture_filled"])
-        base = TO_CANON[edge](load_rgb(src / base_file))
+        if use_patch and "texture_patch" in p:
+            base_file = p["texture_patch"]
+        base = TO_CANON[edge](load_rgb(out / base_file))
+        if base.shape[:2] != canon_raw.shape[:2]:
+            base = cv2.resize(np.ascontiguousarray(base), canon_raw.shape[1::-1], interpolation=cv2.INTER_CUBIC)
         prompt = prompts.get(name, prompts.get("s0_back", ""))
-        negative = config.get("negative_prompts", {}).get(name)
+        negative = negatives.get(name)
         start, calls = time.monotonic(), gen.calls
         whole = "texture_diffusion" not in p and (canon_raw[..., 3] < 128).mean() > 0.97
         if whole:
@@ -257,6 +322,8 @@ def main():
                 (out / p.pop(key)).unlink(missing_ok=True)
         p["texture_diffusion"] = f"{name}_diffusion.jpg"
         Image.fromarray(ext).save(out / p["texture_diffusion"], quality=92)
+        if use_patch:
+            p["texture_patch"] = p["texture_diffusion"]
         # Move the near edge to the new front.
         for i in EDGES[edge]:
             p["corners"][i][2] = zf
@@ -287,7 +354,7 @@ def main():
     mask = cv2.resize((~known).astype(np.uint8) * 255, (sw, sh), interpolation=cv2.INTER_NEAREST)
     prompt = extra_cfg.get("front_prompt", prompts.get("s0_back", prompts.get("s0_left", "")))
     start = time.monotonic()
-    gen_front = gen(small, mask, prompt, plane_seed(a.seed, "s0_front"))
+    gen_front = gen(small, mask, prompt, plane_seed(a.seed, "s0_front"), negatives.get("s0_front"))
     front = {"prompt": prompt, "size": [w, h], "seconds": round(time.monotonic() - start, 1)}
     x0, x1 = box["x"]
     y0, y1 = box["y"]
@@ -300,6 +367,8 @@ def main():
         result = (canvas * soft + big * (1 - soft)).astype(np.uint8)
         Image.fromarray(result).save(out / "s0_front_diffusion.jpg", quality=92)
         entry["texture_diffusion"] = "s0_front_diffusion.jpg"
+        if use_patch:
+            entry["texture_patch"] = entry["texture_diffusion"]
     meta["planes"].append(entry)
     record["front"] = front
     record["sd_calls"], record["sd_seconds"], record["flagged"] = gen.calls, round(gen.seconds, 1), gen.flagged

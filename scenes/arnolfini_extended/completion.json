@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "surfaces": {
+    "s0_floor": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, photorealistic, people, human figures, faces, text, signature, watermark, blurry, modern furniture",
+      "mask_rectangles": false,
+      "prompt": "A flat overhead texture of a fifteenth century Flemish painted interior floor, wide pale wooden planks running in straight parallel lines, warm brown oil paint with fine detail, continue the existing plank pattern.",
+      "actual_seed": 678298986,
+      "device": "cpu",
+      "seconds": 31.01,
+      "fingerprint": "76ffb4a34d9471a307bd7328d15544712710f1cd2d139e1daa9e115a1852d2d7",
+      "output": "s0_floor_diffusion.png",
+      "inference_size": [
+        512,
+        360
+      ],
+      "content_size": [
+        512,
+        359
+      ]
+    },
+    "s0_ceiling": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, photorealistic, people, human figures, faces, text, signature, watermark, blurry, modern furniture",
+      "mask_rectangles": false,
+      "prompt": "A flat rectified texture of a fifteenth century Flemish painted ceiling, dark brown timber beams running in straight parallel lines over pale boards, aged oil paint, continue the existing beam spacing.",
+      "actual_seed": 1760961359,
+      "device": "cpu",
+      "seconds": 28.54,
+      "fingerprint": "c7290ab1ff1d5e6d59154354ee4d1b66b21e980229e2b5b4475a91a856fbe7f7",
+      "output": "s0_ceiling_diffusion.png",
+      "inference_size": [
+        512,
+        360
+      ],
+      "content_size": [
+        512,
+        359
+      ]
+    },
+    "s0_left": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, photorealistic, people, human figures, faces, text, signature, watermark, blurry, modern furniture",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a fifteenth century Flemish painted chamber wall, muted grey green plaster with a dark wooden window frame and shutters, oil paint with soft modelling, continue the existing wall colour, empty wall.",
+      "actual_seed": 1216355991,
+      "device": "cpu",
+      "seconds": 22.03,
+      "fingerprint": "c377a712cf36157fb89e9532952eb2a0bfd4d2531568d6e019a92a7c9ceb2988",
+      "output": "s0_left_diffusion.png",
+      "inference_size": [
+        288,
+        512
+      ],
+      "content_size": [
+        287,
+        512
+      ]
+    },
+    "s0_right": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, photorealistic, people, human figures, faces, text, signature, watermark, blurry, modern furniture",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a fifteenth century Flemish painted chamber wall, deep red bed hangings and muted plaster, oil paint with soft folds, continue the existing colours, no people.",
+      "actual_seed": 69265528,
+      "device": "cpu",
+      "seconds": 23.62,
+      "fingerprint": "3400f2b8ec0750136229f637cff59cfb0d17293180b5a622795b23004f93450c",
+      "output": "s0_right_diffusion.png",
+      "inference_size": [
+        288,
+        512
+      ],
+      "content_size": [
+        287,
+        512
+      ]
+    },
+    "s0_back": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "photograph, photorealistic, people, human figures, faces, text, signature, watermark, blurry, modern furniture",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a fifteenth century Flemish painted chamber wall, pale warm grey plaster with soft even light, oil paint, continue the existing wall colour, empty wall without objects.",
+      "actual_seed": 920185590,
+      "device": "cpu",
+      "seconds": 35.37,
+      "fingerprint": "f32eff34c8e4e63b410a33065a5d6860be7bd5e43c03e852b73c6ae9f42f6975",
+      "output": "s0_back_diffusion.png",
+      "inference_size": [
+        416,
+        512
+      ],
+      "content_size": [
+        410,
+        512
+      ]
+    }
+  },
+  "source_scene": "arnolfini",
+  "source_hash": "ab7456b439478380cefcf7d1e35e831db3bd9a47ed45469a1eb2e90631d16364"
+}

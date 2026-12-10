@@ -1,0 +1,110 @@
+{
+  "behind_m": 2.5,
+  "front_z_before": -2.7197423510466985,
+  "steps": 25,
+  "guidance": 6.0,
+  "seed": 180,
+  "dtype": "float32",
+  "surfaces": {
+    "s0_floor": {
+      "edge": "bottom",
+      "added_px": 834,
+      "added_m": 5.22,
+      "prompt": "A flat overhead texture of an inlaid marble floor in an Italian Renaissance fresco, large geometric pattern of pale grey, ochre and dark red marble, continue the existing pattern, empty floor.",
+      "whole_surface_generated": false,
+      "calls": 2,
+      "seconds": 51.4,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.2,
+          "detail_ratio": 0.788
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.29,
+          "detail_ratio": 0.639
+        }
+      ]
+    },
+    "s0_ceiling": {
+      "edge": "top",
+      "added_px": 787,
+      "added_m": 5.22,
+      "prompt": "A flat rectified texture of a coffered barrel vault in an Italian Renaissance fresco, pale stone coffers with gilded edges in straight rows, continue the existing coffers.",
+      "whole_surface_generated": false,
+      "calls": 2,
+      "seconds": 40.1,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.76,
+          "detail_ratio": 1.4
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.94,
+          "detail_ratio": 1.382
+        }
+      ]
+    },
+    "s0_left": {
+      "edge": "left",
+      "added_px": 1098,
+      "added_m": 5.22,
+      "prompt": "A flat straight-on texture of a classical hall wall in an Italian Renaissance fresco, pale stone pilasters and a tall empty niche, continue the existing architecture, empty wall.",
+      "whole_surface_generated": false,
+      "calls": 2,
+      "seconds": 38.7,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.4,
+          "detail_ratio": 1.373
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.28,
+          "detail_ratio": 1.188
+        }
+      ]
+    },
+    "s0_right": {
+      "edge": "right",
+      "added_px": 1326,
+      "added_m": 5.22,
+      "prompt": "A flat straight-on texture of a classical hall wall in an Italian Renaissance fresco, pale stone pilasters and a tall empty niche, continue the existing architecture, empty wall.",
+      "whole_surface_generated": false,
+      "calls": 3,
+      "seconds": 61.2,
+      "drift": [
+        {
+          "strip": 0,
+          "delta_e": 0.46,
+          "detail_ratio": 1.352
+        },
+        {
+          "strip": 1,
+          "delta_e": 0.21,
+          "detail_ratio": 1.342
+        },
+        {
+          "strip": 2,
+          "delta_e": 0.56,
+          "detail_ratio": 1.659
+        }
+      ]
+    }
+  },
+  "front": {
+    "prompt": "A flat straight-on texture of a classical hall wall in an Italian Renaissance fresco, a large pale stone arch with pilasters and coffered trim, empty.",
+    "size": [
+      977,
+      1004
+    ],
+    "seconds": 25.8
+  },
+  "sd_calls": 10,
+  "sd_seconds": 206.5,
+  "flagged": 0
+}

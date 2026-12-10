@@ -13,17 +13,17 @@
       "prompt": "A flat overhead texture of a Renaissance painted interior floor, warm reddish ochre stone, subtle brushwork and aged paint, continue the existing floor pattern and straight borders in the same painting style.",
       "whole_surface_generated": false,
       "calls": 2,
-      "seconds": 60.7,
+      "seconds": 53.6,
       "drift": [
         {
           "strip": 0,
-          "delta_e": 2.37,
-          "detail_ratio": 0.725
+          "delta_e": 0.95,
+          "detail_ratio": 0.719
         },
         {
           "strip": 1,
-          "delta_e": 11.6,
-          "detail_ratio": 1.502
+          "delta_e": 4.62,
+          "detail_ratio": 1.619
         }
       ]
     },
@@ -34,12 +34,12 @@
       "prompt": "A flat rectified texture of a Renaissance painted wooden ceiling, dark brown timber with repeating straight beams and rectangular coffers, warm aged pigment, continue the existing painted architectural pattern.",
       "whole_surface_generated": false,
       "calls": 1,
-      "seconds": 20.7,
+      "seconds": 20.1,
       "drift": [
         {
           "strip": 0,
-          "delta_e": 0.57,
-          "detail_ratio": 1.171
+          "delta_e": 0.51,
+          "detail_ratio": 1.169
         }
       ]
     },
@@ -50,17 +50,17 @@
       "prompt": "A flat straight-on texture of a Renaissance painted study wall, pale warm ochre plaster, horizontal wooden shelves with old books, same shelf heights and architectural lines, matching the existing aged painting style.",
       "whole_surface_generated": false,
       "calls": 2,
-      "seconds": 40.6,
+      "seconds": 40.4,
       "drift": [
         {
           "strip": 0,
-          "delta_e": 0.77,
-          "detail_ratio": 0.901
+          "delta_e": 0.56,
+          "detail_ratio": 0.886
         },
         {
           "strip": 1,
-          "delta_e": 3.87,
-          "detail_ratio": 0.887
+          "delta_e": 1.49,
+          "detail_ratio": 0.866
         }
       ]
     },
@@ -71,17 +71,17 @@
       "prompt": "A flat rectified texture of a Renaissance painted study wall, dark green gray wall with tall narrow pale architectural panels and horizontal wooden shelves, matching existing brushwork, lighting and colors.",
       "whole_surface_generated": false,
       "calls": 2,
-      "seconds": 40.0,
+      "seconds": 40.4,
       "drift": [
         {
           "strip": 0,
-          "delta_e": 2.19,
-          "detail_ratio": 1.023
+          "delta_e": 0.72,
+          "detail_ratio": 1.017
         },
         {
           "strip": 1,
-          "delta_e": 13.01,
-          "detail_ratio": 0.965
+          "delta_e": 6.19,
+          "detail_ratio": 0.96
         }
       ]
     }
@@ -92,9 +92,9 @@
       983,
       606
     ],
-    "seconds": 30.9
+    "seconds": 17.5
   },
   "sd_calls": 8,
-  "sd_seconds": 179.5,
+  "sd_seconds": 161.3,
   "flagged": 0
 }

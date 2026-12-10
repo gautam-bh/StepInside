@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "surfaces": {
+    "s0_floor": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, philosophers, men, robes, crowd, statue of a person",
+      "dtype": "float32",
+      "mask_rectangles": true,
+      "prompt": "A flat overhead texture of an inlaid marble floor in an Italian Renaissance fresco, large geometric pattern of pale grey, ochre and dark red marble, continue the existing pattern, empty floor.",
+      "actual_seed": 678298986,
+      "device": "mps",
+      "seconds": 16.34,
+      "fingerprint": "d51ef92c60ea43c22f81e1edb4c0cc77a3892e4a929f09596ded427444fdf1ae",
+      "output": "s0_floor_diffusion.png",
+      "inference_size": [
+        392,
+        512
+      ],
+      "content_size": [
+        386,
+        512
+      ]
+    },
+    "s0_ceiling": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, philosophers, men, robes, crowd, statue of a person",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat rectified texture of a coffered barrel vault in an Italian Renaissance fresco, pale stone coffers with gilded edges in straight rows, continue the existing coffers.",
+      "actual_seed": 1760961359,
+      "device": "mps",
+      "seconds": 14.9,
+      "fingerprint": "85410fbb8ee0f98292449a64627055cff2035e13776a60b8eab709ba27a2315e",
+      "output": "s0_ceiling_diffusion.png",
+      "inference_size": [
+        392,
+        512
+      ],
+      "content_size": [
+        386,
+        512
+      ]
+    },
+    "s0_left": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, philosophers, men, robes, crowd, statue of a person",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a classical hall wall in an Italian Renaissance fresco, pale stone pilasters and a tall empty niche, continue the existing architecture, empty wall.",
+      "actual_seed": 1216355991,
+      "device": "mps",
+      "seconds": 17.94,
+      "fingerprint": "a9bd2b009fecf4e5a2aff1dbe5fdaf5e3069f62967dc8dfb068b83bd773c595b",
+      "output": "s0_left_diffusion.png",
+      "inference_size": [
+        512,
+        400
+      ],
+      "content_size": [
+        512,
+        396
+      ]
+    },
+    "s0_right": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, philosophers, men, robes, crowd, statue of a person",
+      "dtype": "float32",
+      "mask_rectangles": false,
+      "prompt": "A flat straight-on texture of a classical hall wall in an Italian Renaissance fresco, pale stone pilasters and a tall empty niche, continue the existing architecture, empty wall.",
+      "actual_seed": 69265528,
+      "device": "mps",
+      "seconds": 58.24,
+      "fingerprint": "4a32fcd44bdb57b46506a0c4e43387157e3bc63169f9f83423fe4aaeb416f1b9",
+      "output": "s0_right_diffusion.png",
+      "inference_size": [
+        512,
+        400
+      ],
+      "content_size": [
+        512,
+        396
+      ]
+    },
+    "s1_back": {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "steps": 25,
+      "guidance": 6.0,
+      "max_side": 512,
+      "seed": 180,
+      "mask_dilate": 4,
+      "scheduler": "DPMSolverMultistepScheduler",
+      "negative_prompt": "people, human figures, faces, hands, text, signature, watermark, photograph, photorealistic, blurry, modern furniture, philosophers, men, robes, crowd, statue of a person",
+      "dtype": "float32",
+      "mask_rectangles": true,
+      "prompt": "A flat straight-on texture of a distant stone archway open to a pale blue sky in an Italian Renaissance fresco, empty.",
+      "actual_seed": 770265775,
+      "device": "mps",
+      "seconds": 22.74,
+      "fingerprint": "f34d469328bbe69828bff7b65c65a201b46373a6e79997207dd6bf9bdedf3b6a",
+      "output": "s1_back_diffusion.png",
+      "inference_size": [
+        368,
+        512
+      ],
+      "content_size": [
+        361,
+        512
+      ]
+    }
+  },
+  "source_scene": "school_of_athens",
+  "source_hash": "576c6638b98bb8db3ac5dc75e48b38dccbfeddec96768a1f8d1ff2c82e56c86d"
+}
